@@ -44,7 +44,7 @@
       const en = root.lang === 'en';
       language.textContent = en ? 'RU' : 'EN';
       language.lang = en ? 'ru' : 'en';
-      language.setAttribute('aria-label', en ? 'Переключить на русский' : 'Switch to English');
+      language.setAttribute('aria-label', en ? 'RU — Переключить на русский' : 'EN — Switch to English');
       applyTheme();
     }
 
@@ -76,7 +76,16 @@
       window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
     });
     addEventListener('scroll', updateScroll, { passive: true });
-    addEventListener('pageshow', updateScroll);
+    addEventListener('pageshow', event => {
+      if (event.persisted) {
+        const savedTheme = preference('theme');
+        const savedLanguage = preference('language');
+        if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
+        if (savedLanguage === 'en' || savedLanguage === 'ru') root.lang = savedLanguage;
+        applyLanguage();
+      }
+      updateScroll();
+    });
     applyLanguage();
     updateScroll();
   }
