@@ -91,7 +91,8 @@
   }
 
   function initTabs() {
-    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const tablist = document.querySelector('[role="tablist"]');
+    const tabs = [...tablist.querySelectorAll('[role="tab"]')];
     function select(active) {
       for (const tab of tabs) {
         const selected = tab === active;
@@ -103,22 +104,35 @@
     function sync() {
       select(location.hash === '#about' ? tabs[1] : tabs[0]);
     }
+    function scrollToTabs() {
+      tablist.scrollIntoView({
+        block: 'start',
+        behavior: reducedMotion.matches ? 'instant' : 'smooth'
+      });
+    }
     for (const tab of tabs) {
       tab.addEventListener('click', () => {
         select(tab);
         const hash = tab === tabs[1] ? '#about' : '';
         history.replaceState(null, '', location.pathname + location.search + hash);
+        scrollToTabs();
       });
       tab.addEventListener('keydown', event => {
         const key = event.key;
         if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(key)) return;
         event.preventDefault();
         const next = key === 'Home' ? tabs[0] : key === 'End' ? tabs[1] : tabs.find(t => t !== tab);
-        next.focus();
+        next.focus({ preventScroll: true });
         next.click();
       });
     }
-    addEventListener('hashchange', sync);
+    addEventListener('hashchange', () => {
+      sync();
+      // A same-page link may target a panel that was hidden during navigation.
+      if (location.hash === '#about' || location.hash === '#work') {
+        scrollToTabs();
+      }
+    });
     sync();
   }
 
