@@ -172,29 +172,35 @@
       });
     });
 
-    function zoom(x, y) {
+    function zoom(event) {
       const image = pan.firstElementChild;
       if (!image) return;
+      const bounds = pan.getBoundingClientRect();
+      const x = event?.clientX ?? bounds.left + bounds.width / 2;
+      const y = event?.clientY ?? bounds.top + bounds.height / 2;
+      // Pointer coordinates include CSS zoom, scroll offsets use layout pixels.
+      const scale = bounds.width / pan.offsetWidth;
       const rect = image.getBoundingClientRect();
+      const width = image.offsetWidth;
       const xRatio = (x - rect.left) / rect.width;
       const yRatio = (y - rect.top) / rect.height;
       const zoomed = pan.classList.toggle('zoomed');
       if (zoomed) {
-        image.style.width = Math.max(rect.width * 2, image.naturalWidth) + 'px';
-        pan.scrollLeft = xRatio * image.offsetWidth - x;
-        pan.scrollTop = yRatio * image.offsetHeight - y;
+        image.style.width = Math.max(width * 2, image.naturalWidth) + 'px';
+        pan.scrollLeft = xRatio * image.offsetWidth - (x - bounds.left) / scale;
+        pan.scrollTop = yRatio * image.offsetHeight - (y - bounds.top) / scale;
       } else {
         image.style.width = '';
       }
     }
     pan.addEventListener('click', event => {
       if (event.target === pan) viewer.close();
-      else zoom(event.clientX, event.clientY);
+      else zoom(event);
     });
     pan.addEventListener('keydown', event => {
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
-        zoom(pan.clientWidth / 2, pan.clientHeight / 2);
+        zoom();
       }
     });
     viewer.addEventListener('close', () => {

@@ -39,7 +39,8 @@
   --button: #f4f4f4;
   --focus: #92bbff;
   --bar: rgb(0 0 0 / 80%);
-  --inset: clamp(16px, 5vw, 32px);
+  --page-scale: 1;
+  --inset: clamp(16px, 5vw / var(--page-scale), 32px);
   --top: max(var(--inset), env(safe-area-inset-top));
   --bottom: calc(16px + env(safe-area-inset-bottom));
   --page-end: calc(var(--bottom) + 96px);
@@ -150,8 +151,8 @@ main > * + *, [role="tabpanel"] > * + * { margin-block-start: var(--section-gap)
 [role="tab"]:focus-visible { outline-offset: -3px; }
 /* Keep the scrollbar and the tab row in place when switching to a short panel. */
 [role="tabpanel"] {
-  min-height: calc(100vh - var(--page-end) - var(--section-gap));
-  min-height: calc(100dvh - var(--page-end) - var(--section-gap));
+  min-height: calc(100vh / var(--page-scale) - var(--page-end) - var(--section-gap));
+  min-height: calc(100dvh / var(--page-scale) - var(--page-end) - var(--section-gap));
   scroll-margin-block-start: calc(var(--tab-height) + 2 * var(--tab-padding) + var(--section-gap));
 }
 .featured, .visual { display: block; }
@@ -287,7 +288,7 @@ html:has(dialog[open]) { overflow: hidden; }
 dialog::backdrop { background: rgb(0 0 0 / 64%); }
 #contents {
   width: min(400px, 100% - 32px);
-  max-height: calc(100dvh - var(--top) - var(--bottom));
+  max-height: calc(100dvh / var(--page-scale) - var(--top) - var(--bottom));
   border-radius: 16px;
   padding: 16px 20px;
 }
@@ -296,7 +297,7 @@ dialog::backdrop { background: rgb(0 0 0 / 64%); }
 #viewer {
   background: #15161b;
   width: 100%;
-  height: 100dvh;
+  height: calc(100dvh / var(--page-scale));
   overflow: hidden;
 }
 #viewer .close {
@@ -320,7 +321,14 @@ dialog::backdrop { background: rgb(0 0 0 / 64%); }
   .contacts a:hover, #contents a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
   a:hover .chevron img { transform: translateX(2px); }
 }
-@media (max-width: 540px) {
+/* Some phone browsers lay out portrait pages at 980px and shrink them to fit. */
+@media (max-width: 540px),
+       (width: 980px) and (max-aspect-ratio: 2/3) and
+       ((any-pointer: coarse) or (max-device-width: 540px) or
+        ((max-device-width: 980px) and (min-resolution: 2dppx))) {
+  @media (width: 980px) {
+    :root { --page-scale: 2.5; zoom: var(--page-scale); }
+  }
   body {
     padding-top: max(32px, env(safe-area-inset-top));
     padding-left: max(16px, env(safe-area-inset-left));
@@ -345,18 +353,21 @@ dialog::backdrop { background: rgb(0 0 0 / 64%); }
   .dates { margin-top: 2px; color: inherit; }
   .job h4 { display: block; margin: 18px 0 4px -4px; }
   .job p:last-child { margin: 0 0 0 -4px; }
-}
-/* Keep the mobile frame's line breaks where the phrases fit comfortably. */
-@media (min-width: 352px) and (max-width: 540px) and (min-height: 756px) {
-  .bio p { white-space: pre-line; }
-}
-@media (max-width: 540px) and (max-height: 715px),
-       (max-width: 351px) and (max-height: 795px) {
-  body { padding-top: var(--top); }
-  .portrait { width: clamp(62px, 10.5svh, 76px); height: auto; margin-bottom: 4px; }
-  .portrait img { width: 100%; height: auto; }
-  .profile { gap: 12px; }
-  :root { --section-gap: 24px; }
+
+  /* Media queries measure the viewport before zoom. */
+  @media (min-width: 352px) and (max-width: 540px) and (min-height: 756px),
+         (width: 980px) and (min-height: calc(756px * 2.5)) {
+    .bio p { white-space: pre-line; }
+  }
+  @media (max-width: 540px) and (max-height: 715px),
+         (max-width: 351px) and (max-height: 795px),
+         (width: 980px) and (max-height: calc(715px * 2.5)) {
+    body { padding-top: var(--top); }
+    .portrait { width: clamp(62px, 10.5svh / var(--page-scale), 76px); height: auto; margin-bottom: 4px; }
+    .portrait img { width: 100%; height: auto; }
+    .profile { gap: 12px; }
+    :root { --section-gap: 24px; }
+  }
 }
 @media (max-width: 351px) and (max-height: 630px) {
   :root { --section-gap: 16px; }
