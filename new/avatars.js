@@ -46,7 +46,13 @@
     ['39', 'mi', 'Kia ora!', '☂']
   ];
 
-  const sounds = [1, 2, 3].map(n => new Audio(path + 'tap-' + n + '.mp3'));
+  const conserveData = () => navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType);
+  const sounds = [1, 2, 3].map(n => {
+    const audio = new Audio();
+    audio.preload = conserveData() ? 'none' : 'auto';
+    audio.src = path + 'tap-' + n + '.mp3';
+    return audio;
+  });
   let remaining = [];
   let lastSound;
 
@@ -89,6 +95,7 @@
 
   function prepareNeighbours() {
     adjacent.clear();
+    if (conserveData()) return;
     for (const index of [wrap(shown - 1), wrap(shown + 1)]) {
       adjacent.set(index, load(index));
     }
@@ -109,6 +116,7 @@
     }
     if (index !== requested || index === shown) return;
     shown = index;
+    button.classList.remove('loading', 'in-view');
     dismiss();
     const previous = button.lastElementChild;
     if (reducedMotion.matches || !image.animate) {

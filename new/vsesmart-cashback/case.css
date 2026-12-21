@@ -1,5 +1,4 @@
 body { --section-gap: 40px; }
-#book { padding-inline: 8px; gap: 8px; }
 .case > header { margin-top: 18px; gap: 10px; }
 h1, .case > section > h2 { font-size: 1.25rem; line-height: 1.2; }
 .case > section > * + * { margin-top: 10px; }
@@ -53,7 +52,7 @@ figcaption { margin-top: 4px; font-size: .75rem; color: var(--secondary); }
   margin: 0 auto 14px;
   text-wrap: balance;
 }
-.phone { width: min(251px, 100% - 44px); margin: 0 auto 18px; }
+.phone { width: min(251px, 100% + 40px - 2 * var(--tap)); margin: 0 auto 18px; }
 .phone .visual {
   aspect-ratio: 251 / 491;
   background: white;
@@ -67,8 +66,8 @@ figcaption { margin-top: 4px; font-size: .75rem; color: var(--secondary); }
 .examples button {
   position: absolute;
   top: 318px;
-  width: 44px;
-  height: 60px;
+  width: var(--tap);
+  height: 64px;
   border-radius: 32px;
   background: white;
   color: #3860ff;
@@ -99,9 +98,6 @@ details p { margin-top: 16px; }
 @media (hover: hover) {
   .examples button:hover { background: #f0f3ff; }
   summary:hover, #discount-link:hover { background: #2444be; }
-}
-@media (max-width: 540px) {
-  body { padding-top: max(22px, env(safe-area-inset-top)); }
 }
 @media (max-width: 360px) {
   .examples button { top: 280px; }
@@ -143,7 +139,7 @@ details p { margin-top: 16px; }
   flex: none;
   display: grid;
   align-items: center;
-  height: 48px;
+  height: calc(var(--tap) + 4px);
   padding: 0 10px;
   touch-action: none;
   user-select: none;
@@ -164,8 +160,8 @@ details p { margin-top: 16px; }
   justify-self: end;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--tap);
+  height: var(--tap);
   border-radius: 50%;
 }
 #discount-close svg { background: #f3f4f6; border-radius: 50%; padding: 5px; box-sizing: content-box; }

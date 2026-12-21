@@ -9848,33 +9848,16 @@ body#top {
 }
 
 /* The case fits the same 640px column both in the sheet and at its own URL. */
-@media (width: 980px) and (max-aspect-ratio: 2/3) and
-       ((any-pointer: coarse) or (max-device-width: 540px) or
-        ((max-device-width: 980px) and (min-resolution: 2dppx))) {
-  html:not(.embedded) { zoom: 2.5; }
-}
 body#top {
   max-width: 640px;
   padding: 0;
-}
-#casePage > nav {
-  display: flex;
-  align-items: center;
-  background: none;
-  padding: 8px 22px;
-  height: auto;
-}
-#toHyp {
-  font: 400 15px/1.5 var(--alias-text-editorial);
-  color: white;
-  padding: 12px 0;
 }
 html.embedded,
 .embedded body#top {
   background: #fff;
   overscroll-behavior: contain;
 }
-.embedded #casePage > nav {
+.embedded .case-controls {
   display: none;
 }
 .embedded #casePage main {
@@ -9903,4 +9886,38 @@ html.embedded,
   #casePage .hero-stage {
     height: var(--size-stage);
   }
+}
+
+/* Keep touch controls large without changing the geometry of the animated ring. */
+#casePage :is(button, input[type="range"], select, summary, .more-demo, #backMotion, footer a) {
+  min-height: 48px;
+  min-width: 48px;
+  touch-action: manipulation;
+}
+#casePage input[type="range"] { touch-action: pan-y; }
+#casePage :is(summary, #backMotion, footer a) {
+  display: inline-flex;
+  align-items: center;
+}
+#casePage .hero-variants { width: 138px; height: 56px; padding: 3px; }
+#casePage .hero-variants button { font-size: 15px; }
+#casePage #headerAdd { min-width: 156px; min-height: 52px; }
+#casePage .hero-stage { height: max(var(--size-stage-mobile), 444px); }
+#casePage .sheet-close, #casePage .hero-reset { width: 48px; height: 48px; }
+#casePage .sheet-grab { height: 38px; touch-action: none; }
+#casePage .ritemini button, #casePage .cart-replay button { padding-inline: 5px; }
+#casePage .buttons { flex-wrap: wrap; }
+#casePage .token-foot, #casePage .token-head { flex-wrap: wrap; gap: 8px; }
+#casePage .token-browser select { font-size: 16px; }
+#casePage .token-browser button { font-size: 14px; }
+#casePage .references a { line-height: 1.65; }
+@media (min-width: 541px) {
+  #casePage .hero-stage { height: var(--size-stage); }
+}
+@media (max-width: 420px) {
+  #casePage .rite-switch button { padding-inline: 4px; }
+  #casePage .hero-controls { row-gap: 14px; }
+}
+@media (max-width: 355px) {
+  #casePage .rite-switch button span { font-size: 11px; }
 }

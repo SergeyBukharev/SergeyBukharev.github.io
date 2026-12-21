@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ru">
+<html class="discount" lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1a1b1d">
   <title>Всёсмарт · Прогрессивная скидка в корзине · Сергей Бухарев</title>
   <meta name="description" content="Интерактивный прототип скидки от 5 до 15% во Всёсмарт. Как меняется сумма заказа и почему конверсия в добавление товаров и услуг выросла на 18,4%.">
@@ -125,7 +125,9 @@
   }
   </script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="discount.css?v=a9578629">
+  <script src="/new/site.js?v=b56451b7"></script>
+  <link rel="stylesheet" href="discount.css?v=e4884d43">
+  <link rel="stylesheet" href="/new/ui.css?v=1f9da23e">
   <script>
     if (self !== top) document.documentElement.classList.add("embedded");
     try {
@@ -437,8 +439,23 @@ const glrgb=hex=>rgbFloat(hex).map(x=>x.toFixed(5)).join(',');
 </script>
 </head>
 <body id="top">
+  <nav class="case-controls" aria-label="Навигация по кейсу">
+    <a class="control back" id="toHyp" href="/new/vsesmart-cashback/#hypotheses"><span aria-hidden="true">←</span><span data-en="Back">Назад</span></a>
+    <button class="control" id="book" type="button" aria-haspopup="dialog" aria-controls="contents"><img src="/new/media/contents.svg" width="24" height="24" alt=""><span data-en="Contents">Содержание</span></button>
+  </nav>
+  <dialog id="contents" aria-labelledby="contents-title">
+    <header><h2 id="contents-title" data-en="Contents">Содержание</h2><button type="button" class="control close" aria-label="Закрыть" data-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+    <nav>
+      <a href="#research" data-en="Research">Исследование</a>
+      <a href="#rite" data-en="Testing · RITE">Тестирование · RITE</a>
+      <a href="#examples" data-en="Solution">Решение</a>
+      <a href="#demo" data-en="Calculator">Расчёт скидки</a>
+      <a href="#brand" data-en="Design tokens">Дизайн-токены</a>
+      <a href="#nps" data-en="Loyalty · NPS">Лояльность · NPS</a>
+      <a href="#results" data-en="Results">Результаты</a>
+    </nav>
+  </dialog>
 <div id="casePage">
-  <nav aria-label="Навигация по кейсу"><a id="toHyp" href="/new/vsesmart-cashback/#hypotheses">← Гипотезы</a></nav>
 <main>
 <div class="cover">
   <div class="intro">
@@ -455,16 +472,16 @@ const glrgb=hex=>rgbFloat(hex).map(x=>x.toFixed(5)).join(',');
     <button class="ring-wrap ring-button" id="heroRing" data-discount-ring type="button" aria-label="Открыть скидки" aria-haspopup="dialog"></button><div class="hero-actions"><button class="hero-add" id="headerAdd" type="button" aria-label="Добавить товары на 800 рублей">+800 ₽</button></div><div id="heroVariants" class="hero-variants" role="group" aria-label="Вариант анимации" data-variant="2"><button id="variant1" type="button" aria-pressed="false" aria-label="V1 — пружина">V1</button><button id="variant2" type="button" aria-pressed="true" aria-label="V2 — оборот и экономия">V2</button></div></div><div class="sr-only" id="stageText" role="status" aria-live="polite"><strong id="stageTitle"></strong><span id="stageSubtitle"></span></div><div class="sheet" id="discountSheet" hidden><div class="sheet-body" id="sheetPanel" role="dialog" tabindex="-1" aria-labelledby="sheetTitle"><div id="sheetDrag" class="sheet-grab" aria-hidden="true"></div><div class="sheet-top"><strong id="sheetTitle">Ваша скидка</strong><button class="sheet-close" id="sheetClose" type="button" aria-label="Закрыть">×</button></div><small>В корзине</small><div class="amount" id="sheetAmount"></div><input id="sheetRange" aria-label="Стоимость корзины" type="range" min="0" max="10000" step="100" value="4200"><div class="reward" id="sheetReward" aria-live="polite"><div class="reward-row"><b id="sheetHeadline"></b><span class="reward-rate" id="sheetRate"></span></div><div class="reward-caption" id="sheetCaption"></div><div class="track" id="sheetTrack"><i></i><i></i><i></i></div><div class="labels"><span>5% · 3 000</span><span>10% · 5 000</span><span>15% · 8 000</span></div></div></div></div>
 </div>
 </div>
-<section id="research">
+<section tabindex="-1" id="research">
   <div class="chapter"><span>Исследование</span><span><span class="ticker" data-to="7" data-from="0" data-digits="0" data-unit="" data-plus="0"><span class="fixed">7</span><span class="reading" aria-hidden="true">7</span></span> интервью</span></div>
   <div class="editorial">
     <h2>Сколько ещё<br> <span>до скидки?</span></h2>
     <div><p>Участникам программы приходилось возвращаться в корзину, чтобы проверить сумму до следующего порога.</p>
     <p><b>Гипотеза</b> — если показать сумму на главной, покупатели чаще дополнят заказ.</p>
-    <details class="evidence"><summary>Фрагмент интервью</summary><img data-ratio="473/645" style="aspect-ratio:473 / 645" loading="lazy" src="interview.webp" alt="Фрагмент таблицы пользовательских интервью"></details></div>
+    <details class="evidence"><summary>Фрагмент интервью</summary><img decoding="async" data-ratio="473/645" style="aspect-ratio:473 / 645" loading="lazy" src="interview.webp" alt="Фрагмент таблицы пользовательских интервью"></details></div>
   </div>
 </section>
-<section id="rite">
+<section tabindex="-1" id="rite">
 <div class="chapter"><span>Тестирование · RITE</span><span>Модель · 9 участников</span></div>
 <div class="headline-row"><h2>Три итерации</h2><div class="rite-switch" id="riteSwitch" hidden>
     <button type="button" id="version1" aria-controls="round1">01 <span>Индикатор</span></button>
@@ -510,21 +527,21 @@ const glrgb=hex=>rgbFloat(hex).map(x=>x.toFixed(5)).join(',');
  <dt>Изменение</dt><dd>Показали экономию на всём заказе.</dd>
  <dt>Проверка · участники 7–9</dt><dd>Все трое верно назвали итог — 4 500 ₽.</dd></dl>
  </div></div></div></section>
-<section id="examples">
+<section tabindex="-1" id="examples">
  <div class="chapter"><span>Решение</span><span>Главная и корзина</span></div>
  <h2>Одна скидка на весь заказ</h2>
  <div class="screens">
   <article class="zoom-pin first">
     <div class="zoom-copy"><div><h3>На главной</h3><p>Нажмите на кольцо, чтобы увидеть условия.</p></div><button class="ring-wrap small ring-button" data-discount-ring type="button" aria-haspopup="dialog" aria-label="Открыть скидки"></button></div>
-    <div class="zoom-device"><img data-ratio="741/1093" style="aspect-ratio:741 / 1093" src="home.webp" alt="Исходный экран главной магазина с плавающим индикатором скидки"></div>
+    <div class="zoom-device"><img decoding="async" data-ratio="741/1093" style="aspect-ratio:741 / 1093" src="home.webp" loading="lazy" alt="Исходный экран главной магазина с плавающим индикатором скидки"></div>
   </article>
   <article class="zoom-pin second">
     <div class="zoom-copy"><div><h3>В корзине</h3><p>Рядом с итогом — сумма до цели.</p></div><a class="more-demo" href="#demo" aria-label="Попробовать расчёт"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M3 3 16 16M5 16H16V5"/></svg></a></div>
-    <div class="zoom-device"><img data-ratio="506/1027" style="aspect-ratio:506 / 1027" src="cart.webp" alt="Исходный экран корзины с блоком прогрессивной скидки"></div>
+    <div class="zoom-device"><img decoding="async" data-ratio="506/1027" style="aspect-ratio:506 / 1027" src="cart.webp" loading="lazy" alt="Исходный экран корзины с блоком прогрессивной скидки"></div>
   </article>
  </div>
 </section>
-<section id="demo">
+<section tabindex="-1" id="demo">
  <div class="chapter"><span>Прототип</span><span>Условные пороги</span></div>
  <div class="editorial checkout">
  <div><h2>Как растёт<br> <span>скидка</span></h2>
@@ -532,7 +549,7 @@ const glrgb=hex=>rgbFloat(hex).map(x=>x.toFixed(5)).join(',');
  <div class="tiers"><div><b><span class="ticker" data-to="5" data-from="0" data-digits="0" data-unit="%" data-plus="0"><span class="fixed">5%</span><span class="reading" aria-hidden="true">5%</span></span></b><span>от 3 000 ₽</span></div><div><b><span class="ticker" data-to="10" data-from="0" data-digits="0" data-unit="%" data-plus="0"><span class="fixed">10%</span><span class="reading" aria-hidden="true">10%</span></span></b><span>от 5 000 ₽</span></div><div><b><span class="ticker" data-to="15" data-from="0" data-digits="0" data-unit="%" data-plus="0"><span class="fixed">15%</span><span class="reading" aria-hidden="true">15%</span></span></b><span>от 8 000 ₽</span></div></div></div>
  <div class="demo"><small>Товары</small><div class="amount" id="amount"></div><input id="range" aria-label="Стоимость корзины" type="range" min="0" max="10000" step="100" value="4200"><div class="reward" id="reward" aria-live="polite"><div class="reward-row"><b id="headline"></b><span class="reward-rate" id="currentRate"></span></div><div class="reward-caption" id="rewardCaption"></div><div class="track" id="track"><i></i><i></i><i></i></div><div class="labels"><span>5% · 3 000</span><span>10% · 5 000</span><span>15% · 8 000</span></div></div><div class="buttons"><button id="add">+800 ₽</button><button class="secondary" id="remove">− 800 ₽</button><button class="secondary" id="reset">Сброс</button></div><div class="line"><span>Скидка</span><b id="saving"></b></div><div class="line"><b>К оплате</b><b id="total"></b></div><div class="motion-actions cart-replay"><button id="replay">Повторить анимацию</button><button id="maxReplay">Показать 15%</button></div></div>
  </div>
-</section><section id="brand" aria-labelledby="brandTitle">
+</section><section tabindex="-1" id="brand" aria-labelledby="brandTitle">
  <div class="chapter"><span>Брендирование</span><span>Всёсмарт</span></div>
  <div class="editorial brand-head">
   <h2 id="brandTitle">Скидка в цветах<br> Всёсмарт</h2>
@@ -558,7 +575,7 @@ const glrgb=hex=>rgbFloat(hex).map(x=>x.toFixed(5)).join(',');
  </div>
 </section>
 
-<section id="nps">
+<section tabindex="-1" id="nps">
  <div class="chapter"><span>Лояльность · NPS</span><span>Модельные данные</span></div>
  <h2>Готовность рекомендовать</h2>
  <p>Два опроса по 200 покупателей. NPS — доля промоутеров минус доля критиков.</p>
@@ -578,7 +595,7 @@ const glrgb=hex=>rgbFloat(hex).map(x=>x.toFixed(5)).join(',');
     </table>
   </div>
 </section>
-<section id="results" class="results">
+<section tabindex="-1" id="results" class="results">
   <div id="pirates" data-period="after">
     <div class="chapter"><span>Результаты · AAARR</span><span>Модельные данные</span></div>
     <div class="headline-row"><h2>Воронка покупок</h2>

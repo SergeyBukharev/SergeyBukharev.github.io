@@ -92,7 +92,7 @@
     slide(getComputedStyle(dialog).transform, 'translateY(100%)', 220, () => {
       dialog.close();
       dialog.querySelector('iframe').remove();
-      dialog.classList.remove('closing');
+      dialog.classList.remove('closing', 'loading');
       link.focus({ preventScroll: true });
       // Focusing a control inside the frame can also scroll its parent in WebKit.
       const offset = link.getBoundingClientRect().top - linkTop;
@@ -114,9 +114,12 @@
     event.preventDefault();
     linkTop = link.getBoundingClientRect().top;
     const frame = document.createElement('iframe');
+    dialog.classList.add('loading');
     frame.title = dialog.getAttribute('aria-label');
     frame.src = link.href;
     frame.addEventListener('load', () => {
+      if (!dialog.contains(frame)) return;
+      dialog.classList.remove('loading');
       frame.contentDocument?.addEventListener('keydown', event => {
         if (event.key === 'Escape') escape(event);
       });

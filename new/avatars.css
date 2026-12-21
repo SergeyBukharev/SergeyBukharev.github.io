@@ -65,25 +65,3 @@
 @media (max-width: 351px) {
   #greeting { gap: 6px; padding-inline: 10px; }
 }
-
-/* Leave the fixed controls clear of the tabs on short phones. */
-@media (max-width: 540px) and (max-height: 745px) {
-  .home { --section-gap: 16px; }
-  .bio { font-size: .9375rem; line-height: 1.35; }
-}
-@media (max-width: 540px) and (max-height: 685px) {
-  .profile { gap: 10px; }
-  .portrait { margin-bottom: 0; }
-  .bio { font-size: .875rem; }
-}
-@media (max-width: 540px) and (max-height: 659px) {
-  .profile {
-    min-height: calc(100svh - var(--top) - var(--section-gap));
-    align-content: start;
-  }
-  @media (min-height: 600px) {
-    .profile { gap: 16px; }
-    .portrait { margin-bottom: 16px; }
-    .bio { font-size: .9375rem; }
-  }
-}
