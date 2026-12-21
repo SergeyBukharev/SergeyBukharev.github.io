@@ -107,6 +107,9 @@
     <image:image>
       <image:loc>https://sergeybukharev.github.io/new/media/web.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://sergeybukharev.github.io/new/media/golos.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://sergeybukharev.github.io/new/ds-svyaznoy/</loc>
@@ -1032,5 +1035,8 @@
     <image:image>
       <image:loc>https://sergeybukharev.github.io/images/0902a2a369a82440038c4ffb8646f273f1cb9eb4_public.webp</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://sergeybukharev.github.io/GOLOS/</loc>
   </url>
 </urlset>
