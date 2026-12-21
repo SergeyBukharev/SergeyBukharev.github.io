@@ -87,9 +87,52 @@
   const portrait = index => index === stickman && document.documentElement.dataset.theme === 'light'
     ? ['34', 'no', 'Hei!', '●'] : avatars[index];
 
+  // The greeting uses the character's language, the image description uses the visitor's.
+  const descriptions = {
+    '01': ['Сергей Бухарев в голубой футболке с рюкзаком', 'Sergey Bukharev in a blue T-shirt with a backpack'],
+    '02': ['Ковбой в шляпе и кожаном жилете', 'A cowboy in a hat and a leather vest'],
+    '03': ['Рисованный персонаж в бежевой футболке и кедах', 'A cartoon character in a beige T-shirt and sneakers'],
+    '04': ['Вид со спины на бирюзовую футболку и чёрный рюкзак', 'A turquoise T-shirt and black backpack seen from behind'],
+    '05': ['Сергей в чёрной куртке и белой футболке', 'Sergey in a black jacket and white T-shirt'],
+    '06': ['Персонаж из кубиков с рюкзаком', 'A blocky character with a backpack'],
+    '07': ['Сергей в рыжей куртке с рюкзаком', 'Sergey in a brown jacket with a backpack'],
+    '09': ['Жёлтый мультяшный персонаж в голубой футболке', 'A yellow cartoon character in a blue T-shirt'],
+    '10': ['Бородатый путешественник в зелёной куртке', 'A bearded traveller in a green jacket'],
+    '11': ['Персонаж в оранжевой рубашке, галстуке и шортах', 'A character wearing an orange shirt, a tie and shorts'],
+    '12': ['За плечом Сергея появляется механическая рука', 'A mechanical arm appears behind Sergey’s shoulder'],
+    '13': ['Механические детали покрывают лицо и плечо персонажа', 'Mechanical parts cover the character’s face and shoulder'],
+    '14': ['Фантастическое существо с красными отростками', 'A fantasy creature with red tendrils'],
+    '15': ['Геометрическая иллюстрация человека с рюкзаком', 'A geometric illustration of a person with a backpack'],
+    '18': ['Скетч Сергея синей ручкой', 'A blue ink sketch of Sergey'],
+    '19': ['Сергей в белой водолазке и джинсах', 'Sergey in a white turtleneck and jeans'],
+    '20': ['Сергей в тёмной куртке с красными полосами', 'Sergey in a dark jacket with red stripes'],
+    '21': ['Киборг в металлической броне', 'A cyborg in metal armour'],
+    '22': ['Фантастический персонаж с огненными щупальцами', 'A fantasy character with fiery tentacles'],
+    '23': ['Персонаж с пурпурной бронёй на плече и руке', 'A character with purple shoulder and arm armour'],
+    '24': ['Игровой персонаж с красными прожилками на плече', 'A game character with red streaks on one shoulder'],
+    '25': ['Персонаж в красно-золотом костюме', 'A character in a red and gold suit'],
+    '26': ['Сергей в деловом костюме с галстуком', 'Sergey in a business suit and tie'],
+    '27': ['Персонаж в тёмной форме и высоких сапогах', 'A character in a dark uniform and tall boots'],
+    '28': ['Персонаж в рабочем комбинезоне с поясом для инструментов', 'A character in overalls with a tool belt'],
+    '29': ['Иллюстрация джентльмена в костюме среди пузырей', 'An illustrated gentleman in a suit surrounded by bubbles'],
+    '30': ['Рисованный Сергей в голубой футболке с принтом', 'An illustration of Sergey in a printed blue T-shirt'],
+    '31': ['Сергей на фоне ярких комиксных вспышек', 'Sergey against a colourful comic book burst'],
+    '32': ['Сергей в солнцезащитных очках и белой футболке', 'Sergey in sunglasses and a white T-shirt'],
+    '33': ['Персонаж в клетчатом килте с волынкой', 'A character in a tartan kilt holding bagpipes'],
+    '34': ['Чёрный человечек из линий', 'A black stick figure'],
+    '35': ['Сергей в образе, наполовину нарисованном карандашом', 'Sergey half transformed into a pencil sketch'],
+    '36': ['Белый человечек из линий', 'A white stick figure'],
+    '37': ['Сергей в кожаной куртке с шипами', 'Sergey in a studded leather jacket'],
+    '38': ['Сергей в тёмно-серой футболке', 'Sergey in a charcoal T-shirt'],
+    '39': ['Сергей в прозрачном дождевике', 'Sergey in a transparent raincoat']
+  };
+  function describe(index) {
+    return descriptions[portrait(index)[0]][document.documentElement.lang === 'en' ? 1 : 0];
+  }
+
   function load(index) {
     const image = new Image(438, 753);
-    image.alt = '';
+    image.alt = describe(index);
     image.draggable = false;
     image.src = path + portrait(index)[0] + '.webp';
     return image;
@@ -122,6 +165,7 @@
     }
     if (index !== requested || index === shown) return;
     shown = index;
+    image.alt = describe(index);
     button.classList.remove('loading', 'in-view');
     dismiss();
     const previous = button.lastElementChild;
@@ -259,6 +303,10 @@
     event.stopPropagation(); // Ctrl+arrows should not also change the focused tab.
     change(event.key === 'ArrowLeft' ? -1 : 1);
   }, true);
+
+  new MutationObserver(() => {
+    button.lastElementChild.alt = describe(shown);
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
   // The light and dark drawings share one position in the sequence.
   new MutationObserver(() => {

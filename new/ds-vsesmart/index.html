@@ -8,6 +8,7 @@
   <meta name="description" content="Перевёл UI-кит на токены и связал компоненты с кодом. Проектирование экранов ускорилось примерно на 35%.">
   <meta name="author" content="Сергей Бухарев">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="author" href="/humans.txt">
   <link rel="canonical" href="https://sergeybukharev.github.io/new/ds-vsesmart/">
   <link rel="image_src" href="https://sergeybukharev.github.io/new/media/previews/ds-vsesmart-kv.webp">
   <meta property="og:title" content="Всёсмарт · Дизайн-система · Сергей Бухарев">
@@ -33,22 +34,22 @@
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://sergeybukharev.github.io/new/#website",
-        "url": "https://sergeybukharev.github.io/new/",
+        "@id": "https://sergeybukharev.github.io/#website",
+        "url": "https://sergeybukharev.github.io/",
         "name": "Сергей Бухарев · Продуктовый дизайнер",
         "inLanguage": "ru",
         "author": {
-          "@id": "https://sergeybukharev.github.io/new/#person"
+          "@id": "https://sergeybukharev.github.io/#person"
         }
       },
       {
         "@type": "Person",
-        "@id": "https://sergeybukharev.github.io/new/#person",
+        "@id": "https://sergeybukharev.github.io/#person",
         "name": "Сергей Бухарев",
         "alternateName": "Sergey Bukharev",
         "jobTitle": "Продуктовый дизайнер",
-        "url": "https://sergeybukharev.github.io/new/",
-        "image": "https://sergeybukharev.github.io/new/media/previews/home.webp",
+        "url": "https://sergeybukharev.github.io/",
+        "image": "https://sergeybukharev.github.io/new/media/avatars/01.webp",
         "sameAs": [
           "https://t.me/SergeyBuharev"
         ],
@@ -68,13 +69,14 @@
         "description": "Перевёл UI-кит на токены и связал компоненты с кодом. Проектирование экранов ускорилось примерно на 35%.",
         "inLanguage": "ru",
         "isPartOf": {
-          "@id": "https://sergeybukharev.github.io/new/#website"
+          "@id": "https://sergeybukharev.github.io/#website"
         },
         "primaryImageOfPage": {
           "@type": "ImageObject",
           "url": "https://sergeybukharev.github.io/new/media/previews/ds-vsesmart-kv.webp",
           "width": 1200,
-          "height": 630
+          "height": 630,
+          "caption": "Мобильная витрина и элементы дизайн-системы Всёсмарт. Слева внизу — аватар Сергея Бухарева."
         },
         "breadcrumb": {
           "@type": "BreadcrumbList",
@@ -105,7 +107,7 @@
         "description": "Перевёл UI-кит на токены и связал компоненты с кодом. Проектирование экранов ускорилось примерно на 35%.",
         "image": "https://sergeybukharev.github.io/new/media/previews/ds-vsesmart-kv.webp",
         "author": {
-          "@id": "https://sergeybukharev.github.io/new/#person"
+          "@id": "https://sergeybukharev.github.io/#person"
         },
         "inLanguage": "ru",
         "mainEntityOfPage": {
@@ -137,35 +139,35 @@
     <section id="part-1" tabindex="-1">
       <h2 data-en="The challenge">Задача</h2>
       <figure>
-        <a class="visual" href="/new/media/full/system.webp" aria-haspopup="dialog"><span class="cover system"><img src="/new/media/system.webp" alt="Мобильная витрина и элементы дизайн-системы Всёсмарт" data-alt="Vsesmart mobile store and UI components" width="940" height="752" fetchpriority="high" decoding="async"></span><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
+        <a class="visual" href="/new/media/full/system.webp" aria-haspopup="dialog"><span class="cover system"><img src="/new/media/system.webp" alt="Экран розыгрыша, иконки и фирменная палитра «Всёсмарт»" data-alt="Vsesmart prize draw screen, icons and brand palette" width="940" height="752" fetchpriority="high" decoding="async"></span><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
       </figure>
       <p data-en="The website and mobile store grew in parallel. Similar components accumulated in the library and designers had to reconcile differences by hand.">Веб-версия и мобильный магазин росли параллельно. В библиотеке появлялись похожие компоненты, а дизайнеры вручную исправляли расхождения в макетах.</p>
     </section>
     <section id="part-2" tabindex="-1">
       <h2 data-en="From styles to tokens">От стилей к токенам</h2>
       <figure>
-        <a class="visual" href="/new/media/full/ds-tokens.webp" aria-haspopup="dialog"><img src="/new/media/ds-tokens.webp" alt="Шкала отступов и элементы интерфейса" data-alt="Spacing scale and interface elements" width="1320" height="550" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
+        <a class="visual" href="/new/media/full/ds-tokens.webp" aria-haspopup="dialog"><img src="/new/media/ds-tokens.webp" alt="Шкала отступов, тени и радиусы скругления в дизайн-системе «Всёсмарт»" data-alt="Spacing scale, shadows and corner radii in the Vsesmart design system" width="1320" height="550" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
       </figure>
       <p data-en="I broke the kit down into basic elements. The developers and I agreed on how to name and use colours, type, spacing and states in Figma and SCSS.">Разобрал UI-кит на базовые элементы. Вместе с разработчиками договорился, как называть и использовать цвета, шрифты, отступы и состояния в Figma и SCSS.</p>
     </section>
     <section id="part-3" tabindex="-1">
       <h2 data-en="Reuse across platforms">Повторное использование</h2>
       <figure>
-        <a class="visual" href="/new/media/full/ds-states.webp" aria-haspopup="dialog"><img src="/new/media/ds-states.webp" alt="Компоненты и их состояния в Figma" data-alt="Components and their states in Figma" width="1320" height="932" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
+        <a class="visual" href="/new/media/full/ds-states.webp" aria-haspopup="dialog"><img src="/new/media/ds-states.webp" alt="Уведомления, выбор времени, пагинация и выпадающие списки в Figma" data-alt="Notifications, time picker, pagination and dropdowns in Figma" width="1320" height="932" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
       </figure>
       <p data-en="I created component variants for different flows, documented when to use them and set up regular reviews with the team.">Собрал варианты компонентов для разных сценариев и описал правила их использования. Настроил регулярную проверку изменений с командой.</p>
     </section>
     <section id="part-4" tabindex="-1">
       <h2 data-en="In the store">В продукте</h2>
       <figure>
-        <a class="visual" href="/new/media/full/ds-catalog.webp" aria-haspopup="dialog"><img src="/new/media/ds-catalog.webp" alt="Карточка товара на сайте магазина" data-alt="Desktop product detail page" width="1320" height="688" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
+        <a class="visual" href="/new/media/full/ds-catalog.webp" aria-haspopup="dialog"><img src="/new/media/ds-catalog.webp" alt="Карточка умной колонки с характеристиками, ценой и кнопкой покупки" data-alt="A smart speaker product page with specifications, price and a buy button" width="1320" height="688" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
       </figure>
       <p data-en="I checked the library against the product page and mobile flows. The same elements work in the catalogue, cart and promotions.">Проверил библиотеку на карточке товара и в мобильных сценариях. Одни и те же элементы работают в витрине, корзине и промоакциях.</p>
     </section>
     <section id="part-5" tabindex="-1">
       <h2 data-en="Outcome">Результат</h2>
       <figure>
-        <a class="visual" href="/new/media/full/ds-mobile.webp" aria-haspopup="dialog"><img src="/new/media/ds-mobile.webp" alt="Мобильные экраны промоакции" data-alt="Mobile promotional screens" width="1320" height="888" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
+        <a class="visual" href="/new/media/full/ds-mobile.webp" aria-haspopup="dialog"><img src="/new/media/ds-mobile.webp" alt="Четыре этапа розыгрыша приза на телефоне" data-alt="Four stages of a prize draw on mobile" width="1320" height="888" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
       </figure>
       <p data-en="The team used existing components for over 80% of new interfaces. Design took about 35% less time and UI inconsistencies in releases fell by about 30%.">Больше 80% новых интерфейсов команда собирала из готовых компонентов. На дизайн уходило примерно на 35% меньше времени, а расхождений в релизах стало на 30% меньше.</p>
     </section>
