@@ -4,44 +4,144 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1a1b1d">
-  <title data-en="Vsesmart · Progressive cashback · Sergey Bukharev">Всёсмарт · Прогрессивный кешбэк · Сергей Бухарев</title>
-  <meta name="description" content="Спроектировал прогрессивную скидку и кешбэк. Конверсия в покупку дополнительных товаров выросла на 26%.">
+  <title data-en="Vsesmart · Improving the cart and checkout · Sergey Bukharev">Всёсмарт · UX-улучшения корзины и чекаута · Сергей Бухарев</title>
+  <meta name="description" content="Как мы исследовали корзину, проверяли гипотезы и снизили отток покупателей на 16%.">
   <link rel="canonical" href="https://sergeybukharev.github.io/new/vsesmart-cashback/">
-  <meta property="og:title" content="Всёсмарт · Прогрессивный кешбэк · Сергей Бухарев">
-  <meta property="og:description" content="Спроектировал прогрессивную скидку и кешбэк. Конверсия в покупку дополнительных товаров выросла на 26%.">
+  <meta property="og:title" content="Всёсмарт · UX-улучшения корзины и чекаута · Сергей Бухарев">
+  <meta property="og:description" content="Как мы исследовали корзину, проверяли гипотезы и снизили отток покупателей на 16%.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://sergeybukharev.github.io/new/vsesmart-cashback/">
-  <meta property="og:image" content="https://sergeybukharev.github.io/new/media/cashback.webp">
+  <meta property="og:image" content="https://sergeybukharev.github.io/new/media/vs-store.webp">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/new/fonts/latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/new/fonts/cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/new/site.js?v=69cd6442"></script>
-  <link rel="stylesheet" href="/new/style.css?v=eb80f782">
+  <link rel="stylesheet" href="/new/style.css?v=612adad4">
+  <link rel="stylesheet" href="case.css?v=bb3cb4e6">
+  <script defer src="case.js?v=6b2ceff4"></script>
 </head>
 <body>
   <main id="top" class="case" tabindex="-1">
     <nav class="case-controls" aria-label="Навигация по кейсу" data-label="Project navigation">
       <a class="control back" href="/new/#vsesmart-cashback"><span aria-hidden="true">←</span><span data-en="Back">Назад</span></a>
-      <button class="control" id="book" type="button" aria-haspopup="dialog" aria-label="Содержание" data-label="Contents"><img src="/new/media/contents.svg" width="24" height="24" alt=""></button>
+      <button class="control" id="book" type="button" aria-haspopup="dialog" aria-label="Контекст и содержание" data-label="Context and contents"><img src="/new/media/contents.svg" width="24" height="24" alt=""><span data-en="Context">Контекст</span></button>
     </nav>
     <header>
-      <h1 data-en="Vsesmart · Progressive cashback">Всёсмарт · Прогрессивный кешбэк</h1>
-      <p data-en="I designed a progressive discount and cashback offer. Conversion for add-on purchases rose by 26%.">Спроектировал прогрессивную скидку и кешбэк. Конверсия в покупку дополнительных товаров выросла на 26%.</p>
-    </header>
-    <section id="part-1" tabindex="-1">
-      <h2 data-en="The challenge">Задача</h2>
+      <h1 data-en="Vsesmart · Improving the cart and checkout">Всёсмарт · UX-улучшения корзины и чекаута</h1>
       <figure>
-        <a class="visual" href="/new/media/cashback.webp" aria-haspopup="dialog"><span class="cover cashback"><img src="/new/media/cashback.webp" alt="Акция 11.11 и индикатор скидки в мобильном магазине Всёсмарт" data-alt="The 11.11 offer and discount indicator in the Vsesmart mobile store" width="1280" height="960" fetchpriority="high" decoding="async"><span class="reward"><img src="/new/media/percent.svg" width="44" height="44" alt=""></span></span><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
+        <a class="visual" href="/new/media/vs-store.webp" aria-haspopup="dialog"><img src="/new/media/vs-store.webp" alt="Главная страница Всёсмарт с акцией 11.11" data-alt="Vsesmart home screen with the 11.11 promotion" width="1400" height="1398" fetchpriority="high" decoding="async"></a>
       </figure>
-      <p data-en="Show how adding an item changes the deal. Shoppers need to see both the immediate discount and what they will earn after checkout.">Показать, как меняется выгода, если добавить к заказу ещё один товар. Покупателю нужно понять и сумму скидки сейчас, и размер кешбэка после покупки.</p>
+    </header>
+    <section id="context" tabindex="-1">
+      <h2 data-en="Context">Контекст</h2>
+      <p data-en="Vsesmart sells appliances and smart devices and helps customers install and set them up.">Всёсмарт продаёт бытовую технику и умные устройства, помогает установить их и настроить умный дом.</p>
+      <figure>
+        <a class="visual" href="/new/media/vs-basket.webp" aria-haspopup="dialog"><img src="/new/media/vs-basket.webp" alt="Корзина Всёсмарт на смартфоне" data-alt="Vsesmart mobile shopping cart" width="1024" height="1024" loading="lazy" decoding="async"></a>
+        <figcaption data-en="Website and in-app WebView on iOS and Android">Сайт и WebView в приложениях для iOS и Android</figcaption>
+      </figure>
+      <p data-en="Customers shop for their homes and businesses. They can add installation or choose accessories when ordering a device.">Покупатели выбирают технику для дома и бизнеса. Вместе с устройством они могут заказать установку или подобрать аксессуары.</p>
     </section>
-    <section id="part-2" tabindex="-1">
-      <h2 data-en="Two parts of the offer">Скидка и кешбэк</h2>
-      <p data-en="The 11.11 offer advertised up to 60% in savings. I split the banner into 30% off and 30% cashback, then placed the reward amount next to each product’s price.">В акции 11.11 общая выгода достигала 60%. В баннере разделил её на две части — скидку 30% и кешбэк 30%. В карточках товаров показал сумму бонусов рядом с ценой.</p>
+    <section id="role" tabindex="-1">
+      <h2 data-en="Team and role">Команда и моя роль</h2>
+      <p data-en="I worked as the product designer alongside an art director, analyst, product manager and developer.">Работал продуктовым дизайнером вместе с арт-директором, аналитиком, продакт-менеджером и разработчиком.</p>
+      <p data-en="I mapped the steps from product page to payment, compared competitors’ solutions, built prototypes and helped test them before launch.">Разобрал путь от карточки товара до оплаты, сравнил решения конкурентов, собрал прототипы и участвовал в тестировании перед запуском.</p>
     </section>
-    <section id="part-3" tabindex="-1">
-      <h2 data-en="Outcome">Результат</h2>
-      <p data-en="Conversion for add-on purchases increased by 26%.">Конверсия в покупку дополнительных товаров выросла на 26%.</p>
+    <section id="task" tabindex="-1">
+      <h2 data-en="Goals">Задачи</h2>
+      <p data-en="Our first-quarter goal was to improve checkout conversion. I needed to find where shoppers dropped off and what stopped them from continuing.">В первом квартале команда хотела повысить конверсию в оформление заказа. Мне нужно было найти, где покупатели останавливаются и что мешает им продолжить.</p>
+      <figure>
+        <a class="visual" href="/new/media/vs-old-basket.webp" aria-haspopup="dialog"><img src="/new/media/vs-old-basket.webp" alt="Старая корзина с товарами и кнопкой оформления заказа" data-alt="Original cart with items and a checkout button" width="1024" height="1024" loading="lazy" decoding="async"></a>
+        <figcaption data-en="The original cart">Старая версия корзины</figcaption>
+      </figure>
+    </section>
+    <section id="research" tabindex="-1">
+      <h2 data-en="Research">Исследования</h2>
+      <div class="method">
+        <h3 data-en="Competitive review">Анализ конкурентов</h3>
+        <ul>
+          <li data-en="16 direct competitors">16 прямых конкурентов</li>
+          <li data-en="12 indirect competitors">12 косвенных</li>
+        </ul>
+      </div>
+      <div class="method">
+        <h3 data-en="User research">Исследование пользователей</h3>
+        <ul>
+          <li data-en="Shopper interviews">Интервью с покупателями</li>
+          <li data-en="Rapid iterative testing (RITE)">Тестирование по методу RITE</li>
+          <li data-en="User flows and customer journey mapping">Разбор сценариев и карты пути клиента</li>
+        </ul>
+      </div>
+      <div class="method">
+        <h3 data-en="Analytics">Аналитика</h3>
+        <ul>
+          <li data-en="Popular categories and products">Популярные категории и товары</li>
+          <li data-en="Entry and exit points">Точки входа и выхода</li>
+          <li data-en="Search queries and feedback from support">Поисковые запросы и отзывы в поддержке</li>
+        </ul>
+      </div>
+    </section>
+    <section id="hypotheses" tabindex="-1">
+      <h2 data-en="Hypotheses">Гипотезы</h2>
+      <p data-en="Before the interviews, I wrote 48 hypotheses about the product page, cart and checkout. Here are two examples.">До интервью я сформулировал 48 гипотез о том, как улучшить карточку товара, корзину и оформление заказа. Вот два примера.</p>
+      <div class="examples" role="group" aria-label="Примеры решений" data-label="Design examples">
+        <div aria-live="polite" aria-atomic="true">
+          <article>
+            <small data-en="Hypothesis">Гипотеза</small>
+            <h3 data-en="A progressive discount or cashback?">Прогрессивная скидка или кешбэк?</h3>
+            <figure class="phone">
+              <a class="visual" href="/new/media/vs-total.webp" aria-haspopup="dialog"><img src="/new/media/vs-total.webp" alt="Индикатор скидки в корзине со следующим порогом и шкалой бонусов" data-alt="Discount progress and the next threshold in the cart" width="874" height="1830" loading="lazy" decoding="async"></a>
+            </figure>
+            <details>
+              <summary><span data-en="Details">Подробнее</span><span data-en="Close">Свернуть</span></summary>
+              <p data-en="Shoppers earned cashback after paying. I wanted them to see the benefit in the cart. A progress bar below the total shows how much more they need to spend for the next discount.">Кешбэк начисляли после покупки. Я предложил показать выгоду ещё в корзине. Шкала под итоговой суммой подсказывает, сколько нужно добавить до следующей скидки.</p>
+              <p data-en="For example, adding ₽800 unlocks a 10% discount. Shoppers can open the offer terms just below the progress bar.">Например, покупатель видит, что ещё 800 ₽ в корзине дадут скидку 10%. Условия акции можно открыть прямо под шкалой.</p>
+              <figure class="inset">
+                <a class="visual" href="/new/media/vs-reward.webp" aria-haspopup="dialog"><img src="/new/media/vs-reward.webp" alt="Подсказка о скидке 10% при добавлении товаров на 800 ₽" data-alt="A prompt to spend another ₽800 for 10% off" width="840" height="1698" loading="lazy" decoding="async"></a>
+              </figure>
+            </details>
+          </article>
+          <article hidden>
+            <small data-en="Interface issue">Проблема интерфейса</small>
+            <h3 data-en="Keep the cart and favourites together">Корзина и избранное должны быть рядом</h3>
+            <figure class="phone favourite">
+              <a class="visual" href="/new/media/vs-basket.webp" aria-haspopup="dialog"><img src="/new/media/vs-basket.webp" alt="Кнопка добавления в избранное в строке товара" data-alt="The favourite button on a cart item" width="1024" height="1024" loading="lazy" decoding="async"></a>
+            </figure>
+            <details>
+              <summary><span data-en="Details">Подробнее</span><span data-en="Close">Свернуть</span></summary>
+              <p data-en="Shoppers can save an item from the cart when they are not ready to buy. For returning customers, I proposed reserving items with loyalty points.">Если человек пока не готов к покупке, товар можно сохранить прямо в корзине. Для постоянных клиентов я предложил ещё один вариант — зарезервировать товар за бонусы.</p>
+              <p data-en="The hypothesis was partly confirmed. More than 400 customers joined the loyalty programme after the cart switch and reservations launched.">Гипотеза подтвердилась частично. После запуска переключателя в корзине и резервирования к программе лояльности присоединились более 400 клиентов.</p>
+            </details>
+          </article>
+        </div>
+        <button type="button" class="previous" aria-label="Предыдущий пример" data-label="Previous example"><span aria-hidden="true">←</span></button>
+        <button type="button" class="forward" aria-label="Следующий пример" data-label="Next example"><span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+    <section id="design" tabindex="-1">
+      <h2 data-en="Design outcomes">Результаты проектирования</h2>
+      <ul class="stats">
+        <li><strong data-en="64 concepts">64 варианта</strong><span data-en="I explored different interfaces to test the hypotheses.">Подготовил варианты интерфейса для проверки гипотез.</span></li>
+        <li><strong data-en="12 prototypes">12 прототипов</strong><span data-en="I built interactive prototypes with animation and alternative paths.">Собрал интерактивные сценарии с анимацией и разными вариантами действий.</span></li>
+        <li><strong data-en="26 assets">26 материалов</strong><span data-en="I handed off icons and artwork in SVG and WebP.">Передал в разработку иконки и графику в SVG и WebP.</span></li>
+        <li><strong data-en="−2 components">−2 компонента</strong><span data-en="I consolidated similar components in the design system.">Объединил похожие компоненты в дизайн-системе.</span></li>
+      </ul>
+    </section>
+    <section id="results" tabindex="-1">
+      <figure>
+        <a class="visual" href="/new/media/vs-basket.webp" aria-haspopup="dialog"><img src="/new/media/vs-basket.webp" alt="Корзина с двумя товарами и итоговой суммой заказа" data-alt="Shopping cart showing two items and the order total" width="1024" height="1024" loading="lazy" decoding="async"></a>
+      </figure>
+      <h2 data-en="Results after launch">Результаты внедрения</h2>
+      <ul class="stats">
+        <li><strong data-en="−16%">−16%</strong><span data-en="Decrease in cart abandonment.">Снизился отток покупателей из корзины.</span></li>
+        <li><strong data-en="+18.4%">+18,4%</strong><span data-en="Increase in checkout conversion with the progressive discount in the first three months.">Выросла конверсия в оформление заказа с прогрессивной скидкой за три месяца после запуска.</span></li>
+        <li><strong data-en="+20%">+20%</strong><span data-en="Increase in the share of orders with services or accessories.">Выросла доля заказов с услугами или аксессуарами.</span></li>
+        <li><strong data-en="+1,200">+1 200</strong><span data-en="More customers made a second purchase.">Столько покупателей вернулись за второй покупкой.</span></li>
+        <li><strong data-en="+0.4%">+0,4%</strong><span data-en="Increase in customer lifetime value (LTV).">Выросла ценность клиента за всё время покупок (LTV).</span></li>
+      </ul>
+    </section>
+    <section id="takeaway" tabindex="-1">
+      <h2 data-en="What I learned">Что я вынес из проекта</h2>
+      <p data-en="What seemed obvious to me could be confusing for shoppers. Recurring problems in interviews and support requests helped me decide what to improve next.">То, что казалось мне очевидным, вызывало у покупателей вопросы. По повторяющимся трудностям на интервью и обращениям в поддержку я определил, что стоит улучшить в следующих версиях.</p>
     </section>
     <footer>
       <p data-en="Next project">Следующий проект</p>
@@ -51,9 +151,14 @@
   <dialog id="contents" aria-labelledby="contents-title">
     <header><h2 id="contents-title" data-en="Contents">Содержание</h2><button type="button" class="control close" aria-label="Закрыть" data-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
     <nav>
-      <a href="#part-1" data-en="The challenge">Задача</a>
-      <a href="#part-2" data-en="Two parts of the offer">Скидка и кешбэк</a>
-      <a href="#part-3" data-en="Outcome">Результат</a>
+      <a href="#context" data-en="Context">Контекст</a>
+      <a href="#role" data-en="Team and role">Команда и моя роль</a>
+      <a href="#task" data-en="Goals">Задачи</a>
+      <a href="#research" data-en="Research">Исследования</a>
+      <a href="#hypotheses" data-en="Hypotheses">Гипотезы</a>
+      <a href="#design" data-en="Design outcomes">Результаты проектирования</a>
+      <a href="#results" data-en="Results after launch">Результаты внедрения</a>
+      <a href="#takeaway" data-en="What I learned">Что я вынес из проекта</a>
     </nav>
   </dialog>
   <dialog id="viewer" aria-label="Просмотр изображения" data-label="Image viewer">

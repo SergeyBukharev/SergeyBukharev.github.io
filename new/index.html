@@ -16,12 +16,19 @@
   <link rel="preload" href="/new/fonts/latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/new/fonts/cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
   <script src="/new/site.js?v=69cd6442"></script>
-  <link rel="stylesheet" href="/new/style.css?v=eb80f782">
+  <link rel="stylesheet" href="/new/style.css?v=612adad4">
+  <link rel="stylesheet" href="/new/avatars.css?v=9c93e08f">
+  <script defer src="/new/avatars.js?v=3b846c87"></script>
 </head>
-<body>
+<body class="home">
   <main id="top" tabindex="-1">
     <header class="profile">
-      <div class="portrait"><img src="/new/media/portrait.webp" alt="Сергей Бухарев" data-alt="Sergey Bukharev" width="411" height="708" fetchpriority="high" decoding="async"></div>
+      <div class="portrait">
+        <button id="avatar" type="button" aria-label="Сменить аватар" data-label="Change avatar" aria-keyshortcuts="Control+ArrowLeft Control+ArrowRight">
+          <img src="/new/media/avatars/01.webp" alt="" width="438" height="753" draggable="false" fetchpriority="high">
+        </button>
+        <div id="greeting" role="status" aria-atomic="true"></div>
+      </div>
       <h1 data-en="Sergey Bukharev">Сергей Бухарев</h1>
       <div class="bio">
         <p data-en="Product designer with six years&#10;in e-commerce and SaaS.&#10;I run user research,&#10;build design systems in code&#10;and prototype with AI.">Продуктовый дизайнер.
@@ -46,10 +53,10 @@
     <div id="work" role="tabpanel" aria-labelledby="work-tab">
       <article id="vsesmart-cashback">
         <a href="/new/vsesmart-cashback/" class="featured">
-          <h2 data-en="Vsesmart · Progressive cashback">Всёсмарт · Прогрессивный кешбэк</h2>
+          <h2 data-en="Vsesmart · Improving the cart and checkout">Всёсмарт · UX-улучшения корзины и чекаута</h2>
           <span class="visual"><span class="cover cashback"><img src="/new/media/cashback.webp" alt="" width="1280" height="960" fetchpriority="high" decoding="async"><span class="reward"><img src="/new/media/percent.svg" width="44" height="44" alt=""></span></span><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></span>
         </a>
-        <p data-en="I designed a progressive discount and cashback offer. Conversion for add-on purchases rose by 26%.">Спроектировал прогрессивную скидку и кешбэк. Конверсия в покупку дополнительных товаров выросла на 26%.</p>
+        <p data-en="I redesigned the cart and showed shoppers how to unlock the next discount. Checkout conversion with the offer rose by 18.4% in three months.">Обновил корзину и показал, сколько осталось до следующей скидки. За три месяца конверсия в оформление заказа с прогрессивной скидкой выросла на 18,4%.</p>
       </article>
       <article id="ds-svyaznoy">
         <a href="/new/ds-svyaznoy/" class="featured">
