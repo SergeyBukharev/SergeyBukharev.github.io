@@ -102,8 +102,9 @@
 
   function escape(event) {
     if (event.defaultPrevented) return;
-    event.preventDefault();
     const doc = dialog.querySelector('iframe')?.contentDocument;
+    if (doc?.querySelector('#viewer[open]')) return;
+    event.preventDefault();
     const nested = doc?.querySelector('#discountSheet.is-open #sheetClose');
     if (nested) nested.click();
     else dismiss();

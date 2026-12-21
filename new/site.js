@@ -114,6 +114,91 @@
     updateScroll();
   }
 
+  function initContacts() {
+    const email = document.querySelector('.contacts a[href^="mailto:"]');
+    const address = email.getAttribute('href').slice(7);
+    const toast = byId('copy-toast');
+    const status = toast.querySelector('[role="status"]');
+    const close = toast.querySelector('button');
+    let timer;
+    let copied;
+    let animation;
+
+    async function copy() {
+      try {
+        await navigator.clipboard.writeText(address);
+        return true;
+      } catch {
+        // Older WebViews may allow a selection copy without the Clipboard API.
+        const field = document.createElement('textarea');
+        field.readOnly = true;
+        field.value = address;
+        field.style.cssText = 'position:fixed;inset:0 auto auto 0;opacity:0;font-size:16px';
+        document.body.append(field);
+        field.select();
+        field.setSelectionRange(0, address.length);
+        try { return document.execCommand('copy'); }
+        catch { return false; }
+        finally {
+          field.remove();
+          email.focus({ preventScroll: true });
+        }
+      }
+    }
+
+    function hide() {
+      clearTimeout(timer);
+      if (toast.hidden) return;
+      if (toast.contains(document.activeElement)) email.focus({ preventScroll: true });
+      animation?.cancel();
+      const finish = () => {
+        toast.hidden = true;
+        status.textContent = '';
+      };
+      if (reducedMotion.matches || !toast.animate) return finish();
+      animation = toast.animate([
+        { opacity: 1, transform: 'translateX(-50%)' },
+        { opacity: 0, transform: 'translate(-50%, var(--toast-offset)) scale(.97)' }
+      ], { duration: 155, easing: 'ease-in', fill: 'forwards' });
+      animation.onfinish = finish;
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      timer = setTimeout(hide, copied ? 3300 : 8000);
+    }
+
+    function updateText() {
+      // When copying is blocked, the address remains available to select.
+      status.textContent = copied ? (root.lang === 'en' ? 'Email copied' : 'Почта скопирована') : address;
+      toast.querySelector('svg').style.display = copied ? '' : 'none';
+    }
+
+    email.addEventListener('click', async event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      copied = await copy();
+      const entering = toast.hidden || animation?.playState === 'running';
+      animation?.cancel();
+      toast.hidden = false;
+      updateText();
+      if (entering && !reducedMotion.matches && toast.animate) {
+        animation = toast.animate([
+          { opacity: 0, transform: 'translate(-50%, var(--toast-offset)) scale(.96)' },
+          { opacity: 1, transform: 'translateX(-50%)' }
+        ], { duration: 290, easing: 'cubic-bezier(.16,1,.3,1)' });
+      }
+      schedule();
+    });
+    close.addEventListener('click', hide);
+    toast.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') clearTimeout(timer); });
+    toast.addEventListener('pointerleave', schedule);
+    toast.addEventListener('focusin', () => clearTimeout(timer));
+    toast.addEventListener('focusout', schedule);
+    byId('language').addEventListener('click', () => { if (!toast.hidden) updateText(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !toast.hidden) hide(); });
+  }
+
   function initTabs() {
     const tablist = document.querySelector('[role="tablist"]');
     const tabs = [...tablist.querySelectorAll('[role="tab"]')];
@@ -231,29 +316,138 @@
   function initViewer() {
     const viewer = byId('viewer');
     const pan = viewer.querySelector('.pan');
+    if (!viewer.showModal) return;
+    const slides = [];
+    const links = new Map();
+    let index = 0;
+    let counter;
+    let start;
+    let swiped = false;
 
-    document.querySelectorAll('figure a').forEach(link => {
+    // A picture reused in several sections should only appear once per tour.
+    for (const link of document.querySelectorAll('figure a.visual, figure template.clip, a.zoom-device, .evidence a')) {
+      if (link instanceof HTMLTemplateElement) {
+        slides.push(link.content.querySelector('video'));
+        continue;
+      }
+      if (!links.has(link.href)) {
+        links.set(link.href, slides.length);
+        slides.push(link);
+      }
       link.addEventListener('click', event => {
-        if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
+        if (event.defaultPrevented || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
         event.preventDefault();
-        const preview = link.querySelector('img');
-        const image = new Image();
-        image.alt = preview.alt;
-        image.src = preview.src;
-        pan.replaceChildren(image);
-        trackImage(image, pan);
+        index = links.get(link.href);
+        slides[index] = link;
+        swiped = false;
+        display(0);
         viewer.showModal();
-        if (link.href !== preview.src) {
-          const full = new Image();
-          full.onload = () => { image.src = full.src; };
-          full.src = link.href;
-        }
       });
-    });
+    }
+
+    function clearSlide() {
+      const video = pan.querySelector('video');
+      if (video) {
+        video.pause();
+        video.replaceChildren();
+        video.removeAttribute('src');
+        video.load();
+      }
+      start = null;
+      visibility?.unobserve(pan);
+      pan.classList.remove('zoomed', 'loading', 'in-view');
+      pan.replaceChildren();
+      pan.scrollTop = pan.scrollLeft = 0;
+    }
+
+    function display(direction) {
+      if (viewer.classList.contains('closing')) return;
+      clearSlide();
+      index = (index + direction + slides.length) % slides.length;
+      if (counter) counter.textContent = (index + 1) + ' / ' + slides.length;
+      const slide = slides[index];
+      let media;
+      if (slide instanceof HTMLVideoElement) {
+        media = document.importNode(slide, true);
+        if (root.lang === 'en') media.setAttribute('aria-label', media.dataset.label);
+        media.muted = true;
+        pan.append(media);
+        if (!reducedMotion.matches) media.play().catch(() => {});
+      } else {
+        const preview = slide.querySelector('img');
+        media = new Image();
+        media.draggable = false;
+        media.alt = preview.alt;
+        media.src = preview.currentSrc || preview.src;
+        pan.append(media);
+        trackImage(media, pan);
+        if (slide.href !== media.src) {
+          const full = new Image();
+          full.onload = () => {
+            if (pan.contains(media)) media.src = full.src;
+          };
+          full.src = slide.href;
+        }
+      }
+      if (direction && !reducedMotion.matches && media.animate) {
+        const x = Math.sign(direction) * 28;
+        media.animate([
+          { opacity: .35, transform: 'translateX(' + x + 'px)' },
+          { opacity: 1, transform: 'none' }
+        ], { duration: 230, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      }
+    }
+
+    if (slides.length > 1) {
+      const controls = document.createElement('div');
+      controls.className = 'media-controls';
+      counter = document.createElement('output');
+      counter.setAttribute('aria-live', 'polite');
+      function arrow(direction, name, ru, en, path) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = name;
+        button.setAttribute('aria-label', ru);
+        button.dataset.label = en;
+        button.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>';
+        button.addEventListener('click', () => display(direction));
+        return button;
+      }
+      const prev = arrow(-1, 'prev-media', 'Предыдущий слайд', 'Previous slide', 'm14.5 5-7 7 7 7');
+      const next = arrow(1, 'next-media', 'Следующий слайд', 'Next slide', 'm9.5 5 7 7-7 7');
+      controls.append(prev, counter, next);
+      viewer.append(controls);
+      viewer.addEventListener('keydown', event => {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.target.matches('video')) return;
+        const steps = { ArrowRight: 1, ArrowLeft: -1, Home: -index, End: slides.length - index - 1 };
+        if (!Object.hasOwn(steps, event.key)) return;
+        event.preventDefault();
+        if (steps[event.key]) display(steps[event.key]);
+      });
+
+      // Leave native video controls, pinch zoom and panning a magnified image alone.
+      pan.addEventListener('pointerdown', event => {
+        start = null;
+        swiped = false;
+        if (!event.isPrimary || event.pointerType === 'mouse' || pan.classList.contains('zoomed')) return;
+        if (event.target.matches('video') && event.clientY > event.target.getBoundingClientRect().bottom - 54) return;
+        start = event;
+      });
+      pan.addEventListener('pointercancel', () => { start = null; });
+      pan.addEventListener('pointerup', event => {
+        if (!start || event.pointerId !== start.pointerId) return;
+        const dx = event.clientX - start.clientX;
+        const dy = event.clientY - start.clientY;
+        start = null;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+        swiped = true;
+        display(dx < 0 ? 1 : -1);
+      });
+    }
 
     function zoom(event) {
       const image = pan.firstElementChild;
-      if (!image) return;
+      if (!(image instanceof HTMLImageElement) || !image.naturalWidth) return;
       const bounds = pan.getBoundingClientRect();
       const x = event?.clientX ?? bounds.left + bounds.width / 2;
       const y = event?.clientY ?? bounds.top + bounds.height / 2;
@@ -283,19 +477,20 @@
       }
     }
     pan.addEventListener('click', event => {
+      if (swiped && event.detail) {
+        event.preventDefault();
+        return;
+      }
       if (event.target === pan) dismiss(viewer);
-      else zoom(event);
+      else if (event.target.matches('img')) zoom(event);
     });
     pan.addEventListener('keydown', event => {
-      if (event.key === 'Enter' || event.key === ' ') {
+      if (event.target === pan && (event.key === 'Enter' || event.key === ' ')) {
         event.preventDefault();
         zoom();
       }
     });
-    viewer.addEventListener('close', () => {
-      pan.classList.remove('zoomed');
-      pan.replaceChildren();
-    });
+    viewer.addEventListener('close', clearSlide);
   }
 
   const visibility = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
@@ -385,14 +580,17 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    if (byId('viewer')) initViewer();
     if (byId('language')) initSettings();
     else if (root.lang === 'en') {
       for (const element of document.querySelectorAll('[data-en]')) element.textContent = element.dataset.en;
       for (const element of document.querySelectorAll('[data-label]')) element.setAttribute('aria-label', element.dataset.label);
     }
-    if (byId('work-tab')) initTabs();
+    if (byId('work-tab')) {
+      initTabs();
+      initContacts();
+    }
     if (byId('book')) initNavigation();
-    if (byId('viewer')) initViewer();
     initMedia();
     initPrefetch();
   });

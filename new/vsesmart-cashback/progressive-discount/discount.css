@@ -2648,10 +2648,6 @@ body {
     sans-serif;
   color: var(--ink);
 }
-::selection {
-  background: oklch(0.91349 0.0414 269.058);
-  color: oklch(0.33625 0.12248 267.691);
-}
 main,
 nav {
   max-width: 1200px;
@@ -6902,10 +6898,6 @@ button.level:hover .stage-label b {
       sans-serif;
     color: var(--ink);
   }
-  ::selection {
-    background: #d7e2ff;
-    color: #1c2f75;
-  }
   main,
   nav {
     max-width: 1200px;
@@ -9413,7 +9405,6 @@ body#top {
   overflow: auto;
   overscroll-behavior: contain;
   border-block: 1px solid var(--line);
-  scrollbar-width: thin;
 }
 .token-row {
   border-bottom: 1px solid #e5e6eb;

@@ -40,10 +40,10 @@ figcaption { margin-top: 4px; font-size: .75rem; color: var(--secondary); }
   background: white;
   color: #000;
   border-radius: 32px 32px 44px 44px;
-  text-align: center;
+  text-align: left;
   touch-action: pan-y pinch-zoom;
 }
-.examples small { display: block; color: #666; font-size: .75rem; }
+.examples small { display: block; color: #666; font-size: .75rem; max-width: 290px; margin-inline: auto; }
 .examples h3 {
   font-size: 1.125rem;
   line-height: 1.4;
