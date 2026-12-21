@@ -168,7 +168,7 @@
     }
   }
 
-  function greet() {
+  function greet(withSound = true) {
     dismiss();
     const [, lang, text, mark] = portrait(shown);
     const phrase = document.createElement('span');
@@ -198,50 +198,60 @@
         { duration: 220, delay: 2780, fill: 'forwards', easing: 'ease-in' });
     }
     hideTimer = setTimeout(dismiss, 3000);
-    playSound();
+    if (withSound) playSound();
   }
 
-  // Long press is the touch equivalent of a right click. Allow scrolling as usual.
-  let holdTimer;
-  let held = false;
-  let origin;
-  function cancelHold() {
-    clearTimeout(holdTimer);
-    origin = null;
+  let press;
+  function cancelPress() {
+    if (!press) return;
+    clearTimeout(press.timer);
+    press = null;
+    button.classList.remove('is-pressed');
+    dismiss();
   }
 
   button.addEventListener('pointerdown', event => {
-    cancelHold();
-    held = false;
-    if (event.pointerType !== 'touch' || !event.isPrimary) return;
-    origin = { x: event.clientX, y: event.clientY };
-    holdTimer = setTimeout(() => {
-      held = true;
-      greet();
-    }, 500);
+    if (event.button !== 0 || !event.isPrimary) return;
+    dismiss();
+    button.classList.add('is-pressed');
+    press = { id: event.pointerId, x: event.clientX, y: event.clientY, touch: event.pointerType === 'touch' };
+    if (press.touch) press.timer = setTimeout(() => greet(false), 500);
   });
   button.addEventListener('pointermove', event => {
-    if (origin && Math.hypot(event.clientX - origin.x, event.clientY - origin.y) > 10) cancelHold();
+    if (press?.id !== event.pointerId || !press.touch) return;
+    if (Math.hypot(event.clientX - press.x, event.clientY - press.y) > 10) cancelPress();
   });
-  for (const event of ['pointerup', 'pointercancel', 'pointerleave']) {
-    button.addEventListener(event, cancelHold);
+  button.addEventListener('pointerup', event => {
+    if (press?.id !== event.pointerId) return;
+    cancelPress();
+    const box = button.getBoundingClientRect();
+    if (event.clientX >= box.left && event.clientX <= box.right &&
+        event.clientY >= box.top && event.clientY <= box.bottom) change(1);
+  });
+  for (const type of ['pointercancel', 'pointerleave']) {
+    button.addEventListener(type, event => {
+      if (event.pointerId === press?.id) cancelPress();
+    });
   }
+  window.addEventListener('blur', cancelPress);
+  window.addEventListener('pagehide', cancelPress);
   button.addEventListener('contextmenu', event => {
     event.preventDefault();
-    const touch = origin || event.pointerType === 'touch';
-    cancelHold();
-    if (!held) greet();
-    held = Boolean(touch || held);
+    if (!press?.touch && event.pointerType !== 'touch') greet();
   });
   button.addEventListener('click', event => {
-    if (held && event.detail) return;
-    change(1);
+    // Pointer releases already advanced once. Keep native keyboard and AT activation.
+    if (!event.detail || !window.PointerEvent) change(1);
   });
   document.addEventListener('pointerdown', event => {
+    if (press && event.pointerId !== press.id) cancelPress();
     if (!button.contains(event.target)) dismiss();
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') dismiss();
+    if (event.key === 'Escape') {
+      cancelPress();
+      dismiss();
+    }
     if (!event.ctrlKey || event.shiftKey || event.altKey || event.metaKey ||
         event.target.isContentEditable || event.target.matches?.('input, textarea, select')) return;
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;

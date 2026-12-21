@@ -25,6 +25,16 @@
   transform-origin: 50% 92%;
 }
 
+/* Scale the drawing independently of its entrance spring and the hit area. */
+@media (prefers-reduced-motion: no-preference) {
+  #avatar img { transition: scale 160ms cubic-bezier(.2, .8, .2, 1); }
+  #avatar.is-pressed img { scale: .91; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #avatar.is-pressed img { opacity: .8; }
+}
+
 /* Also hide any outgoing figure still fading when the theme changes. */
 :root[data-theme="dark"] #avatar img[src$="/34.webp"],
 :root[data-theme="light"] #avatar img[src$="/36.webp"] {
