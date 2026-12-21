@@ -25,10 +25,10 @@
   transform-origin: 50% 92%;
 }
 
-/* Preserve the black and white line figures on matching backgrounds. */
+/* Also hide any outgoing figure still fading when the theme changes. */
 :root[data-theme="dark"] #avatar img[src$="/34.webp"],
 :root[data-theme="light"] #avatar img[src$="/36.webp"] {
-  filter: drop-shadow(0 0 1px var(--text)) drop-shadow(0 0 1px var(--text));
+  visibility: hidden;
 }
 
 #greeting {
@@ -37,10 +37,10 @@
   top: 10%;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   width: max-content;
   max-width: calc(100vw / var(--page-scale) - 100% - 48px);
-  padding: 9px 16px;
+  padding: 8px 16px;
   border-radius: 999px;
   background: var(--text);
   color: var(--page);
@@ -63,5 +63,5 @@
 #greeting .word, #greeting .letter { display: inline-block; white-space: pre; }
 
 @media (max-width: 351px) {
-  #greeting { gap: 6px; padding-inline: 10px; }
+  #greeting { gap: 4px; padding-inline: 8px; }
 }

@@ -82,20 +82,21 @@ function renderRing(ring, amount, rate) {
    The layer is decorative. The indicator and all interactions stay in the DOM. */
 function createWaveScene(host, ring, motion) {
   let canvas = host.querySelector('canvas');
+  const crestCenter = 0.47, crestSigma = 1.03, rimDecay = 1.35;
   const vGrid = `precision highp float;
 attribute vec3 aCenter; // position and cached radial absorption
-attribute vec4 aRim; // cached blur profile, geodesic arrival, periodic phase x/y
+attribute vec4 aRim; // cached blur profile, radial contact distance, periodic phase x/y
 uniform vec2 uBox,uOrigin;
 uniform vec4 uFronts[3];
 uniform float uRimUnit;
-uniform vec4 uRimClock[3]; // cos/sin and age envelope, calculated once per frame
+uniform vec4 uRimClock[3]; // cos/sin, age envelope and visible leading edge
 uniform mediump float uSide,uDots;
 varying mediump vec4 vColor;
 vec4 pulse(float r,vec4 front){
   if(front.z<=0.0)return vec4(0.0);
   float x=(r-front.x)/front.y;
   if(abs(x)>5.0)return vec4(0.0);
-  vec3 q=(vec3(x)+vec3(-.47,.56,1.52))/vec3(1.03,1.21,1.40);
+  vec3 q=(vec3(x)+vec3(-${crestCenter},.56,1.52))/vec3(${crestSigma},1.21,1.40);
   vec3 g=exp(-.5*q*q);
   return vec4((g.x-g.z)*5.8*min(1.0,30.0/front.y),g)*front.z;
 }
@@ -103,8 +104,9 @@ vec4 pulse(float r,vec4 front){
 // Compute the shape at vertices on the cached mesh, not per pixel.
 vec4 rimPulse(vec4 front,vec4 clock){
   if(clock.z<=0.0 || aRim.x<=0.0)return vec4(0.0);
-  float x=(front.x-aRim.y)/uRimUnit;
-  float a=smoothstep(0.0,.30,x)*(1.0-smoothstep(.48,1.55,x));
+  float onset=smoothstep(0.0,front.y,clock.w-aRim.y);
+  float crest=front.x+${crestCenter}*front.y;
+  float a=onset*(1.0-smoothstep(0.0,${rimDecay}*uRimUnit,crest-aRim.y));
   a*=clock.z;
   if(a<=0.0)return vec4(0.0);
   vec2 cs=clock.xy;
@@ -281,17 +283,7 @@ void main(){
       Q = Math.PI * rr * 0.5,
       P = 2 * (A + B) + 4 * Q;
     const cap = (x, a) => Math.max(0, Math.min(a, x));
-    const seeds = [
-      [cap(cx - rr, A), Math.hypot(cx - (rr + cap(cx - rr, A)), cy)],
-      [A + Q + cap(cy - rr, B), Math.hypot(w - cx, cy - (rr + cap(cy - rr, B)))],
-      [2 * A + B + 2 * Q - cap(cx - rr, A), Math.hypot(cx - (rr + cap(cx - rr, A)), h - cy)],
-      [2 * A + 2 * B + 3 * Q - cap(cy - rr, B), Math.hypot(cx, cy - (rr + cap(cy - rr, B)))],
-    ];
     rimUnit = Math.max(90, Math.min(220, Math.min(w, h) * 0.43));
-    const arcDist = (a, b) => {
-      const k = Math.abs(a - b);
-      return Math.min(k, P - k);
-    };
     // Projection onto the nearest portion of the rounded contour.
     function sample(x, y, out, i = 0) {
       const right = x >= w * 0.5,
@@ -304,38 +296,32 @@ void main(){
         out[i + 1] = out[i + 2] = out[i + 3] = 0;
         return;
       }
-      let s;
+      let s, edgeX = x, edgeY = y;
       if (qx > 0 && qy > 0) {
         const angle = Math.atan2(qy, qx);
+        edgeX += (right ? d : -d) * Math.cos(angle);
+        edgeY += (bottom ? d : -d) * Math.sin(angle);
         if (right && !bottom) s = A + rr * (Math.PI * 0.5 - angle);
         else if (right && bottom) s = A + Q + B + rr * angle;
         else if (!right && bottom) s = 2 * A + B + 2 * Q + rr * (Math.PI * 0.5 - angle);
         else s = 2 * A + 2 * B + 3 * Q + rr * angle;
       } else if (qx > qy) {
+        edgeX = right ? w : 0;
         s = right ? A + Q + cap(y - rr, B) : 2 * A + B + 3 * Q + B - cap(y - rr, B);
       } else {
+        edgeY = bottom ? h : 0;
         s = bottom ? 2 * A + B + 2 * Q - cap(x - rr, A) : cap(x - rr, A);
       }
-      // A pulse reaching a side then travels in both directions around its
-      // arclength. Continuous arrival at the corner joins the adjacent side.
-      let arrival = Infinity;
-      for (let j = 0; j < 4; j++)
-        arrival = Math.min(arrival, seeds[j][1] + 0.86 * arcDist(s, seeds[j][0]));
-      out[i + 1] = arrival;
+      // The expanding circle touches each point at its own radial distance.
+      // Arclength only controls the continuous colour gradient.
+      out[i + 1] = Math.hypot(edgeX - cx, edgeY - cy);
       const phase = (s / P) * TAU;
       out[i + 2] = Math.cos(phase);
       out[i + 3] = Math.sin(phase);
     }
     // Leave enough travel for the last corner packet to extinguish.
-    let maxArrival = 0;
-    for (let j = 0; j < 120; j++) {
-      let at = (P * j) / 120,
-        v = Infinity;
-      for (let k = 0; k < 4; k++) v = Math.min(v, seeds[k][1] + 0.86 * arcDist(at, seeds[k][0]));
-      maxArrival = Math.max(maxArrival, v);
-    }
     farEdge = Math.hypot(Math.max(cx, w - cx), Math.max(cy, h - cy));
-    reach = Math.max(farEdge + 80, maxArrival + rimUnit * 1.65 + 25);
+    reach = farEdge + rimUnit * rimDecay + 25;
     return { sample };
   }
   // Convert the rounded boundary distance to two fixed optical weights
@@ -656,11 +642,13 @@ void main(){
         const t = fronts[m + 3];
         if (t <= 0) continue;
         const angle = t * df.rimSpeed;
-        live.push([
-          fronts[m],
-          (m === 0 ? 1 : m === 4 ? 0.6 : 0.32) * (1 - ease((t - 0.82) / 0.18)),
-          (angle * 1024) / TAU,
-        ]);
+        live.push({
+          leading: rimClock[m + 3],
+          sigma: fronts[m + 1],
+          crest: fronts[m] + crestCenter * fronts[m + 1],
+          strength: rimClock[m + 2],
+          phase: (angle * 1024) / TAU,
+        });
       }
       if (!live.length) return;
       for (const px of rimPixels) {
@@ -669,10 +657,10 @@ void main(){
           green = 0,
           b = 0;
         for (const q of live) {
-          const x = (q[0] - px[1]) / rimUnit;
-          const alpha = ease(x / 0.3) * (1 - ease((x - 0.48) / 1.07)) * q[1];
+          const onset = ease((q.leading - px[1]) / q.sigma);
+          const alpha = onset * (1 - ease((q.crest - px[1]) / (rimDecay * rimUnit))) * q.strength;
           if (alpha < 0.001) continue;
-          const rgb = haloLUT[Math.round(px[2] - q[2]) & 1023];
+          const rgb = haloLUT[Math.round(px[2] - q.phase) & 1023];
           r += alpha * rgb[0];
           green += alpha * rgb[1];
           b += alpha * rgb[2];
@@ -759,7 +747,7 @@ void main(){
           const wash = g.createRadialGradient(cx, cy, 0, cx, cy, span);
           for (let j = 0; j <= 64; j++) {
             const x = ((j / 64) * span - r) / sigma;
-            const front = bell((x - 0.47) / 1.03),
+            const front = bell((x - crestCenter) / crestSigma),
               mid = bell((x + 0.56) / 1.21),
               tail = bell((x + 1.52) / 1.4);
             const alpha = Math.min(0.34, (0.235 * front + 0.105 * mid) * a);
@@ -786,7 +774,7 @@ void main(){
               u = (r - fronts[m]) / s;
             if (Math.abs(u) > 5) continue;
             shift +=
-              (bell((u - 0.47) / 1.03) - bell((u + 1.52) / 1.4)) *
+              (bell((u - crestCenter) / crestSigma) - bell((u + 1.52) / 1.4)) *
               5.8 *
               Math.min(1, 30 / s) *
               fronts[m + 2];
@@ -921,7 +909,11 @@ void main(){
       if (t > 0) {
         rimClock[at] = Math.cos(t * df.rimSpeed);
         rimClock[at + 1] = Math.sin(t * df.rimSpeed);
-        rimClock[at + 2] = (i === 0 ? 1 : i === 1 ? 0.6 : 0.32) * (1 - ease((t - 0.82) / 0.18));
+        rimClock[at + 2] =
+          (i === 0 ? 1 : i === 1 ? 0.6 : 0.32) * ease(t / 0.075) * (1 - ease((t - 0.82) / 0.18));
+        // The visible front is two standard deviations ahead of the Gaussian crest.
+        // Both renderers use this exact radius so a growing wave never outruns its glow.
+        rimClock[at + 3] = wave.radius + (crestCenter + 2 * crestSigma) * wave.sigma;
       }
     }
     for (let i = volleys.length - 1; i >= 0; i--) {

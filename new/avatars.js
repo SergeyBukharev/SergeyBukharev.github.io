@@ -38,7 +38,6 @@
     ['30', 'id', 'Halo!', '♡'],
     ['31', 'eu', 'Kaixo!', '★'],
     ['32', 'haw', 'Aloha!', '☺'],
-    ['34', 'no', 'Hei!', '●'],
     ['36', 'da', 'Hejsa!', '○'],
     ['35', 'hr', 'Bok!', '◐'],
     ['37', 'sk', 'Čau!', '✶'],
@@ -84,12 +83,15 @@
   let requested = 0;
   const adjacent = new Map();
   const wrap = index => (index + avatars.length) % avatars.length;
+  const stickman = avatars.findIndex(([id]) => id === '36');
+  const portrait = index => index === stickman && document.documentElement.dataset.theme === 'light'
+    ? ['34', 'no', 'Hei!', '●'] : avatars[index];
 
   function load(index) {
     const image = new Image(438, 753);
     image.alt = '';
     image.draggable = false;
-    image.src = path + avatars[index][0] + '.webp';
+    image.src = path + portrait(index)[0] + '.webp';
     return image;
   }
 
@@ -107,9 +109,13 @@
     const index = wrap(requested + direction);
     requested = index;
     if (index === shown) return;
-    const image = adjacent.get(index) || load(index);
+    let image = adjacent.get(index) || load(index);
     try {
       await image.decode();
+      if (index === stickman && !image.src.endsWith('/' + portrait(index)[0] + '.webp')) {
+        image = load(index);
+        await image.decode();
+      }
     } catch {
       // Leave the current portrait in place if an asset is unavailable.
       return;
@@ -164,7 +170,7 @@
 
   function greet() {
     dismiss();
-    const [, lang, text, mark] = avatars[shown];
+    const [, lang, text, mark] = portrait(shown);
     const phrase = document.createElement('span');
     phrase.setAttribute('aria-hidden', 'true');
     bubble.lang = lang;
@@ -244,5 +250,13 @@
     change(event.key === 'ArrowLeft' ? -1 : 1);
   }, true);
 
+  // The light and dark drawings share one position in the sequence.
+  new MutationObserver(() => {
+    if (shown === stickman) {
+      dismiss();
+      button.replaceChildren(load(shown));
+    }
+    if (adjacent.has(stickman)) adjacent.set(stickman, load(stickman));
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   prepareNeighbours();
 })();

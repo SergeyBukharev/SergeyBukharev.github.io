@@ -5,23 +5,64 @@
   const slides = [...gallery.querySelectorAll('article')];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let index = 0;
+  let gesture;
+  let swiped = false;
 
-  function move(direction) {
+  // Keep the action row out of the motion. The picture trails the heading slightly.
+  const parts = slides.map(slide => [slide.querySelector('h3'), slide.querySelector('.phone')]);
+  function resetMotion() {
+    for (const part of parts.flat()) {
+      part.getAnimations?.().forEach(animation => animation.cancel());
+      part.style.transform = '';
+    }
+  }
+
+  // Damped displacement with a small overshoot. Sample once for native compositor playback.
+  const spring = Array.from({ length: 33 }, (_, i) => {
+    const t = i / 32;
+    return i === 32 ? 0 : Math.exp(-7 * t) * (Math.cos(9 * t) + 7 / 9 * Math.sin(9 * t));
+  });
+  function settle(part, distance, duration, entering) {
+    if (reducedMotion.matches || !part.animate) return;
+    part.animate(spring.map((value, i) => ({
+      transform: 'translateX(' + distance * value + 'px)',
+      opacity: entering ? Math.min(1, i / 10) : 1
+    })), { duration });
+  }
+
+  function move(direction, offset = 0) {
+    const outgoing = parts[index];
     const old = slides[index];
     const focused = old.contains(document.activeElement);
-    old.hidden = true;
-    const details = old.querySelector('details');
-    if (details) details.open = false;
+    const details = old.querySelector('details[open]');
+    resetMotion();
+    gesture = null;
+    gallery.classList.remove('dragging');
+    if (!direction) {
+      settle(outgoing[0], offset * .5, 360, false);
+      settle(outgoing[1], offset, 440, false);
+      return;
+    }
     index = (index + direction + slides.length) % slides.length;
     const slide = slides[index];
-    slide.hidden = false;
+    slide.removeAttribute('inert');
+    slide.removeAttribute('aria-hidden');
     if (focused) slide.querySelector('#discount-link, summary').focus({ preventScroll: true });
-    if (!reducedMotion.matches && slide.animate) {
-      slide.animate([
-        { opacity: .3, transform: 'translateX(' + direction * 14 + 'px)' },
-        { opacity: 1, transform: 'translateX(0)' }
-      ], { duration: 200, easing: 'ease-out' });
-    }
+    old.setAttribute('inert', '');
+    old.setAttribute('aria-hidden', 'true');
+    if (details) details.open = false;
+    if (reducedMotion.matches || !slide.animate) return;
+    outgoing.forEach((part, i) => {
+      if (details && i === 1) return;
+      const from = i === 1 ? offset : offset * .5;
+      const to = from - direction * (i === 1 ? 44 : 24);
+      part.animate([
+        { visibility: 'visible', opacity: 1, transform: 'translateX(' + from + 'px)' },
+        { visibility: 'visible', opacity: 0, transform: 'translateX(' + to + 'px)' }
+      ], { duration: 140, easing: 'ease-out' });
+    });
+    settle(parts[index][0], direction * 32, 400, true);
+    settle(parts[index][1], direction * 64, 500, true);
   }
 
   gallery.querySelector('.previous').addEventListener('click', () => move(-1));
@@ -32,32 +73,59 @@
     event.preventDefault();
     move(event.key === 'ArrowLeft' ? -1 : 1);
   });
-  gallery.querySelectorAll('details').forEach(details => {
-    details.addEventListener('toggle', () => {
-      if (details.open) details.scrollIntoView({
-        block: 'nearest', behavior: reducedMotion.matches ? 'instant' : 'smooth'
-      });
-    });
+  gallery.addEventListener('dragstart', event => {
+    if (event.target.closest('.phone')) event.preventDefault();
   });
-
-  let start;
-  let swiped = false;
   gallery.addEventListener('pointerdown', event => {
     swiped = false;
-    start = event.isPrimary && event.pointerType === 'touch' ? event : null;
+    if (!event.isPrimary || event.button || event.target.closest('button, summary, #discount-link, .explanation')) return;
+    const scale = gallery.getBoundingClientRect().width / gallery.offsetWidth;
+    gesture = { start: event, scale, offset: 0 };
   });
-  gallery.addEventListener('pointercancel', () => { start = null; });
-  gallery.addEventListener('pointerup', event => {
-    if (!start || event.pointerId !== start.pointerId) return;
-    const dx = event.clientX - start.clientX;
-    const dy = event.clientY - start.clientY;
-    start = null;
-    if (Math.abs(dx) < 40 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
-    swiped = true;
-    move(dx < 0 ? 1 : -1);
+  gallery.addEventListener('pointermove', event => {
+    if (gesture?.start.pointerId !== event.pointerId) return;
+    const { start, scale } = gesture;
+    const dx = (event.clientX - start.clientX) / scale;
+    const dy = (event.clientY - start.clientY) / scale;
+    if (!swiped) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
+      if (Math.abs(dx) < 1.4 * Math.abs(dy)) {
+        gesture = null;
+        return;
+      }
+      if (event.isTrusted) gallery.setPointerCapture(event.pointerId);
+      resetMotion();
+      gallery.classList.add('dragging');
+      swiped = true;
+    }
+    const offset = dx / (1 + Math.abs(dx) / 108);
+    gesture.offset = offset;
+    parts[index][0].style.transform = 'translateX(' + offset * .5 + 'px)';
+    parts[index][1].style.transform = 'translateX(' + offset + 'px)';
+  });
+  function endGesture(event) {
+    if (gesture?.start.pointerId !== event.pointerId) return;
+    const { start, scale, offset } = gesture;
+    gesture = null;
+    const dx = (event.clientX - start.clientX) / scale;
+    const dy = (event.clientY - start.clientY) / scale;
+    const speed = Math.abs(dx) / Math.max(1, event.timeStamp - start.timeStamp);
+    if (event.type === 'pointerup' && Math.abs(dx) > 1.4 * Math.abs(dy) &&
+        (Math.abs(dx) >= 44 || (Math.abs(dx) > 20 && speed > .45))) {
+      swiped = true;
+      move(dx < 0 ? 1 : -1, offset);
+    } else if (swiped) {
+      move(0, offset);
+    }
+  }
+  gallery.addEventListener('pointerup', endGesture);
+  gallery.addEventListener('pointercancel', endGesture);
+  gallery.addEventListener('lostpointercapture', event => {
+    if (event.target === gallery) endGesture(event);
   });
   gallery.addEventListener('click', event => {
     if (swiped && event.detail) {
+      swiped = false;
       event.preventDefault();
       event.stopPropagation();
     }
@@ -110,8 +178,11 @@
     else dismiss();
   }
 
+  let touchTap = false;
+  link.addEventListener('pointerdown', event => { touchTap = event.pointerType === 'touch'; });
   link.addEventListener('click', event => {
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    if (event.defaultPrevented) return;
+    if (!(touchTap && event.detail) && (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey)) return;
     event.preventDefault();
     linkTop = link.getBoundingClientRect().top;
     const frame = document.createElement('iframe');

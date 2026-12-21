@@ -5,6 +5,17 @@
   const byId = id => document.getElementById(id);
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+  // WebKit can forward desktop modifier flags with synthesized touch clicks.
+  let touchLink;
+  document.addEventListener('pointerdown', event => {
+    touchLink = event.pointerType === 'touch' ? event.target.closest('a') : null;
+  }, { passive: true, capture: true });
+
+  function modifiedClick(event) {
+    if (event.pointerType === 'touch' || (event.detail && touchLink && touchLink.contains(event.target))) return false;
+    return event.ctrlKey || event.metaKey || event.altKey || event.shiftKey;
+  }
+
   function preference(key, value) {
     try {
       if (value === undefined) return localStorage.getItem('portfolio.' + key);
@@ -122,6 +133,7 @@
     const close = toast.querySelector('button');
     let timer;
     let copied;
+    let request = 0;
     let animation;
 
     async function copy() {
@@ -146,7 +158,23 @@
       }
     }
 
+    function place() {
+      if (toast.hidden) return;
+      const link = email.getBoundingClientRect();
+      const scale = link.width / email.offsetWidth;
+      const x = (link.left + link.right) / 2 / scale;
+      const width = root.clientWidth / scale;
+      const margin = 16 + toast.offsetWidth / 2;
+      const above = link.top / scale - toast.offsetHeight - 8;
+      const below = link.bottom / scale + 8;
+      const bottom = innerHeight / scale - toast.offsetHeight - 12;
+      toast.style.left = Math.max(margin, Math.min(width - margin, x)) + 'px';
+      toast.style.top = Math.min(bottom, Math.max(12, above >= 12 ? above : below)) + 'px';
+      toast.style.setProperty('--toast-offset', above >= 12 ? '8px' : '-8px');
+    }
+
     function hide() {
+      ++request;
       clearTimeout(timer);
       if (toast.hidden) return;
       if (toast.contains(document.activeElement)) email.focus({ preventScroll: true });
@@ -165,30 +193,47 @@
 
     function schedule() {
       clearTimeout(timer);
-      timer = setTimeout(hide, copied ? 3300 : 8000);
+      timer = setTimeout(hide, copied ? 4000 : 8000);
     }
 
     function updateText() {
       // When copying is blocked, the address remains available to select.
-      status.textContent = copied ? (root.lang === 'en' ? 'Email copied' : 'Почта скопирована') : address;
+      const en = root.lang === 'en';
+      status.textContent = copied === null ? (en ? 'Copying…' : 'Копирую…') :
+        copied ? (en ? 'Email copied' : 'Почта скопирована') : address;
       toast.querySelector('svg').style.display = copied ? '' : 'none';
+      place();
     }
 
     email.addEventListener('click', async event => {
-      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      if (modifiedClick(event)) return;
       event.preventDefault();
-      copied = await copy();
-      const entering = toast.hidden || animation?.playState === 'running';
+      const id = ++request;
+      const result = copy();
+      copied = null;
+      clearTimeout(timer);
+      const entering = toast.hidden;
       animation?.cancel();
       toast.hidden = false;
       updateText();
-      if (entering && !reducedMotion.matches && toast.animate) {
+      if (!reducedMotion.matches && toast.animate) {
         animation = toast.animate([
-          { opacity: 0, transform: 'translate(-50%, var(--toast-offset)) scale(.96)' },
+          { opacity: entering ? 0 : .8, transform: 'translate(-50%, var(--toast-offset)) scale(.96)' },
           { opacity: 1, transform: 'translateX(-50%)' }
-        ], { duration: 290, easing: 'cubic-bezier(.16,1,.3,1)' });
+        ], { duration: 320, easing: 'cubic-bezier(.16,1,.3,1)' });
       }
+      const success = await result;
+      if (id !== request) return;
+      copied = success;
+      updateText();
       schedule();
+    });
+    addEventListener('resize', place);
+    addEventListener('pagehide', () => {
+      ++request;
+      clearTimeout(timer);
+      animation?.cancel();
+      toast.hidden = true;
     });
     close.addEventListener('click', hide);
     toast.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') clearTimeout(timer); });
@@ -268,11 +313,82 @@
     else finish();
   }
 
+  function initReturnNavigation() {
+    if (self !== top) return;
+    const key = 'portfolio.navigation';
+    const back = document.querySelector('.case-controls .back');
+    let arrival;
+    try {
+      arrival = JSON.parse(sessionStorage.getItem(key));
+      sessionStorage.removeItem(key);
+    } catch { /* The regular links still work with storage blocked. */ }
+    if (arrival?.to === location.href && back && !arrival.anchor) {
+      history.replaceState({ ...history.state, backSteps: 1 }, '');
+    }
+
+    document.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button || modifiedClick(event)) return;
+      const link = event.target.closest('a.featured, .other a, a.next, .case-controls .back');
+      if (!link || link.target || link.origin !== location.origin) return;
+      if (link === back && history.state?.backSteps) {
+        event.preventDefault();
+        history.go(-history.state.backSteps);
+        return;
+      }
+      try {
+        sessionStorage.setItem(key, JSON.stringify({ to: link.href, anchor: link.hash }));
+      } catch { return; }
+      if (link === back) return;
+      // Store this entry's offset, even when the visitor follows several cases.
+      const resume = { href: link.href, y: scrollY, top: link.getBoundingClientRect().top };
+      history.replaceState({ ...history.state, resume }, '');
+      history.scrollRestoration = 'manual';
+      // Navigate only after saving the current entry, including on a touch tap.
+      event.preventDefault();
+      location.assign(link.href);
+    });
+
+    addEventListener('pageshow', async () => {
+      const resume = history.state?.resume;
+      const anchor = arrival?.to === location.href && arrival.anchor;
+      arrival = null;
+      if (!resume && !anchor) return;
+      if (resume) history.replaceState({ ...history.state, resume: null }, '');
+      await document.fonts?.ready;
+      const link = resume && [...document.links].find(item => item.href === resume.href);
+      const section = anchor && byId(anchor.slice(1));
+      const bar = document.querySelector('.case-controls');
+      const target = link ? scrollY + link.getBoundingClientRect().top - resume.top
+        : section ? scrollY + section.getBoundingClientRect().top - (bar?.offsetHeight || 0) - 16
+        : resume?.y || 0;
+      const y = Math.max(0, Math.min(target, root.scrollHeight - innerHeight));
+      link?.focus({ preventScroll: true });
+      // Keep the return short even on a long article.
+      const start = reducedMotion.matches ? y : Math.max(0, y - Math.min(256, innerHeight / 3));
+      window.scrollTo({ top: start, behavior: 'instant' });
+      requestAnimationFrame(() => {
+        if (Math.abs(scrollY - start) < 2) {
+          window.scrollTo({ top: y, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+        }
+        history.scrollRestoration = 'auto';
+      });
+    });
+  }
+
   function initNavigation() {
     const contents = byId('contents');
     const links = [...contents.querySelectorAll('a')];
     const bar = document.querySelector('.case-controls');
-    byId('book').addEventListener('click', () => {
+    const book = byId('book');
+    function placeMenu() {
+      const rect = book.getBoundingClientRect();
+      const scale = rect.width / book.offsetWidth;
+      contents.style.setProperty('--trigger-left', Math.round(rect.left / scale / 4) * 4 + 'px');
+      contents.style.setProperty('--trigger-center', (rect.left + rect.width / 2) / scale + 'px');
+    }
+    addEventListener('resize', () => { if (contents.open) placeMenu(); });
+    book.addEventListener('click', () => {
+      placeMenu();
       const top = bar.getBoundingClientRect().bottom + 24;
       const current = links.filter(a => byId(a.hash.slice(1))?.getBoundingClientRect().top <= top).at(-1);
       links.forEach(a => {
@@ -287,12 +403,15 @@
     });
     for (const link of links) {
       link.addEventListener('click', event => {
-        if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
+        if (modifiedClick(event)) return;
         const section = byId(link.hash.slice(1));
         if (!section) return;
         event.preventDefault();
         dismiss(contents, () => {
-          if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+          if (location.hash !== link.hash) {
+            const steps = history.state?.backSteps;
+            history.pushState(steps ? { backSteps: steps + 1 } : null, '', link.hash);
+          }
           section.focus({ preventScroll: true });
           section.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
         });
@@ -335,7 +454,7 @@
         slides.push(link);
       }
       link.addEventListener('click', event => {
-        if (event.defaultPrevented || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
+        if (event.defaultPrevented || modifiedClick(event)) return;
         event.preventDefault();
         index = links.get(link.href);
         slides[index] = link;
@@ -591,6 +710,7 @@
       initContacts();
     }
     if (byId('book')) initNavigation();
+    initReturnNavigation();
     initMedia();
     initPrefetch();
   });

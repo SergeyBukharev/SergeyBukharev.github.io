@@ -113,7 +113,7 @@ small {
 .visual {
   background: oklch(0.938 0.00812 278.632);
   border-radius: 24px;
-  padding: 30px;
+  padding: 32px;
   display: grid;
   place-items: center;
   position: relative;
@@ -130,7 +130,7 @@ small {
   background: oklch(0.94839 0.0246 275.913);
   color: oklch(0.49307 0.22128 268.253);
   border-radius: 100px;
-  padding: 6px 12px;
+  padding: 8px 12px;
   font-size: 12px;
   font-weight: 700;
 }
@@ -141,7 +141,7 @@ small {
 }
 .step {
   background: oklch(1 0 0);
-  padding: 22px;
+  padding: 24px;
   border-radius: 16px;
 }
 .step b {
@@ -177,8 +177,8 @@ small {
 .track {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-  margin: 20px 0 6px;
+  gap: 8px;
+  margin: 20px 0 8px;
 }
 .track i {
   height: 7px;
@@ -211,7 +211,7 @@ small {
 button {
   border: 0;
   border-radius: 12px;
-  padding: 13px 16px;
+  padding: 12px 16px;
   font: inherit;
   font-weight: 650;
   cursor: pointer;
@@ -240,7 +240,7 @@ input[type="range"] {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 0;
+  padding: 12px 0;
   border-bottom: 1px solid oklch(0.94873 0.00578 264.532);
 }
 .mini {
@@ -254,7 +254,7 @@ input[type="range"] {
 .float {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 .metrics {
   display: grid;
@@ -263,7 +263,7 @@ input[type="range"] {
 }
 .metric {
   background: oklch(1 0 0);
-  padding: 22px;
+  padding: 24px;
   border-radius: 18px;
 }
 .metric strong {
@@ -277,13 +277,13 @@ input[type="range"] {
   margin-top: 16px;
 }
 footer {
-  padding: 30px 0 60px;
+  padding: 32px 0 60px;
   color: oklch(0.51028 0 0);
 }
 main,
 nav {
-  padding-left: 18px;
-  padding-right: 18px;
+  padding-left: 20px;
+  padding-right: 20px;
 }
 .grid,
 .metrics {
@@ -426,7 +426,7 @@ section {
   font-size: 13px;
   color: oklch(0.51028 0 0);
   display: block;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 .stage-text.success strong {
   color: oklch(0.52557 0.23141 267.817);
@@ -443,7 +443,7 @@ section {
   color: oklch(0.32109 0 0);
   box-shadow: 0 1px 3px oklch(0.29593 0.03789 269.174 / 0.0627);
   font-size: 14px;
-  padding: 10px 13px;
+  padding: 12px 12px;
 }
 .motion-actions button:hover {
   background: oklch(0.97421 0.01217 276.101);
@@ -471,7 +471,7 @@ section {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 .reward-rate {
   white-space: nowrap;
@@ -488,18 +488,18 @@ section {
   transition: width 0.65s cubic-bezier(0.2, 0.85, 0.25, 1);
 }
 .motion-layout input[type="range"] {
-  margin: 14px 0 4px;
+  margin: 16px 0 4px;
 }
 .amount {
   font-variant-numeric: tabular-nums;
 }
 .motion-layout {
   grid-template-columns: 1fr;
-  padding: 14px;
-  gap: 14px;
+  padding: 16px;
+  gap: 16px;
 }
 .motion-layout .demo {
-  padding: 18px;
+  padding: 20px;
 }
 .motion-copy {
   padding: 8px 4px 0;
@@ -593,7 +593,7 @@ h1,
 h2,
 h3 {
   color: var(--ink);
-  margin: 0 0 18px;
+  margin: 0 0 20px;
 }
 h1 {
   font-size: clamp(48px, 8vw, 100px);
@@ -646,7 +646,7 @@ small {
   background: oklch(0.22847 0.03481 266.57);
   color: oklch(1 0 0);
   border-radius: 28px;
-  padding: 26px 30px;
+  padding: 28px 32px;
 }
 .hero-kpi strong {
   display: block;
@@ -683,24 +683,24 @@ small {
   line-height: 1;
   letter-spacing: -0.07em;
   color: var(--blue);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 .finding p {
   margin-bottom: 0;
 }
 .statement {
-  padding: 26px 0 0;
+  padding: 28px 0 0;
   border-top: 1px solid var(--line);
-  margin-top: 26px;
+  margin-top: 28px;
   color: var(--ink);
   font-size: 22px;
   line-height: 1.5;
   font-weight: 600;
 }
 .evidence {
-  margin-top: 22px;
+  margin-top: 24px;
   border: 1px solid var(--line);
-  padding: 14px 20px;
+  padding: 16px 20px;
   background: oklch(1 0 0);
   border-radius: 16px;
 }
@@ -725,7 +725,7 @@ small {
 }
 .step {
   border: 1px solid var(--line);
-  padding: 22px;
+  padding: 24px;
   line-height: 1.45;
   color: var(--muted);
 }
@@ -835,7 +835,7 @@ button.secondary {
   color: var(--blue);
 }
 .metric {
-  padding: 26px;
+  padding: 28px;
   color: var(--ink);
 }
 .metric small {
@@ -870,7 +870,7 @@ button.secondary {
   z-index: 2;
 }
 .zoom-copy .tag {
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 .zoom-copy p {
   color: oklch(0.32109 0 0);
@@ -924,7 +924,7 @@ section {
 .hero-meta,
 .split {
   grid-template-columns: 1fr;
-  gap: 22px;
+  gap: 24px;
 }
 .hero-kpi {
   padding: 24px;
@@ -1096,7 +1096,7 @@ section p {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 34px;
+  gap: 36px;
   position: relative;
 }
 .hero-stage .ring-wrap {
@@ -1172,20 +1172,20 @@ section p {
   border: 0;
 }
 .case-intro.hero {
-  padding-top: 54px;
+  padding-top: 56px;
 }
 .cart-layout.motion-layout {
   display: block;
   background: oklch(0.97295 0.00287 264.542);
-  padding: 22px;
+  padding: 24px;
   max-width: 780px;
   margin-left: auto;
   margin-right: auto;
 }
 .cart-replay {
-  padding: 14px 0 0;
+  padding: 16px 0 0;
   border-top: 1px solid oklch(0.92711 0.00749 260.732);
-  margin-top: 18px;
+  margin-top: 20px;
 }
 .hero-stage {
   margin-left: 20px;
@@ -1205,7 +1205,7 @@ section p {
   font-size: 50px;
 }
 .hero-controls {
-  gap: 27px;
+  gap: 28px;
 }
 .hero-add {
   min-height: 48px;
@@ -1255,7 +1255,7 @@ section p {
 }
 .hero-controls {
   z-index: 1;
-  gap: 26px;
+  gap: 28px;
 }
 .hero-actions {
   display: flex;
@@ -1383,9 +1383,9 @@ input[type="range"] {
   margin: 2px 0 4px;
 }
 .sheet .reward {
-  margin: 9px 0 0;
+  margin: 8px 0 0;
   border: 1px solid oklch(0.91552 0.03331 274.56);
-  padding: 14px;
+  padding: 16px;
   font-size: 15px;
 }
 .sheet .reward.win {
@@ -1393,7 +1393,7 @@ input[type="range"] {
   border-color: oklch(0.80194 0.09928 271.406);
 }
 .sheet .track {
-  margin: 15px 0 5px;
+  margin: 16px 0 4px;
 }
 .sheet .labels {
   font-size: 12px;
@@ -1403,11 +1403,11 @@ input[type="range"] {
 }
 .sheet input[type="range"] {
   display: block;
-  margin: 6px 0;
+  margin: 8px 0;
 }
 .hero-stage {
   min-height: 398px;
-  padding: 32px 14px;
+  padding: 32px 16px;
 }
 .hero-controls {
   gap: 20px;
@@ -1417,7 +1417,7 @@ input[type="range"] {
   width: 44px;
 }
 .sheet-body {
-  padding: 0 18px 18px;
+  padding: 0 20px 20px;
 }
 .sheet .labels {
   font-size: 11px;
@@ -1429,8 +1429,8 @@ input[type="range"] {
 .zoom-copy .mini.float {
   display: flex;
   max-width: 340px;
-  padding: 13px;
-  margin-top: 18px;
+  padding: 12px;
+  margin-top: 20px;
 }
 .float small {
   letter-spacing: 0;
@@ -1448,7 +1448,7 @@ input[type="range"] {
     padding: 12px;
   }
   .motion-layout .demo {
-    padding: 15px;
+    padding: 16px;
   }
   .reward-row {
     font-size: 14px;
@@ -1466,7 +1466,7 @@ input[type="range"] {
     font-size: 10px;
   }
   .step {
-    padding: 14px;
+    padding: 16px;
   }
   .step b {
     font-size: 18px;
@@ -1492,7 +1492,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 nav .navlinks {
-  gap: 22px;
+  gap: 24px;
 }
 nav a:focus-visible,
 .rite-switch button:focus-visible,
@@ -1512,7 +1512,7 @@ section td,
 .kicker {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   flex-wrap: wrap;
   margin-bottom: 20px;
 }
@@ -1522,11 +1522,11 @@ section td,
 .sample {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   background: oklch(0.96341 0.0175 279.062);
   color: oklch(0.43636 0.17523 268.407);
   border-radius: 99px;
-  padding: 6px 12px;
+  padding: 8px 12px;
   font-size: 12px;
   font-weight: 650;
   line-height: 1.4;
@@ -1542,10 +1542,10 @@ section td,
   display: inline-flex;
   align-items: stretch;
   gap: 4px;
-  padding: 5px;
+  padding: 4px;
   background: oklch(0.96434 0.00829 271.328);
   border-radius: 16px;
-  margin: 15px 0 18px;
+  margin: 16px 0 20px;
   max-width: 100%;
 }
 .rite-switch button {
@@ -1553,7 +1553,7 @@ section td,
   text-align: center;
   line-height: 1.4;
   background: transparent;
-  padding: 11px 18px;
+  padding: 12px 20px;
   color: oklch(0.44953 0 0);
   transition:
     color 0.15s,
@@ -1561,7 +1561,7 @@ section td,
   white-space: nowrap;
 }
 .rite-switch button span {
-  margin-left: 5px;
+  margin-left: 4px;
 }
 .rite-switch button[aria-selected="true"] {
   background: oklch(1 0 0);
@@ -1582,7 +1582,7 @@ section td,
   margin-top: 0;
 }
 .round-copy {
-  padding: clamp(26px, 3.3vw, 48px);
+  padding: clamp(28px, 3.3vw, 48px);
   align-self: center;
 }
 .round-copy h3,
@@ -1621,7 +1621,7 @@ section td,
 }
 .ritemini {
   width: min(340px, 100%);
-  padding: 26px;
+  padding: 28px;
   box-shadow:
     0 14px 45px oklch(0.33771 0.1317 267.412 / 0.08),
     0 2px 5px oklch(0.37461 0.12146 260.8 / 0.0314);
@@ -1636,7 +1636,7 @@ section td,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 8px;
 }
 .ritemini-top {
   padding-bottom: 20px;
@@ -1651,7 +1651,7 @@ section td,
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 .ritemini-items i {
   position: relative;
@@ -1691,7 +1691,7 @@ section td,
   display: block;
   color: oklch(0.51028 0 0);
   font-size: 14px;
-  margin-top: 3px;
+  margin-top: 4px;
 }
 .static-ring {
   position: relative;
@@ -1740,12 +1740,12 @@ section td,
 }
 .rite-sum {
   font-size: 15px;
-  margin: 14px 0;
+  margin: 16px 0;
   color: oklch(0.44953 0 0);
 }
 .rite-sum.total {
   border-top: 1px solid var(--line);
-  padding-top: 18px;
+  padding-top: 20px;
   font-size: 21px;
   color: var(--ink);
   font-weight: 650;
@@ -1774,9 +1774,9 @@ section td,
 .nps-feature {
   display: grid;
   grid-template-columns: 0.38fr 1fr;
-  gap: 54px;
+  gap: 56px;
   align-items: center;
-  padding: 38px 46px;
+  padding: 40px 48px;
   background: oklch(0.96447 0.01245 271.286);
   border-radius: 26px;
   margin-top: 32px;
@@ -1809,7 +1809,7 @@ section td,
   font-weight: 600;
 }
 .stack-line {
-  margin-top: 14px;
+  margin-top: 16px;
   font-size: 15px;
 }
 .stack-line > b {
@@ -1863,7 +1863,7 @@ section td,
 }
 .survey th,
 .survey td {
-  padding: 18px 25px;
+  padding: 20px 24px;
   border-bottom: 1px solid oklch(0.92799 0.01128 269.545);
   vertical-align: middle;
 }
@@ -1896,7 +1896,7 @@ section td,
   width: 10px;
   height: 10px;
   border-radius: 3px;
-  margin-right: 10px;
+  margin-right: 12px;
   vertical-align: 1px;
 }
 .survey tfoot {
@@ -1926,7 +1926,7 @@ p.observation {
   font-size: 19px;
   line-height: 1.5;
   max-width: 840px;
-  margin: 26px 0 0;
+  margin: 28px 0 0;
   padding-left: 20px;
   border-left: 3px solid oklch(0.54169 0.23549 267.356);
   color: oklch(0.32109 0 0);
@@ -1937,11 +1937,11 @@ footer {
   justify-content: space-between;
 }
 .nps-feature {
-  gap: 25px;
-  padding: 30px;
+  gap: 24px;
+  padding: 32px;
 }
 .round-copy {
-  padding: 26px;
+  padding: 28px;
 }
 .survey th,
 .survey td {
@@ -1958,7 +1958,7 @@ nav {
   padding-bottom: 20px;
 }
 nav .navlinks {
-  gap: 8px 17px;
+  gap: 8px 16px;
 }
 .navlinks a {
   font-size: 14px;
@@ -1970,10 +1970,10 @@ nav .navlinks {
 }
 .ritemock {
   min-height: 300px;
-  padding: 26px;
+  padding: 28px;
 }
 .ritemini {
-  padding: 22px;
+  padding: 24px;
 }
 .design-change {
   grid-area: change;
@@ -1983,12 +1983,12 @@ nav .navlinks {
   font-size: 14px;
 }
 .extra-stage {
-  padding: 12px 21px;
+  padding: 12px 20px;
 }
 .result-unit,
 .economy,
 .decision {
-  margin-top: 45px;
+  margin-top: 44px;
 }
 .equation {
   gap: 12px;
@@ -1996,7 +1996,7 @@ nav .navlinks {
 .delta-hero {
   display: flex;
   align-items: baseline;
-  gap: 14px;
+  gap: 16px;
 }
 .nps-feature {
   padding: 24px;
@@ -2020,18 +2020,18 @@ nav .navlinks {
 }
 @media (max-width: 600px) {
   .kicker {
-    gap: 10px;
+    gap: 12px;
     margin-bottom: 16px;
   }
   .rite-switch {
     width: 100%;
-    margin: 7px 0 14px;
-    gap: 3px;
+    margin: 8px 0 16px;
+    gap: 4px;
   }
   .rite-switch button {
     flex: 1;
     font-size: 12px;
-    padding: 10px 3px;
+    padding: 12px 4px;
     white-space: normal;
   }
   .rite-switch button span {
@@ -2041,13 +2041,13 @@ nav .navlinks {
   .round-copy,
   .ritemock,
   .result-intro .hero-kpi {
-    padding: 21px;
+    padding: 20px;
   }
   .ritemock {
     min-height: 256px;
   }
   .ritemini {
-    padding: 18px;
+    padding: 20px;
   }
   .ritemini-items i {
     height: 52px;
@@ -2086,7 +2086,7 @@ nav .navlinks {
   }
   .survey th,
   .survey td {
-    padding: 12px 7px;
+    padding: 12px 8px;
   }
   .survey thead {
     font-size: 12px;
@@ -2094,11 +2094,11 @@ nav .navlinks {
   .survey .swatch {
     width: 7px;
     height: 7px;
-    margin-right: 5px;
+    margin-right: 4px;
   }
   .survey th span,
   .survey td span {
-    margin-top: 3px;
+    margin-top: 4px;
     font-size: 12px;
   }
   .survey th span {
@@ -2106,7 +2106,7 @@ nav .navlinks {
   }
   .survey th:first-child {
     width: 36%;
-    padding-left: 11px;
+    padding-left: 12px;
   }
   .survey th:last-child {
     width: auto;
@@ -2138,7 +2138,7 @@ nav .navlinks {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
-    gap: 4px 10px;
+    gap: 4px 12px;
   }
   .equation small {
     font-size: 14px;
@@ -2157,24 +2157,24 @@ nav .navlinks {
     color: oklch(0.5579 0.06908 266.305);
   }
   .equation {
-    gap: 10px;
+    gap: 12px;
     padding: 8px 0;
   }
   .constraints {
     gap: 12px;
-    padding-top: 18px;
-    margin-top: 18px;
+    padding-top: 20px;
+    margin-top: 20px;
   }
   .constraints b {
     font-size: 20px;
   }
   .economy {
-    padding: 22px;
+    padding: 24px;
   }
   p.observation {
     font-size: 17px;
     margin-top: 20px;
-    padding-left: 14px;
+    padding-left: 16px;
   }
   h1 {
     font-size: clamp(34px, 10.65vw, 58px);
@@ -2187,8 +2187,8 @@ nav .navlinks {
 @media (max-width: 390px) {
   main,
   nav {
-    padding-left: 15px;
-    padding-right: 15px;
+    padding-left: 16px;
+    padding-right: 16px;
   }
   .nps-bar span {
     font-size: 10px;
@@ -2217,7 +2217,7 @@ nav .navlinks {
 @media (max-width: 355px) {
   .survey td,
   .survey th {
-    padding: 10px 2px;
+    padding: 12px 2px;
   }
   .survey thead,
   .survey tbody th,
@@ -2225,16 +2225,16 @@ nav .navlinks {
     font-size: 11px;
   }
   .survey .swatch {
-    margin-right: 3px;
+    margin-right: 4px;
   }
   .nps-bar span {
     font-size: 9px;
   }
   .ritemock {
-    padding: 14px;
+    padding: 16px;
   }
   .ritemini {
-    padding: 14px;
+    padding: 16px;
   }
   .step {
     font-size: 14px;
@@ -2387,27 +2387,27 @@ h1 {
 }
 nav .navlinks {
   gap: 0;
-  margin: -4px -10px;
+  margin: -4px -12px;
 }
 nav .navlinks a {
   display: block;
-  padding: 4px 10px;
+  padding: 4px 12px;
 }
 .kicker {
   gap: 0;
-  margin: -5px -7px 15px;
+  margin: -4px -8px 16px;
 }
 .kicker > * {
-  margin: 5px 7px;
+  margin: 4px 8px;
 }
 .kicker .eyebrow {
-  margin: 5px 7px;
+  margin: 4px 8px;
 }
 .sample {
   gap: 0;
 }
 .sample:before {
-  margin-right: 7px;
+  margin-right: 8px;
 }
 .stack-line {
   display: grid;
@@ -2417,7 +2417,7 @@ nav .navlinks a {
   gap: 0;
 }
 .float > div {
-  margin-left: 14px;
+  margin-left: 16px;
 }
 .buttons,
 .motion-actions {
@@ -2430,13 +2430,13 @@ nav .navlinks a {
   margin: 0 8px 8px 0;
 }
 .buttons {
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 nav {
   gap: 0;
 }
 nav > b {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 nav .navlinks {
   margin: -4px -8px;
@@ -2448,7 +2448,7 @@ nav .navlinks a {
   gap: 0;
 }
 .delta-hero > b {
-  margin-left: 14px;
+  margin-left: 16px;
 }
 @media (max-width: 600px) {
   .stack-line {
@@ -2474,13 +2474,13 @@ nav .navlinks a {
 }
 @media (max-width: 365px) {
   .step {
-    padding: 14px;
+    padding: 16px;
   }
   .step b {
     font-size: 18px;
   }
   .hero-kpi {
-    padding: 21px;
+    padding: 20px;
   }
   .sheet .labels,
   .demo .labels {
@@ -2488,11 +2488,11 @@ nav .navlinks a {
   }
 }
 .kicker {
-  margin: -5px 0 15px;
+  margin: -4px 0 16px;
 }
 .kicker > *,
 .kicker .eyebrow {
-  margin: 5px 14px 5px 0;
+  margin: 4px 16px 4px 0;
 }
 .steps {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2509,7 +2509,7 @@ nav .navlinks a {
 }
 @media (max-width: 499px) {
   .step {
-    padding: 13px;
+    padding: 12px;
     font-size: 15px;
   }
   .step b {
@@ -2518,7 +2518,7 @@ nav .navlinks a {
 }
 @media (max-width: 360px) {
   .step {
-    padding: 11px;
+    padding: 12px;
     font-size: 14px;
   }
 }
@@ -2546,7 +2546,7 @@ input[type="range"]::-webkit-slider-thumb {
   box-shadow: 0 1px 5px oklch(0.38038 0.13299 265.708 / 0.149);
   border: 2px solid oklch(1 0 0);
   background: oklch(0.54169 0.23549 267.356);
-  margin-top: -7px;
+  margin-top: -8px;
 }
 input[type="range"]::-moz-range-track {
   height: 7px;
@@ -2570,15 +2570,15 @@ input[type="range"]::-moz-range-progress {
 }
 @media (max-width: 430px) {
   nav .navlinks {
-    margin: -5px -6px;
+    margin: -4px -8px;
   }
   nav .navlinks a {
-    padding: 5px 6px;
+    padding: 4px 8px;
     font-size: 13px;
   }
 }
 .references {
-  padding: 22px 0 24px;
+  padding: 24px 0 24px;
   border-top: 1px solid oklch(0.90567 0.01047 261.788);
   font-size: 15px;
   color: oklch(0.44953 0 0);
@@ -2595,10 +2595,10 @@ input[type="range"]::-moz-range-progress {
 .references p,
 .references ul {
   max-width: 780px;
-  margin: 14px 0 0;
+  margin: 16px 0 0;
 }
 .references ul {
-  padding-left: 19px;
+  padding-left: 20px;
 }
 .references li {
   margin: 8px 0;
@@ -2615,15 +2615,15 @@ input[type="range"]::-moz-range-progress {
   nav .navlinks {
     display: grid;
     grid-template-columns: 1.25fr 0.65fr 1fr;
-    margin: -5px 0;
+    margin: -4px 0;
     width: 100%;
     max-width: 370px;
-    row-gap: 3px;
+    row-gap: 4px;
   }
   nav .navlinks a {
     font-size: 14px;
     line-height: 1.5;
-    padding: 5px 0;
+    padding: 4px 0;
   }
 }
 @media (max-width: 360px) {
@@ -2651,11 +2651,11 @@ body {
 main,
 nav {
   max-width: 1200px;
-  padding: 0 38px;
+  padding: 0 40px;
   margin: 0 auto;
 }
 nav {
-  padding-top: 25px;
+  padding-top: 24px;
   padding-bottom: 24px;
   border: 0;
   flex-direction: row;
@@ -2670,7 +2670,7 @@ nav .wordmark {
   color: oklch(0.29732 0.00558 271.227);
 }
 .wordmark svg {
-  margin-right: 11px;
+  margin-right: 12px;
   color: var(--blue);
 }
 nav .navlinks {
@@ -2683,7 +2683,7 @@ nav .navlinks a {
   font-size: 14px;
   color: oklch(0.45369 0.01511 271.07);
   font-weight: 500;
-  padding: 8px 14px;
+  padding: 8px 16px;
 }
 nav .navlinks .jump {
   color: var(--blue);
@@ -2699,10 +2699,10 @@ nav .navlinks a:hover {
   grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
   gap: 36px;
   align-items: center;
-  padding: 28px 0 62px;
+  padding: 28px 0 64px;
 }
 .intro {
-  padding: 14px 0;
+  padding: 16px 0;
 }
 .eyebrow,
 .chapter {
@@ -2717,7 +2717,7 @@ nav .navlinks a:hover {
   font-size: clamp(45px, 5.75vw, 70px);
   line-height: 0.99;
   letter-spacing: -0.069em;
-  margin: 26px 0 23px;
+  margin: 28px 0 24px;
   font-weight: 630;
 }
 h1 span,
@@ -2741,7 +2741,7 @@ h1 span,
 .key {
   display: flex;
   align-items: center;
-  margin-top: 54px;
+  margin-top: 56px;
 }
 .key strong {
   font-size: clamp(36px, 4vw, 49px);
@@ -2753,7 +2753,7 @@ h1 span,
   color: oklch(0.39773 0.01241 267.212);
   font-size: 15px;
   line-height: 1.28;
-  margin-left: 21px;
+  margin-left: 20px;
   max-width: 220px;
 }
 .cover .hero-stage {
@@ -2818,7 +2818,7 @@ h3 {
 .editorial {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 42px;
+  gap: 44px;
 }
 .editorial p b {
   color: var(--ink);
@@ -2849,7 +2849,7 @@ summary::-webkit-details-marker {
 }
 details summary::before {
   content: "+";
-  margin-right: 9px;
+  margin-right: 8px;
   font-size: 20px;
   line-height: 1;
 }
@@ -2860,11 +2860,11 @@ details[open] summary::before {
   width: min(100%, 470px);
 }
 #research {
-  padding-bottom: 34px;
+  padding-bottom: 36px;
 }
 #rite {
   border: 0;
-  padding-top: 34px;
+  padding-top: 36px;
 }
 .rite-switch {
   margin: 0;
@@ -2875,7 +2875,7 @@ details[open] summary::before {
   border-radius: 22px;
   font-size: 14px;
   font-weight: 520;
-  padding: 10px 15px;
+  padding: 12px 16px;
 }
 .rite-switch button span {
   margin: 0;
@@ -2888,7 +2888,7 @@ details[open] summary::before {
 }
 .rounds,
 .screens {
-  margin-top: 30px;
+  margin-top: 32px;
 }
 .round {
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -2912,14 +2912,14 @@ details[open] summary::before {
 }
 .round-copy h3 {
   font-size: clamp(26px, 2.65vw, 34px);
-  margin: 0 0 14px;
+  margin: 0 0 16px;
 }
 .round-copy dl {
   margin: 0;
 }
 .round-copy dt {
   font-size: 13px;
-  margin: 14px 0 2px;
+  margin: 16px 0 2px;
   font-weight: 550;
   color: oklch(0.51028 0 0);
 }
@@ -2951,10 +2951,10 @@ details[open] summary::before {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  padding: 25px 30px 12px;
+  padding: 24px 32px 12px;
 }
 .zoom-copy h3 {
-  margin: 0 0 5px;
+  margin: 0 0 4px;
   font-size: 23px;
 }
 .zoom-copy p {
@@ -2964,7 +2964,7 @@ details[open] summary::before {
   line-height: 1.4;
 }
 .zoom-device {
-  padding: 18px 20px 30px;
+  padding: 20px 20px 32px;
   background: none;
   min-height: 0;
 }
@@ -2983,7 +2983,7 @@ details[open] summary::before {
 .zoom-copy .small {
   width: 58px;
   height: 58px;
-  margin-left: 10px;
+  margin-left: 12px;
 }
 .zoom-copy .small .ring-center {
   font-size: 19px;
@@ -3004,7 +3004,7 @@ details[open] summary::before {
   padding-bottom: 60px;
 }
 .checkout h2 {
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 .checkout p {
   max-width: 385px;
@@ -3012,9 +3012,9 @@ details[open] summary::before {
 .tiers {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+  gap: 16px;
   max-width: 385px;
-  margin-top: 42px;
+  margin-top: 44px;
 }
 .tiers b {
   display: block;
@@ -3028,7 +3028,7 @@ details[open] summary::before {
 }
 .demo {
   background: oklch(0.97623 0.00413 271.37);
-  padding: 24px 30px;
+  padding: 24px 32px;
   border-radius: 20px;
 }
 .demo .amount {
@@ -3036,10 +3036,10 @@ details[open] summary::before {
   margin: 1px 0 12px;
 }
 .demo .reward {
-  margin: 12px 0 18px;
+  margin: 12px 0 20px;
 }
 .buttons {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
@@ -3053,7 +3053,7 @@ details[open] summary::before {
 .cart-replay {
   border: none;
   padding: 0;
-  margin: 14px 0 0;
+  margin: 16px 0 0;
   display: flex;
   justify-content: space-between;
 }
@@ -3087,7 +3087,7 @@ details[open] summary::before {
   font-weight: 680;
 }
 .reward-row {
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 .reward-row b {
   font-weight: 580;
@@ -3110,7 +3110,7 @@ details[open] summary::before {
   font-size: 34px;
 }
 .sheet-top {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 .sheet .reward {
   padding: 16px;
@@ -3127,7 +3127,7 @@ details[open] summary::before {
 .nps-feature {
   background: oklch(0.97346 0.01242 271.288);
   border-radius: 18px;
-  padding: 28px 34px;
+  padding: 28px 36px;
   grid-template-columns: minmax(0, 0.35fr) minmax(0, 1fr);
   gap: 24px;
 }
@@ -3144,7 +3144,7 @@ details[open] summary::before {
 }
 .survey th,
 .survey td {
-  padding: 13px 15px;
+  padding: 12px 16px;
 }
 .survey thead {
   background: oklch(1 0 0);
@@ -3157,10 +3157,10 @@ details[open] summary::before {
 }
 .survey th span {
   display: inline-block;
-  margin: 0 0 0 10px;
+  margin: 0 0 0 12px;
 }
 .takeaway {
-  padding: 58px 0;
+  padding: 60px 0;
   border-top: 1px solid var(--line);
 }
 .takeaway h2 {
@@ -3169,7 +3169,7 @@ details[open] summary::before {
   letter-spacing: -0.068em;
 }
 .takeaway p {
-  margin: 26px 0 0;
+  margin: 28px 0 0;
   max-width: 630px;
 }
 .references {
@@ -3191,7 +3191,7 @@ footer a {
   display: inline-block;
 }
 .navlinks .jump svg {
-  margin-left: 3px;
+  margin-left: 4px;
   vertical-align: -1px;
 }
 .wordmark {
@@ -3242,11 +3242,11 @@ summary:focus-visible,
 }
 main,
 nav {
-  padding-left: 26px;
-  padding-right: 26px;
+  padding-left: 28px;
+  padding-right: 28px;
 }
 nav .navlinks a {
-  padding: 10px;
+  padding: 12px;
 }
 .cover {
   gap: 24px;
@@ -3255,7 +3255,7 @@ nav .navlinks a {
   font-size: 5.64vw;
 }
 .key > span {
-  margin-left: 15px;
+  margin-left: 16px;
   font-size: 14px;
 }
 .editorial {
@@ -3268,7 +3268,7 @@ nav .navlinks a {
   height: 375px;
 }
 .round-copy {
-  padding: 22px 25px;
+  padding: 24px 24px;
 }
 .demo {
   padding: 20px;
@@ -3278,7 +3278,7 @@ nav .navlinks a {
 }
 .survey th span {
   display: block;
-  margin: 2px 0 0 18px;
+  margin: 2px 0 0 20px;
 }
 main,
 nav {
@@ -3286,7 +3286,7 @@ nav {
   padding-right: 20px;
 }
 nav .navlinks a {
-  padding: 9px;
+  padding: 8px;
   font-size: 13px;
 }
 .intro h1 {
@@ -3300,22 +3300,22 @@ nav .navlinks a {
   margin-left: 12px;
 }
 .ritemock {
-  padding: 18px;
+  padding: 20px;
 }
 .rite-switch button {
-  padding: 10px;
+  padding: 12px;
 }
 .rite-switch button span {
   font-size: 13px;
 }
 .ritemini {
-  padding: 18px;
+  padding: 20px;
 }
 .demo {
   padding: 16px;
 }
 .demo .reward {
-  padding: 14px;
+  padding: 16px;
 }
 .reward .labels {
   font-size: 11px;
@@ -3325,21 +3325,21 @@ nav .navlinks a {
 }
 .survey th,
 .survey td {
-  padding: 12px 9px;
+  padding: 12px 8px;
 }
 .nps-feature {
-  padding: 23px;
+  padding: 24px;
 }
 .chapter {
   margin-bottom: 24px;
 }
 main,
 nav {
-  padding-left: 18px;
-  padding-right: 18px;
+  padding-left: 20px;
+  padding-right: 20px;
 }
 nav {
-  padding-top: 15px;
+  padding-top: 16px;
   padding-bottom: 12px;
   gap: 0;
 }
@@ -3357,7 +3357,7 @@ nav .navlinks {
 }
 nav .navlinks a {
   font-size: 13px;
-  padding: 9px 0;
+  padding: 8px 0;
 }
 nav .navlinks .jump svg {
   display: none;
@@ -3373,13 +3373,13 @@ nav .navlinks .jump svg {
   padding: 0;
 }
 .cover {
-  padding: 23px 0 34px;
-  gap: 25px;
+  padding: 24px 0 36px;
+  gap: 24px;
 }
 .intro h1 {
   font-size: clamp(34px, 11.8vw, 61px);
   line-height: 1;
-  margin: 17px 0;
+  margin: 16px 0;
 }
 .intro p,
 .editorial p,
@@ -3389,7 +3389,7 @@ nav .navlinks .jump svg {
   margin: 0 0 12px;
 }
 .key {
-  margin-top: 22px;
+  margin-top: 24px;
 }
 .key strong {
   font-size: 38px;
@@ -3403,7 +3403,7 @@ nav .navlinks .jump svg {
   border-radius: 20px;
 }
 .cover .hero-controls {
-  row-gap: 19px;
+  row-gap: 20px;
 }
 .hero-stage .ring-wrap {
   width: 164px;
@@ -3417,16 +3417,16 @@ nav .navlinks .jump svg {
   min-width: 145px;
 }
 .sheet-body {
-  padding: 0 15px 17px;
+  padding: 0 16px 16px;
 }
 .sheet .amount {
   font-size: 30px;
 }
 .sheet .reward {
-  padding: 14px;
+  padding: 16px;
 }
 .sheet-top {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 .sheet-top strong {
   font-size: 20px;
@@ -3435,7 +3435,7 @@ section {
   padding: 36px 0;
 }
 .chapter {
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 .chapter,
 .chapter > span + span,
@@ -3448,7 +3448,7 @@ h2,
   letter-spacing: -0.05em;
 }
 .editorial {
-  gap: 17px;
+  gap: 16px;
 }
 .editorial h2 br {
   display: none;
@@ -3457,10 +3457,10 @@ h2,
   margin: 0;
 }
 #research {
-  padding-bottom: 14px;
+  padding-bottom: 16px;
 }
 #rite {
-  padding-top: 29px;
+  padding-top: 28px;
 }
 #rite .headline-row {
   display: block;
@@ -3472,17 +3472,17 @@ h2,
 }
 .rite-switch button {
   flex: 1;
-  padding: 11px 3px;
+  padding: 12px 4px;
 }
 .rite-switch button span {
   font-size: 14px;
 }
 .rounds,
 .screens {
-  margin-top: 18px;
+  margin-top: 20px;
 }
 .round-copy {
-  padding: 22px 20px 24px;
+  padding: 24px 20px 24px;
 }
 .round-copy h3 {
   font-size: 25px;
@@ -3492,28 +3492,28 @@ h2,
 }
 .ritemock {
   min-height: 240px;
-  padding: 21px 16px;
+  padding: 20px 16px;
 }
 .ritemini {
-  padding: 18px;
+  padding: 20px;
 }
 .zoom-device {
-  padding: 12px 18px 24px;
+  padding: 12px 20px 24px;
 }
 .zoom-device img {
   height: clamp(306px, 86vw, 380px);
 }
 #examples {
-  padding-bottom: 34px;
+  padding-bottom: 36px;
 }
 .checkout h2 {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 .checkout p {
   max-width: none;
 }
 .tiers {
-  margin-top: 17px;
+  margin-top: 16px;
 }
 .tiers b {
   font-size: 25px;
@@ -3528,7 +3528,7 @@ h2,
   font-size: 32px;
 }
 .demo .reward {
-  padding: 14px;
+  padding: 16px;
 }
 .demo .buttons button {
   font-size: 14px;
@@ -3537,12 +3537,12 @@ h2,
   gap: 4px;
 }
 .demo .cart-replay button {
-  padding: 5px 0;
+  padding: 4px 0;
   margin: 0;
   font-size: 13px;
 }
 .nps-feature {
-  padding: 20px 15px;
+  padding: 20px 16px;
   gap: 16px;
 }
 .delta-hero {
@@ -3554,7 +3554,7 @@ h2,
 }
 .delta-hero > b {
   font-size: 15px;
-  margin: 0 0 0 14px;
+  margin: 0 0 0 16px;
 }
 #nps > p {
   font-size: 16px;
@@ -3562,7 +3562,7 @@ h2,
 }
 .survey th,
 .survey td {
-  padding: 11px 6px;
+  padding: 12px 8px;
 }
 .survey th span,
 .survey td span {
@@ -3573,7 +3573,7 @@ h2,
   margin-left: 12px;
 }
 .takeaway {
-  padding: 40px 0 22px;
+  padding: 40px 0 24px;
 }
 .takeaway h2 {
   font-size: clamp(30px, 8.65vw, 60px);
@@ -3593,7 +3593,7 @@ footer {
     font-size: 12.5px;
   }
   .wordmark svg {
-    margin-right: 17px;
+    margin-right: 16px;
   }
   #nps .survey th,
   #nps .survey td {
@@ -3611,11 +3611,11 @@ footer {
 @media (max-width: 395px) {
   main,
   nav {
-    padding-left: 15px;
-    padding-right: 15px;
+    padding-left: 16px;
+    padding-right: 16px;
   }
   .wordmark svg {
-    margin-right: 13px;
+    margin-right: 12px;
   }
   nav .navlinks a {
     font-size: 12px;
@@ -3633,7 +3633,7 @@ footer {
   }
   #nps .survey th,
   #nps .survey td {
-    padding: 12px 3px;
+    padding: 12px 4px;
   }
   .rite-switch button span {
     font-size: 13px;
@@ -3644,7 +3644,7 @@ footer {
     display: none;
   }
   .wordmark svg {
-    margin-right: 18px;
+    margin-right: 20px;
   }
   .intro h1 {
     font-size: 11.7vw;
@@ -3663,7 +3663,7 @@ footer {
     font-size: 11.5px;
   }
   .demo {
-    padding: 13px;
+    padding: 12px;
   }
   .reward .reward-rate {
     font-size: 21px;
@@ -3678,20 +3678,20 @@ footer {
     font-size: 10px;
   }
   .survey .swatch {
-    margin-right: 3px;
+    margin-right: 4px;
   }
   #nps .survey th,
   #nps .survey td {
-    padding: 10px 1px;
+    padding: 12px 1px;
   }
   .survey tbody th span {
-    margin-left: 10px;
+    margin-left: 12px;
   }
   .ritemini-top {
     font-size: 14px;
   }
   .ritemini {
-    padding: 14px;
+    padding: 16px;
   }
   .rite-switch button span {
     font-size: 12px;
@@ -3786,7 +3786,7 @@ footer {
 #pirates .flow-description {
   font-size: 16px;
   line-height: 1.45;
-  margin: 13px 0 30px;
+  margin: 12px 0 32px;
   color: oklch(0.47596 0.00965 278.455);
 }
 .flow-board {
@@ -3884,7 +3884,7 @@ button.era:hover {
   font-weight: 500;
   font-size: 13px;
   letter-spacing: 0.01em;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
   color: oklch(0.51055 0.00975 271.223);
 }
 .stage-label b {
@@ -3937,8 +3937,8 @@ button.level:hover .stage-label b {
   display: grid;
   align-items: center;
   grid-template-columns: 1fr auto;
-  gap: 22px;
-  padding: 22px 26px;
+  gap: 24px;
+  padding: 24px 28px;
   background: oklch(0.96806 0.01504 273.853);
   border-radius: 18px;
 }
@@ -3964,7 +3964,7 @@ button.level:hover .stage-label b {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin: 50px 0 20px;
+  margin: 52px 0 20px;
 }
 .econ-head h3 {
   margin: 0;
@@ -3980,7 +3980,7 @@ button.level:hover .stage-label b {
   margin-bottom: 24px;
 }
 .stat {
-  padding: 0 5px 0 clamp(18px, 3vw, 44px);
+  padding: 0 4px 0 clamp(20px, 3vw, 44px);
   border-left: 1px solid var(--line);
 }
 .stat:first-child {
@@ -3998,7 +3998,7 @@ button.level:hover .stage-label b {
   font-size: clamp(29px, 3.6vw, 48px);
   line-height: 1.16;
   letter-spacing: -0.057em;
-  margin-top: 6px;
+  margin-top: 8px;
   font-weight: 570;
 }
 .more {
@@ -4039,7 +4039,7 @@ button.level:hover .stage-label b {
   align-items: flex-start;
 }
 .period {
-  margin-top: 18px;
+  margin-top: 20px;
   width: 100%;
   max-width: 380px;
 }
@@ -4048,7 +4048,7 @@ button.level:hover .stage-label b {
 }
 #pirates .flow-description {
   font-size: 14px;
-  margin-top: 15px;
+  margin-top: 16px;
   margin-bottom: 16px;
 }
 .flow-board {
@@ -4063,7 +4063,7 @@ button.level:hover .stage-label b {
 }
 .stage-label small {
   font-size: 11px;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 .population {
   font-size: 23px;
@@ -4078,7 +4078,7 @@ button.level:hover .stage-label b {
   width: calc(var(--numbers) - 8px);
 }
 .insight {
-  padding: 18px;
+  padding: 20px;
   gap: 12px;
   grid-template-columns: 1fr;
 }
@@ -4096,7 +4096,7 @@ button.level:hover .stage-label b {
   font-size: 18px;
 }
 .econ-head {
-  margin: 34px 0 20px;
+  margin: 36px 0 20px;
   display: block;
 }
 .econ-head h3 {
@@ -4115,7 +4115,7 @@ button.level:hover .stage-label b {
   display: block;
 }
 .supplement .stat {
-  padding: 10px 0;
+  padding: 12px 0;
   border: 0;
   display: flex;
   justify-content: space-between;
@@ -4377,7 +4377,7 @@ button.level:hover .stage-label b {
   .visual {
     background: #e9eaf0;
     border-radius: 24px;
-    padding: 30px;
+    padding: 32px;
     display: grid;
     place-items: center;
     position: relative;
@@ -4394,7 +4394,7 @@ button.level:hover .stage-label b {
     background: #e9edff;
     color: #304bdc;
     border-radius: 100px;
-    padding: 6px 12px;
+    padding: 8px 12px;
     font-size: 12px;
     font-weight: 700;
   }
@@ -4405,7 +4405,7 @@ button.level:hover .stage-label b {
   }
   .step {
     background: #fff;
-    padding: 22px;
+    padding: 24px;
     border-radius: 16px;
   }
   .step b {
@@ -4441,8 +4441,8 @@ button.level:hover .stage-label b {
   .track {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    margin: 20px 0 6px;
+    gap: 8px;
+    margin: 20px 0 8px;
   }
   .track i {
     height: 7px;
@@ -4475,7 +4475,7 @@ button.level:hover .stage-label b {
   button {
     border: 0;
     border-radius: 12px;
-    padding: 13px 16px;
+    padding: 12px 16px;
     font: inherit;
     font-weight: 650;
     cursor: pointer;
@@ -4504,7 +4504,7 @@ button.level:hover .stage-label b {
     display: flex;
     justify-content: space-between;
     gap: 12px;
-    padding: 10px 0;
+    padding: 12px 0;
     border-bottom: 1px solid #eceef2;
   }
   .mini {
@@ -4518,7 +4518,7 @@ button.level:hover .stage-label b {
   .float {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
   }
   .metrics {
     display: grid;
@@ -4527,7 +4527,7 @@ button.level:hover .stage-label b {
   }
   .metric {
     background: white;
-    padding: 22px;
+    padding: 24px;
     border-radius: 18px;
   }
   .metric strong {
@@ -4541,13 +4541,13 @@ button.level:hover .stage-label b {
     margin-top: 16px;
   }
   footer {
-    padding: 30px 0 60px;
+    padding: 32px 0 60px;
     color: #666;
   }
   main,
   nav {
-    padding-left: 18px;
-    padding-right: 18px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
   .grid,
   .metrics {
@@ -4690,7 +4690,7 @@ button.level:hover .stage-label b {
     font-size: 13px;
     color: #666;
     display: block;
-    margin-top: 6px;
+    margin-top: 8px;
   }
   .stage-text.success strong {
     color: #3454ed;
@@ -4707,7 +4707,7 @@ button.level:hover .stage-label b {
     color: #333;
     box-shadow: 0 1px 3px #252c4010;
     font-size: 14px;
-    padding: 10px 13px;
+    padding: 12px 12px;
   }
   .motion-actions button:hover {
     background: #f4f6ff;
@@ -4735,7 +4735,7 @@ button.level:hover .stage-label b {
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
   .reward-rate {
     white-space: nowrap;
@@ -4752,18 +4752,18 @@ button.level:hover .stage-label b {
     transition: width 0.65s cubic-bezier(0.2, 0.85, 0.25, 1);
   }
   .motion-layout input[type="range"] {
-    margin: 14px 0 4px;
+    margin: 16px 0 4px;
   }
   .amount {
     font-variant-numeric: tabular-nums;
   }
   .motion-layout {
     grid-template-columns: 1fr;
-    padding: 14px;
-    gap: 14px;
+    padding: 16px;
+    gap: 16px;
   }
   .motion-layout .demo {
-    padding: 18px;
+    padding: 20px;
   }
   .motion-copy {
     padding: 8px 4px 0;
@@ -4857,7 +4857,7 @@ button.level:hover .stage-label b {
   h2,
   h3 {
     color: var(--ink);
-    margin: 0 0 18px;
+    margin: 0 0 20px;
   }
   h1 {
     font-size: clamp(48px, 8vw, 100px);
@@ -4910,7 +4910,7 @@ button.level:hover .stage-label b {
     background: #151c2d;
     color: white;
     border-radius: 28px;
-    padding: 26px 30px;
+    padding: 28px 32px;
   }
   .hero-kpi strong {
     display: block;
@@ -4947,24 +4947,24 @@ button.level:hover .stage-label b {
     line-height: 1;
     letter-spacing: -0.07em;
     color: var(--blue);
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
   .finding p {
     margin-bottom: 0;
   }
   .statement {
-    padding: 26px 0 0;
+    padding: 28px 0 0;
     border-top: 1px solid var(--line);
-    margin-top: 26px;
+    margin-top: 28px;
     color: var(--ink);
     font-size: 22px;
     line-height: 1.5;
     font-weight: 600;
   }
   .evidence {
-    margin-top: 22px;
+    margin-top: 24px;
     border: 1px solid var(--line);
-    padding: 14px 20px;
+    padding: 16px 20px;
     background: white;
     border-radius: 16px;
   }
@@ -4989,7 +4989,7 @@ button.level:hover .stage-label b {
   }
   .step {
     border: 1px solid var(--line);
-    padding: 22px;
+    padding: 24px;
     line-height: 1.45;
     color: var(--muted);
   }
@@ -5099,7 +5099,7 @@ button.level:hover .stage-label b {
     color: var(--blue);
   }
   .metric {
-    padding: 26px;
+    padding: 28px;
     color: var(--ink);
   }
   .metric small {
@@ -5134,7 +5134,7 @@ button.level:hover .stage-label b {
     z-index: 2;
   }
   .zoom-copy .tag {
-    margin-bottom: 18px;
+    margin-bottom: 20px;
   }
   .zoom-copy p {
     color: #333;
@@ -5188,7 +5188,7 @@ button.level:hover .stage-label b {
   .hero-meta,
   .split {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 24px;
   }
   .hero-kpi {
     padding: 24px;
@@ -5355,7 +5355,7 @@ button.level:hover .stage-label b {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 34px;
+    gap: 36px;
     position: relative;
   }
   .hero-stage .ring-wrap {
@@ -5431,20 +5431,20 @@ button.level:hover .stage-label b {
     border: 0;
   }
   .case-intro.hero {
-    padding-top: 54px;
+    padding-top: 56px;
   }
   .cart-layout.motion-layout {
     display: block;
     background: #f5f6f8;
-    padding: 22px;
+    padding: 24px;
     max-width: 780px;
     margin-left: auto;
     margin-right: auto;
   }
   .cart-replay {
-    padding: 14px 0 0;
+    padding: 16px 0 0;
     border-top: 1px solid #e4e7ec;
-    margin-top: 18px;
+    margin-top: 20px;
   }
   .hero-stage {
     margin-left: 20px;
@@ -5464,7 +5464,7 @@ button.level:hover .stage-label b {
     font-size: 50px;
   }
   .hero-controls {
-    gap: 27px;
+    gap: 28px;
   }
   .hero-add {
     min-height: 48px;
@@ -5513,7 +5513,7 @@ button.level:hover .stage-label b {
   }
   .hero-controls {
     z-index: 1;
-    gap: 26px;
+    gap: 28px;
   }
   .hero-actions {
     display: flex;
@@ -5640,9 +5640,9 @@ button.level:hover .stage-label b {
     margin: 2px 0 4px;
   }
   .sheet .reward {
-    margin: 9px 0 0;
+    margin: 8px 0 0;
     border: 1px solid #dce2fa;
-    padding: 14px;
+    padding: 16px;
     font-size: 15px;
   }
   .sheet .reward.win {
@@ -5650,7 +5650,7 @@ button.level:hover .stage-label b {
     border-color: #a7bbff;
   }
   .sheet .track {
-    margin: 15px 0 5px;
+    margin: 16px 0 4px;
   }
   .sheet .labels {
     font-size: 12px;
@@ -5660,11 +5660,11 @@ button.level:hover .stage-label b {
   }
   .sheet input[type="range"] {
     display: block;
-    margin: 6px 0;
+    margin: 8px 0;
   }
   .hero-stage {
     min-height: 398px;
-    padding: 32px 14px;
+    padding: 32px 16px;
   }
   .hero-controls {
     gap: 20px;
@@ -5674,7 +5674,7 @@ button.level:hover .stage-label b {
     width: 44px;
   }
   .sheet-body {
-    padding: 0 18px 18px;
+    padding: 0 20px 20px;
   }
   .sheet .labels {
     font-size: 11px;
@@ -5686,8 +5686,8 @@ button.level:hover .stage-label b {
   .zoom-copy .mini.float {
     display: flex;
     max-width: 340px;
-    padding: 13px;
-    margin-top: 18px;
+    padding: 12px;
+    margin-top: 20px;
   }
   .float small {
     letter-spacing: 0;
@@ -5705,7 +5705,7 @@ button.level:hover .stage-label b {
       padding: 12px;
     }
     .motion-layout .demo {
-      padding: 15px;
+      padding: 16px;
     }
     .reward-row {
       font-size: 14px;
@@ -5723,7 +5723,7 @@ button.level:hover .stage-label b {
       font-size: 10px;
     }
     .step {
-      padding: 14px;
+      padding: 16px;
     }
     .step b {
       font-size: 18px;
@@ -5749,7 +5749,7 @@ button.level:hover .stage-label b {
     -webkit-font-smoothing: antialiased;
   }
   nav .navlinks {
-    gap: 22px;
+    gap: 24px;
   }
   nav a:focus-visible,
   .rite-switch button:focus-visible,
@@ -5769,7 +5769,7 @@ button.level:hover .stage-label b {
   .kicker {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
     flex-wrap: wrap;
     margin-bottom: 20px;
   }
@@ -5779,11 +5779,11 @@ button.level:hover .stage-label b {
   .sample {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     background: #f0f2ff;
     color: #2b43b0;
     border-radius: 99px;
-    padding: 6px 12px;
+    padding: 8px 12px;
     font-size: 12px;
     font-weight: 650;
     line-height: 1.4;
@@ -5799,10 +5799,10 @@ button.level:hover .stage-label b {
     display: inline-flex;
     align-items: stretch;
     gap: 4px;
-    padding: 5px;
+    padding: 4px;
     background: #f1f3f9;
     border-radius: 16px;
-    margin: 15px 0 18px;
+    margin: 16px 0 20px;
     max-width: 100%;
   }
   .rite-switch button {
@@ -5810,7 +5810,7 @@ button.level:hover .stage-label b {
     text-align: center;
     line-height: 1.4;
     background: transparent;
-    padding: 11px 18px;
+    padding: 12px 20px;
     color: #555;
     transition:
       color 0.15s,
@@ -5818,7 +5818,7 @@ button.level:hover .stage-label b {
     white-space: nowrap;
   }
   .rite-switch button span {
-    margin-left: 5px;
+    margin-left: 4px;
   }
   .rite-switch button[aria-selected="true"] {
     background: #fff;
@@ -5839,7 +5839,7 @@ button.level:hover .stage-label b {
     margin-top: 0;
   }
   .round-copy {
-    padding: clamp(26px, 3.3vw, 48px);
+    padding: clamp(28px, 3.3vw, 48px);
     align-self: center;
   }
   .round-copy h3,
@@ -5878,7 +5878,7 @@ button.level:hover .stage-label b {
   }
   .ritemini {
     width: min(340px, 100%);
-    padding: 26px;
+    padding: 28px;
     box-shadow:
       0 14px 45px rgba(26, 46, 122, 0.08),
       0 2px 5px #173d8008;
@@ -5893,7 +5893,7 @@ button.level:hover .stage-label b {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    gap: 8px;
   }
   .ritemini-top {
     padding-bottom: 20px;
@@ -5908,7 +5908,7 @@ button.level:hover .stage-label b {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    margin-bottom: 22px;
+    margin-bottom: 24px;
   }
   .ritemini-items i {
     position: relative;
@@ -5948,7 +5948,7 @@ button.level:hover .stage-label b {
     display: block;
     color: #666;
     font-size: 14px;
-    margin-top: 3px;
+    margin-top: 4px;
   }
   .static-ring {
     position: relative;
@@ -5997,12 +5997,12 @@ button.level:hover .stage-label b {
   }
   .rite-sum {
     font-size: 15px;
-    margin: 14px 0;
+    margin: 16px 0;
     color: #555;
   }
   .rite-sum.total {
     border-top: 1px solid var(--line);
-    padding-top: 18px;
+    padding-top: 20px;
     font-size: 21px;
     color: var(--ink);
     font-weight: 650;
@@ -6031,9 +6031,9 @@ button.level:hover .stage-label b {
   .nps-feature {
     display: grid;
     grid-template-columns: 0.38fr 1fr;
-    gap: 54px;
+    gap: 56px;
     align-items: center;
-    padding: 38px 46px;
+    padding: 40px 48px;
     background: #f0f3fc;
     border-radius: 26px;
     margin-top: 32px;
@@ -6066,7 +6066,7 @@ button.level:hover .stage-label b {
     font-weight: 600;
   }
   .stack-line {
-    margin-top: 14px;
+    margin-top: 16px;
     font-size: 15px;
   }
   .stack-line > b {
@@ -6120,7 +6120,7 @@ button.level:hover .stage-label b {
   }
   .survey th,
   .survey td {
-    padding: 18px 25px;
+    padding: 20px 24px;
     border-bottom: 1px solid #e4e7ef;
     vertical-align: middle;
   }
@@ -6153,7 +6153,7 @@ button.level:hover .stage-label b {
     width: 10px;
     height: 10px;
     border-radius: 3px;
-    margin-right: 10px;
+    margin-right: 12px;
     vertical-align: 1px;
   }
   .survey tfoot {
@@ -6183,7 +6183,7 @@ button.level:hover .stage-label b {
     font-size: 19px;
     line-height: 1.5;
     max-width: 840px;
-    margin: 26px 0 0;
+    margin: 28px 0 0;
     padding-left: 20px;
     border-left: 3px solid #3559f5;
     color: #333;
@@ -6195,11 +6195,11 @@ button.level:hover .stage-label b {
   }
 
   .nps-feature {
-    gap: 25px;
-    padding: 30px;
+    gap: 24px;
+    padding: 32px;
   }
   .round-copy {
-    padding: 26px;
+    padding: 28px;
   }
   .survey th,
   .survey td {
@@ -6216,7 +6216,7 @@ button.level:hover .stage-label b {
     padding-bottom: 20px;
   }
   nav .navlinks {
-    gap: 8px 17px;
+    gap: 8px 16px;
   }
   .navlinks a {
     font-size: 14px;
@@ -6228,10 +6228,10 @@ button.level:hover .stage-label b {
   }
   .ritemock {
     min-height: 300px;
-    padding: 26px;
+    padding: 28px;
   }
   .ritemini {
-    padding: 22px;
+    padding: 24px;
   }
 
   .design-change {
@@ -6242,12 +6242,12 @@ button.level:hover .stage-label b {
     font-size: 14px;
   }
   .extra-stage {
-    padding: 12px 21px;
+    padding: 12px 20px;
   }
   .result-unit,
   .economy,
   .decision {
-    margin-top: 45px;
+    margin-top: 44px;
   }
   .equation {
     gap: 12px;
@@ -6255,7 +6255,7 @@ button.level:hover .stage-label b {
   .delta-hero {
     display: flex;
     align-items: baseline;
-    gap: 14px;
+    gap: 16px;
   }
   .nps-feature {
     padding: 24px;
@@ -6279,18 +6279,18 @@ button.level:hover .stage-label b {
   }
   @media (max-width: 600px) {
     .kicker {
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 16px;
     }
     .rite-switch {
       width: 100%;
-      margin: 7px 0 14px;
-      gap: 3px;
+      margin: 8px 0 16px;
+      gap: 4px;
     }
     .rite-switch button {
       flex: 1;
       font-size: 12px;
-      padding: 10px 3px;
+      padding: 12px 4px;
       white-space: normal;
     }
     .rite-switch button span {
@@ -6300,13 +6300,13 @@ button.level:hover .stage-label b {
     .round-copy,
     .ritemock,
     .result-intro .hero-kpi {
-      padding: 21px;
+      padding: 20px;
     }
     .ritemock {
       min-height: 256px;
     }
     .ritemini {
-      padding: 18px;
+      padding: 20px;
     }
     .ritemini-items i {
       height: 52px;
@@ -6345,7 +6345,7 @@ button.level:hover .stage-label b {
     }
     .survey th,
     .survey td {
-      padding: 12px 7px;
+      padding: 12px 8px;
     }
     .survey thead {
       font-size: 12px;
@@ -6353,11 +6353,11 @@ button.level:hover .stage-label b {
     .survey .swatch {
       width: 7px;
       height: 7px;
-      margin-right: 5px;
+      margin-right: 4px;
     }
     .survey th span,
     .survey td span {
-      margin-top: 3px;
+      margin-top: 4px;
       font-size: 12px;
     }
     .survey th span {
@@ -6365,7 +6365,7 @@ button.level:hover .stage-label b {
     }
     .survey th:first-child {
       width: 36%;
-      padding-left: 11px;
+      padding-left: 12px;
     }
     .survey th:last-child {
       width: auto;
@@ -6397,7 +6397,7 @@ button.level:hover .stage-label b {
       display: grid;
       grid-template-columns: 1fr auto;
       align-items: center;
-      gap: 4px 10px;
+      gap: 4px 12px;
     }
     .equation small {
       font-size: 14px;
@@ -6416,24 +6416,24 @@ button.level:hover .stage-label b {
       color: #61739d;
     }
     .equation {
-      gap: 10px;
+      gap: 12px;
       padding: 8px 0;
     }
     .constraints {
       gap: 12px;
-      padding-top: 18px;
-      margin-top: 18px;
+      padding-top: 20px;
+      margin-top: 20px;
     }
     .constraints b {
       font-size: 20px;
     }
     .economy {
-      padding: 22px;
+      padding: 24px;
     }
     p.observation {
       font-size: 17px;
       margin-top: 20px;
-      padding-left: 14px;
+      padding-left: 16px;
     }
     h1 {
       font-size: clamp(34px, 10.65vw, 58px);
@@ -6446,8 +6446,8 @@ button.level:hover .stage-label b {
   @media (max-width: 390px) {
     main,
     nav {
-      padding-left: 15px;
-      padding-right: 15px;
+      padding-left: 16px;
+      padding-right: 16px;
     }
     .nps-bar span {
       font-size: 10px;
@@ -6476,7 +6476,7 @@ button.level:hover .stage-label b {
   @media (max-width: 355px) {
     .survey td,
     .survey th {
-      padding: 10px 2px;
+      padding: 12px 2px;
     }
     .survey thead,
     .survey tbody th,
@@ -6484,16 +6484,16 @@ button.level:hover .stage-label b {
       font-size: 11px;
     }
     .survey .swatch {
-      margin-right: 3px;
+      margin-right: 4px;
     }
     .nps-bar span {
       font-size: 9px;
     }
     .ritemock {
-      padding: 14px;
+      padding: 16px;
     }
     .ritemini {
-      padding: 14px;
+      padding: 16px;
     }
     .step {
       font-size: 14px;
@@ -6641,27 +6641,27 @@ button.level:hover .stage-label b {
   }
   nav .navlinks {
     gap: 0;
-    margin: -4px -10px;
+    margin: -4px -12px;
   }
   nav .navlinks a {
     display: block;
-    padding: 4px 10px;
+    padding: 4px 12px;
   }
   .kicker {
     gap: 0;
-    margin: -5px -7px 15px;
+    margin: -4px -8px 16px;
   }
   .kicker > * {
-    margin: 5px 7px;
+    margin: 4px 8px;
   }
   .kicker .eyebrow {
-    margin: 5px 7px;
+    margin: 4px 8px;
   }
   .sample {
     gap: 0;
   }
   .sample:before {
-    margin-right: 7px;
+    margin-right: 8px;
   }
   .stack-line {
     display: grid;
@@ -6671,7 +6671,7 @@ button.level:hover .stage-label b {
     gap: 0;
   }
   .float > div {
-    margin-left: 14px;
+    margin-left: 16px;
   }
   .buttons,
   .motion-actions {
@@ -6684,13 +6684,13 @@ button.level:hover .stage-label b {
     margin: 0 8px 8px 0;
   }
   .buttons {
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
   nav {
     gap: 0;
   }
   nav > b {
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
   nav .navlinks {
     margin: -4px -8px;
@@ -6702,7 +6702,7 @@ button.level:hover .stage-label b {
     gap: 0;
   }
   .delta-hero > b {
-    margin-left: 14px;
+    margin-left: 16px;
   }
   @media (max-width: 600px) {
     .stack-line {
@@ -6728,13 +6728,13 @@ button.level:hover .stage-label b {
   }
   @media (max-width: 365px) {
     .step {
-      padding: 14px;
+      padding: 16px;
     }
     .step b {
       font-size: 18px;
     }
     .hero-kpi {
-      padding: 21px;
+      padding: 20px;
     }
     .sheet .labels,
     .demo .labels {
@@ -6742,11 +6742,11 @@ button.level:hover .stage-label b {
     }
   }
   .kicker {
-    margin: -5px 0 15px;
+    margin: -4px 0 16px;
   }
   .kicker > *,
   .kicker .eyebrow {
-    margin: 5px 14px 5px 0;
+    margin: 4px 16px 4px 0;
   }
   .steps {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -6763,7 +6763,7 @@ button.level:hover .stage-label b {
   }
   @media (max-width: 499px) {
     .step {
-      padding: 13px;
+      padding: 12px;
       font-size: 15px;
     }
     .step b {
@@ -6772,7 +6772,7 @@ button.level:hover .stage-label b {
   }
   @media (max-width: 360px) {
     .step {
-      padding: 11px;
+      padding: 12px;
       font-size: 14px;
     }
   }
@@ -6796,7 +6796,7 @@ button.level:hover .stage-label b {
     box-shadow: 0 1px 5px #203b8826;
     border: 2px solid #fff;
     background: #3559f5;
-    margin-top: -7px;
+    margin-top: -8px;
   }
   input[type="range"]::-moz-range-track {
     height: 7px;
@@ -6820,15 +6820,15 @@ button.level:hover .stage-label b {
   }
   @media (max-width: 430px) {
     nav .navlinks {
-      margin: -5px -6px;
+      margin: -4px -8px;
     }
     nav .navlinks a {
-      padding: 5px 6px;
+      padding: 4px 8px;
       font-size: 13px;
     }
   }
   .references {
-    padding: 22px 0 24px;
+    padding: 24px 0 24px;
     border-top: 1px solid #dce0e7;
     font-size: 15px;
     color: #555;
@@ -6845,10 +6845,10 @@ button.level:hover .stage-label b {
   .references p,
   .references ul {
     max-width: 780px;
-    margin: 14px 0 0;
+    margin: 16px 0 0;
   }
   .references ul {
-    padding-left: 19px;
+    padding-left: 20px;
   }
   .references li {
     margin: 8px 0;
@@ -6865,15 +6865,15 @@ button.level:hover .stage-label b {
     nav .navlinks {
       display: grid;
       grid-template-columns: 1.25fr 0.65fr 1fr;
-      margin: -5px 0;
+      margin: -4px 0;
       width: 100%;
       max-width: 370px;
-      row-gap: 3px;
+      row-gap: 4px;
     }
     nav .navlinks a {
       font-size: 14px;
       line-height: 1.5;
-      padding: 5px 0;
+      padding: 4px 0;
     }
   }
   @media (max-width: 360px) {
@@ -6901,11 +6901,11 @@ button.level:hover .stage-label b {
   main,
   nav {
     max-width: 1200px;
-    padding: 0 38px;
+    padding: 0 40px;
     margin: 0 auto;
   }
   nav {
-    padding-top: 25px;
+    padding-top: 24px;
     padding-bottom: 24px;
     border: 0;
     flex-direction: row;
@@ -6920,7 +6920,7 @@ button.level:hover .stage-label b {
     color: #2c2d30;
   }
   .wordmark svg {
-    margin-right: 11px;
+    margin-right: 12px;
     color: var(--blue);
   }
   nav .navlinks {
@@ -6933,7 +6933,7 @@ button.level:hover .stage-label b {
     font-size: 14px;
     color: #53565f;
     font-weight: 500;
-    padding: 8px 14px;
+    padding: 8px 16px;
   }
   nav .navlinks .jump {
     color: var(--blue);
@@ -6949,10 +6949,10 @@ button.level:hover .stage-label b {
     grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
     gap: 36px;
     align-items: center;
-    padding: 28px 0 62px;
+    padding: 28px 0 64px;
   }
   .intro {
-    padding: 14px 0;
+    padding: 16px 0;
   }
   .eyebrow,
   .chapter {
@@ -6967,7 +6967,7 @@ button.level:hover .stage-label b {
     font-size: clamp(45px, 5.75vw, 70px);
     line-height: 0.99;
     letter-spacing: -0.069em;
-    margin: 26px 0 23px;
+    margin: 28px 0 24px;
     font-weight: 630;
   }
   h1 span,
@@ -6991,7 +6991,7 @@ button.level:hover .stage-label b {
   .key {
     display: flex;
     align-items: center;
-    margin-top: 54px;
+    margin-top: 56px;
   }
   .key strong {
     font-size: clamp(36px, 4vw, 49px);
@@ -7003,7 +7003,7 @@ button.level:hover .stage-label b {
     color: #44474e;
     font-size: 15px;
     line-height: 1.28;
-    margin-left: 21px;
+    margin-left: 20px;
     max-width: 220px;
   }
   .cover .hero-stage {
@@ -7068,7 +7068,7 @@ button.level:hover .stage-label b {
   .editorial {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 42px;
+    gap: 44px;
   }
   .editorial p b {
     color: var(--ink);
@@ -7099,7 +7099,7 @@ button.level:hover .stage-label b {
   }
   details summary::before {
     content: "+";
-    margin-right: 9px;
+    margin-right: 8px;
     font-size: 20px;
     line-height: 1;
   }
@@ -7110,11 +7110,11 @@ button.level:hover .stage-label b {
     width: min(100%, 470px);
   }
   #research {
-    padding-bottom: 34px;
+    padding-bottom: 36px;
   }
   #rite {
     border: 0;
-    padding-top: 34px;
+    padding-top: 36px;
   }
   .rite-switch {
     margin: 0;
@@ -7125,7 +7125,7 @@ button.level:hover .stage-label b {
     border-radius: 22px;
     font-size: 14px;
     font-weight: 520;
-    padding: 10px 15px;
+    padding: 12px 16px;
   }
   .rite-switch button span {
     margin: 0;
@@ -7138,7 +7138,7 @@ button.level:hover .stage-label b {
   }
   .rounds,
   .screens {
-    margin-top: 30px;
+    margin-top: 32px;
   }
   .round {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -7162,14 +7162,14 @@ button.level:hover .stage-label b {
   }
   .round-copy h3 {
     font-size: clamp(26px, 2.65vw, 34px);
-    margin: 0 0 14px;
+    margin: 0 0 16px;
   }
   .round-copy dl {
     margin: 0;
   }
   .round-copy dt {
     font-size: 13px;
-    margin: 14px 0 2px;
+    margin: 16px 0 2px;
     font-weight: 550;
     color: #666;
   }
@@ -7201,10 +7201,10 @@ button.level:hover .stage-label b {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding: 25px 30px 12px;
+    padding: 24px 32px 12px;
   }
   .zoom-copy h3 {
-    margin: 0 0 5px;
+    margin: 0 0 4px;
     font-size: 23px;
   }
   .zoom-copy p {
@@ -7214,7 +7214,7 @@ button.level:hover .stage-label b {
     line-height: 1.4;
   }
   .zoom-device {
-    padding: 18px 20px 30px;
+    padding: 20px 20px 32px;
     background: none;
     min-height: 0;
   }
@@ -7233,7 +7233,7 @@ button.level:hover .stage-label b {
   .zoom-copy .small {
     width: 58px;
     height: 58px;
-    margin-left: 10px;
+    margin-left: 12px;
   }
   .zoom-copy .small .ring-center {
     font-size: 19px;
@@ -7254,7 +7254,7 @@ button.level:hover .stage-label b {
     padding-bottom: 60px;
   }
   .checkout h2 {
-    margin-bottom: 22px;
+    margin-bottom: 24px;
   }
   .checkout p {
     max-width: 385px;
@@ -7262,9 +7262,9 @@ button.level:hover .stage-label b {
   .tiers {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
+    gap: 16px;
     max-width: 385px;
-    margin-top: 42px;
+    margin-top: 44px;
   }
   .tiers b {
     display: block;
@@ -7278,7 +7278,7 @@ button.level:hover .stage-label b {
   }
   .demo {
     background: #f6f7fa;
-    padding: 24px 30px;
+    padding: 24px 32px;
     border-radius: 20px;
   }
   .demo .amount {
@@ -7286,10 +7286,10 @@ button.level:hover .stage-label b {
     margin: 1px 0 12px;
   }
   .demo .reward {
-    margin: 12px 0 18px;
+    margin: 12px 0 20px;
   }
   .buttons {
-    margin: 0 0 14px;
+    margin: 0 0 16px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
@@ -7303,7 +7303,7 @@ button.level:hover .stage-label b {
   .cart-replay {
     border: none;
     padding: 0;
-    margin: 14px 0 0;
+    margin: 16px 0 0;
     display: flex;
     justify-content: space-between;
   }
@@ -7337,7 +7337,7 @@ button.level:hover .stage-label b {
     font-weight: 680;
   }
   .reward-row {
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }
   .reward-row b {
     font-weight: 580;
@@ -7360,7 +7360,7 @@ button.level:hover .stage-label b {
     font-size: 34px;
   }
   .sheet-top {
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
   .sheet .reward {
     padding: 16px;
@@ -7377,7 +7377,7 @@ button.level:hover .stage-label b {
   .nps-feature {
     background: #f3f6ff;
     border-radius: 18px;
-    padding: 28px 34px;
+    padding: 28px 36px;
     grid-template-columns: minmax(0, 0.35fr) minmax(0, 1fr);
     gap: 24px;
   }
@@ -7394,7 +7394,7 @@ button.level:hover .stage-label b {
   }
   .survey th,
   .survey td {
-    padding: 13px 15px;
+    padding: 12px 16px;
   }
   .survey thead {
     background: #fff;
@@ -7407,10 +7407,10 @@ button.level:hover .stage-label b {
   }
   .survey th span {
     display: inline-block;
-    margin: 0 0 0 10px;
+    margin: 0 0 0 12px;
   }
   .takeaway {
-    padding: 58px 0;
+    padding: 60px 0;
     border-top: 1px solid var(--line);
   }
   .takeaway h2 {
@@ -7419,7 +7419,7 @@ button.level:hover .stage-label b {
     letter-spacing: -0.068em;
   }
   .takeaway p {
-    margin: 26px 0 0;
+    margin: 28px 0 0;
     max-width: 630px;
   }
   .references {
@@ -7441,7 +7441,7 @@ button.level:hover .stage-label b {
     display: inline-block;
   }
   .navlinks .jump svg {
-    margin-left: 3px;
+    margin-left: 4px;
     vertical-align: -1px;
   }
   .wordmark {
@@ -7487,11 +7487,11 @@ button.level:hover .stage-label b {
   }
   main,
   nav {
-    padding-left: 26px;
-    padding-right: 26px;
+    padding-left: 28px;
+    padding-right: 28px;
   }
   nav .navlinks a {
-    padding: 10px;
+    padding: 12px;
   }
   .cover {
     gap: 24px;
@@ -7500,7 +7500,7 @@ button.level:hover .stage-label b {
     font-size: 5.64vw;
   }
   .key > span {
-    margin-left: 15px;
+    margin-left: 16px;
     font-size: 14px;
   }
   .editorial {
@@ -7513,7 +7513,7 @@ button.level:hover .stage-label b {
     height: 375px;
   }
   .round-copy {
-    padding: 22px 25px;
+    padding: 24px 24px;
   }
   .demo {
     padding: 20px;
@@ -7523,7 +7523,7 @@ button.level:hover .stage-label b {
   }
   .survey th span {
     display: block;
-    margin: 2px 0 0 18px;
+    margin: 2px 0 0 20px;
   }
   main,
   nav {
@@ -7531,7 +7531,7 @@ button.level:hover .stage-label b {
     padding-right: 20px;
   }
   nav .navlinks a {
-    padding: 9px;
+    padding: 8px;
     font-size: 13px;
   }
   .intro h1 {
@@ -7545,22 +7545,22 @@ button.level:hover .stage-label b {
     margin-left: 12px;
   }
   .ritemock {
-    padding: 18px;
+    padding: 20px;
   }
   .rite-switch button {
-    padding: 10px;
+    padding: 12px;
   }
   .rite-switch button span {
     font-size: 13px;
   }
   .ritemini {
-    padding: 18px;
+    padding: 20px;
   }
   .demo {
     padding: 16px;
   }
   .demo .reward {
-    padding: 14px;
+    padding: 16px;
   }
   .reward .labels {
     font-size: 11px;
@@ -7570,21 +7570,21 @@ button.level:hover .stage-label b {
   }
   .survey th,
   .survey td {
-    padding: 12px 9px;
+    padding: 12px 8px;
   }
   .nps-feature {
-    padding: 23px;
+    padding: 24px;
   }
   .chapter {
     margin-bottom: 24px;
   }
   main,
   nav {
-    padding-left: 18px;
-    padding-right: 18px;
+    padding-left: 20px;
+    padding-right: 20px;
   }
   nav {
-    padding-top: 15px;
+    padding-top: 16px;
     padding-bottom: 12px;
     gap: 0;
   }
@@ -7602,7 +7602,7 @@ button.level:hover .stage-label b {
   }
   nav .navlinks a {
     font-size: 13px;
-    padding: 9px 0;
+    padding: 8px 0;
   }
   nav .navlinks .jump svg {
     display: none;
@@ -7618,13 +7618,13 @@ button.level:hover .stage-label b {
     padding: 0;
   }
   .cover {
-    padding: 23px 0 34px;
-    gap: 25px;
+    padding: 24px 0 36px;
+    gap: 24px;
   }
   .intro h1 {
     font-size: clamp(34px, 11.8vw, 61px);
     line-height: 1;
-    margin: 17px 0;
+    margin: 16px 0;
   }
   .intro p,
   .editorial p,
@@ -7634,7 +7634,7 @@ button.level:hover .stage-label b {
     margin: 0 0 12px;
   }
   .key {
-    margin-top: 22px;
+    margin-top: 24px;
   }
   .key strong {
     font-size: 38px;
@@ -7648,7 +7648,7 @@ button.level:hover .stage-label b {
     border-radius: 20px;
   }
   .cover .hero-controls {
-    row-gap: 19px;
+    row-gap: 20px;
   }
   .hero-stage .ring-wrap {
     width: 164px;
@@ -7662,16 +7662,16 @@ button.level:hover .stage-label b {
     min-width: 145px;
   }
   .sheet-body {
-    padding: 0 15px 17px;
+    padding: 0 16px 16px;
   }
   .sheet .amount {
     font-size: 30px;
   }
   .sheet .reward {
-    padding: 14px;
+    padding: 16px;
   }
   .sheet-top {
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
   .sheet-top strong {
     font-size: 20px;
@@ -7680,7 +7680,7 @@ button.level:hover .stage-label b {
     padding: 36px 0;
   }
   .chapter {
-    margin-bottom: 22px;
+    margin-bottom: 24px;
   }
   .chapter,
   .chapter > span + span,
@@ -7693,7 +7693,7 @@ button.level:hover .stage-label b {
     letter-spacing: -0.05em;
   }
   .editorial {
-    gap: 17px;
+    gap: 16px;
   }
   .editorial h2 br {
     display: none;
@@ -7702,10 +7702,10 @@ button.level:hover .stage-label b {
     margin: 0;
   }
   #research {
-    padding-bottom: 14px;
+    padding-bottom: 16px;
   }
   #rite {
-    padding-top: 29px;
+    padding-top: 28px;
   }
   #rite .headline-row {
     display: block;
@@ -7717,17 +7717,17 @@ button.level:hover .stage-label b {
   }
   .rite-switch button {
     flex: 1;
-    padding: 11px 3px;
+    padding: 12px 4px;
   }
   .rite-switch button span {
     font-size: 14px;
   }
   .rounds,
   .screens {
-    margin-top: 18px;
+    margin-top: 20px;
   }
   .round-copy {
-    padding: 22px 20px 24px;
+    padding: 24px 20px 24px;
   }
   .round-copy h3 {
     font-size: 25px;
@@ -7737,28 +7737,28 @@ button.level:hover .stage-label b {
   }
   .ritemock {
     min-height: 240px;
-    padding: 21px 16px;
+    padding: 20px 16px;
   }
   .ritemini {
-    padding: 18px;
+    padding: 20px;
   }
   .zoom-device {
-    padding: 12px 18px 24px;
+    padding: 12px 20px 24px;
   }
   .zoom-device img {
     height: clamp(306px, 86vw, 380px);
   }
   #examples {
-    padding-bottom: 34px;
+    padding-bottom: 36px;
   }
   .checkout h2 {
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
   .checkout p {
     max-width: none;
   }
   .tiers {
-    margin-top: 17px;
+    margin-top: 16px;
   }
   .tiers b {
     font-size: 25px;
@@ -7773,7 +7773,7 @@ button.level:hover .stage-label b {
     font-size: 32px;
   }
   .demo .reward {
-    padding: 14px;
+    padding: 16px;
   }
   .demo .buttons button {
     font-size: 14px;
@@ -7782,12 +7782,12 @@ button.level:hover .stage-label b {
     gap: 4px;
   }
   .demo .cart-replay button {
-    padding: 5px 0;
+    padding: 4px 0;
     margin: 0;
     font-size: 13px;
   }
   .nps-feature {
-    padding: 20px 15px;
+    padding: 20px 16px;
     gap: 16px;
   }
   .delta-hero {
@@ -7799,7 +7799,7 @@ button.level:hover .stage-label b {
   }
   .delta-hero > b {
     font-size: 15px;
-    margin: 0 0 0 14px;
+    margin: 0 0 0 16px;
   }
   #nps > p {
     font-size: 16px;
@@ -7807,7 +7807,7 @@ button.level:hover .stage-label b {
   }
   .survey th,
   .survey td {
-    padding: 11px 6px;
+    padding: 12px 8px;
   }
   .survey th span,
   .survey td span {
@@ -7818,7 +7818,7 @@ button.level:hover .stage-label b {
     margin-left: 12px;
   }
   .takeaway {
-    padding: 40px 0 22px;
+    padding: 40px 0 24px;
   }
   .takeaway h2 {
     font-size: clamp(30px, 8.65vw, 60px);
@@ -7838,7 +7838,7 @@ button.level:hover .stage-label b {
       font-size: 12.5px;
     }
     .wordmark svg {
-      margin-right: 17px;
+      margin-right: 16px;
     }
     #nps .survey th,
     #nps .survey td {
@@ -7856,11 +7856,11 @@ button.level:hover .stage-label b {
   @media (max-width: 395px) {
     main,
     nav {
-      padding-left: 15px;
-      padding-right: 15px;
+      padding-left: 16px;
+      padding-right: 16px;
     }
     .wordmark svg {
-      margin-right: 13px;
+      margin-right: 12px;
     }
     nav .navlinks a {
       font-size: 12px;
@@ -7878,7 +7878,7 @@ button.level:hover .stage-label b {
     }
     #nps .survey th,
     #nps .survey td {
-      padding: 12px 3px;
+      padding: 12px 4px;
     }
     .rite-switch button span {
       font-size: 13px;
@@ -7889,7 +7889,7 @@ button.level:hover .stage-label b {
       display: none;
     }
     .wordmark svg {
-      margin-right: 18px;
+      margin-right: 20px;
     }
     .intro h1 {
       font-size: 11.7vw;
@@ -7908,7 +7908,7 @@ button.level:hover .stage-label b {
       font-size: 11.5px;
     }
     .demo {
-      padding: 13px;
+      padding: 12px;
     }
     .reward .reward-rate {
       font-size: 21px;
@@ -7923,20 +7923,20 @@ button.level:hover .stage-label b {
       font-size: 10px;
     }
     .survey .swatch {
-      margin-right: 3px;
+      margin-right: 4px;
     }
     #nps .survey th,
     #nps .survey td {
-      padding: 10px 1px;
+      padding: 12px 1px;
     }
     .survey tbody th span {
-      margin-left: 10px;
+      margin-left: 12px;
     }
     .ritemini-top {
       font-size: 14px;
     }
     .ritemini {
-      padding: 14px;
+      padding: 16px;
     }
     .rite-switch button span {
       font-size: 12px;
@@ -8031,7 +8031,7 @@ button.level:hover .stage-label b {
   #pirates .flow-description {
     font-size: 16px;
     line-height: 1.45;
-    margin: 13px 0 30px;
+    margin: 12px 0 32px;
     color: #5b5c62;
   }
   .flow-board {
@@ -8129,7 +8129,7 @@ button.level:hover .stage-label b {
     font-weight: 500;
     font-size: 13px;
     letter-spacing: 0.01em;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
     color: #64666c;
   }
   .stage-label b {
@@ -8182,8 +8182,8 @@ button.level:hover .stage-label b {
     display: grid;
     align-items: center;
     grid-template-columns: 1fr auto;
-    gap: 22px;
-    padding: 22px 26px;
+    gap: 24px;
+    padding: 24px 28px;
     background: #f1f4ff;
     border-radius: 18px;
   }
@@ -8209,7 +8209,7 @@ button.level:hover .stage-label b {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    margin: 50px 0 20px;
+    margin: 52px 0 20px;
   }
   .econ-head h3 {
     margin: 0;
@@ -8225,7 +8225,7 @@ button.level:hover .stage-label b {
     margin-bottom: 24px;
   }
   .stat {
-    padding: 0 5px 0 clamp(18px, 3vw, 44px);
+    padding: 0 4px 0 clamp(20px, 3vw, 44px);
     border-left: 1px solid var(--line);
   }
   .stat:first-child {
@@ -8243,7 +8243,7 @@ button.level:hover .stage-label b {
     font-size: clamp(29px, 3.6vw, 48px);
     line-height: 1.16;
     letter-spacing: -0.057em;
-    margin-top: 6px;
+    margin-top: 8px;
     font-weight: 570;
   }
   .more {
@@ -8284,7 +8284,7 @@ button.level:hover .stage-label b {
     align-items: flex-start;
   }
   .period {
-    margin-top: 18px;
+    margin-top: 20px;
     width: 100%;
     max-width: 380px;
   }
@@ -8293,7 +8293,7 @@ button.level:hover .stage-label b {
   }
   #pirates .flow-description {
     font-size: 14px;
-    margin-top: 15px;
+    margin-top: 16px;
     margin-bottom: 16px;
   }
   .flow-board {
@@ -8308,7 +8308,7 @@ button.level:hover .stage-label b {
   }
   .stage-label small {
     font-size: 11px;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }
   .population {
     font-size: 23px;
@@ -8323,7 +8323,7 @@ button.level:hover .stage-label b {
     width: calc(var(--numbers) - 8px);
   }
   .insight {
-    padding: 18px;
+    padding: 20px;
     gap: 12px;
     grid-template-columns: 1fr;
   }
@@ -8341,7 +8341,7 @@ button.level:hover .stage-label b {
     font-size: 18px;
   }
   .econ-head {
-    margin: 34px 0 20px;
+    margin: 36px 0 20px;
     display: block;
   }
   .econ-head h3 {
@@ -8360,7 +8360,7 @@ button.level:hover .stage-label b {
     display: block;
   }
   .supplement .stat {
-    padding: 10px 0;
+    padding: 12px 0;
     border: 0;
     display: flex;
     justify-content: space-between;
@@ -8558,7 +8558,7 @@ button.level:hover .stage-label b {
   height: clamp(454px, 40vw, 510px);
 }
 .cover .hero-controls {
-  row-gap: 19px;
+  row-gap: 20px;
 }
 .hero-variants {
   position: relative;
@@ -8567,7 +8567,7 @@ button.level:hover .stage-label b {
   width: 112px;
   height: 39px;
   align-items: stretch;
-  padding: 3px;
+  padding: 4px;
   border-radius: 99px;
   background: rgba(255, 255, 255, 0.66);
   background: oklch(1 0 0 / 0.66);
@@ -8621,7 +8621,7 @@ button.level:hover .stage-label b {
   height: 426px;
 }
 .cover .hero-controls {
-  row-gap: 17px;
+  row-gap: 16px;
 }
 #heroRing .coin-saved b {
   font-size: 30px;
@@ -8877,7 +8877,7 @@ body#top {
 }
 #casePage .cover {
   gap: 4%;
-  padding: 36px 0 42px;
+  padding: 36px 0 44px;
   grid-template-columns: 1fr 1.03fr;
 }
 #casePage .intro {
@@ -8908,7 +8908,7 @@ body#top {
 }
 #casePage .intro h1 {
   font-size: clamp(30px, 4.35vw, 51px);
-  margin: 23px 0 18px;
+  margin: 24px 0 20px;
   letter-spacing: -0.059em;
 }
 #casePage .intro h1 span {
@@ -8928,7 +8928,7 @@ body#top {
   letter-spacing: var(--type-tracking);
 }
 #casePage .key {
-  margin-top: 42px;
+  margin-top: 44px;
   gap: 0;
 }
 #casePage .key strong {
@@ -9285,13 +9285,13 @@ body#top {
   align-self: start;
 }
 #casePage .brand-head p {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
 }
 .palette {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
-  margin: 26px 0 36px;
+  margin: 28px 0 36px;
 }
 .palette > div {
   min-width: 0;
@@ -9318,7 +9318,7 @@ body#top {
 .token-explainer {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
-  gap: 42px;
+  gap: 44px;
   align-items: start;
 }
 .token-note h3 {
@@ -9337,7 +9337,7 @@ body#top {
 .alias {
   display: flex;
   flex-flow: row wrap;
-  gap: 5px 12px;
+  gap: 4px 12px;
   margin: 0 0 20px;
   font-size: 13px;
   letter-spacing: -0.4px;
@@ -9360,7 +9360,7 @@ body#top {
   height: 14px;
   border: 1px solid #00000009;
   border-radius: 5px;
-  margin-right: 6px;
+  margin-right: 8px;
   vertical-align: -2px;
 }
 .token-browser {
@@ -9373,12 +9373,12 @@ body#top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-size: 13px;
 }
 .token-head {
   font-size: 16px;
-  padding-bottom: 14px;
+  padding-bottom: 16px;
 }
 .token-browser select,
 .token-browser button {
@@ -9388,7 +9388,7 @@ body#top {
   color: var(--ink);
   border: 1px solid var(--line);
   font: 400 13px/1.3 var(--alias-text-editorial);
-  padding: 10px 12px;
+  padding: 12px 12px;
   border-radius: 22px;
   max-width: 64%;
 }
@@ -9408,7 +9408,7 @@ body#top {
 }
 .token-row {
   border-bottom: 1px solid #e5e6eb;
-  padding: 11px 3px;
+  padding: 12px 4px;
 }
 .token-row:last-child {
   border: none;
@@ -9423,7 +9423,7 @@ body#top {
   color: var(--muted);
 }
 .token-foot {
-  padding-top: 14px;
+  padding-top: 16px;
   color: var(--muted);
   font-size: 12px;
 }
@@ -9446,11 +9446,11 @@ body#top {
 }
 #casePage main {
   border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
-  padding: 0 22px;
+  padding: 0 24px;
 }
 #casePage .cover {
   grid-template-columns: 1fr;
-  gap: 22px;
+  gap: 24px;
   padding: 24px 0 var(--space-section);
 }
 #casePage .intro {
@@ -9499,7 +9499,7 @@ body#top {
 }
 #casePage .chapter {
   margin-bottom: var(--space-block);
-  gap: 10px;
+  gap: 12px;
 }
 #casePage main h2,
 #casePage .takeaway h2 {
@@ -9551,7 +9551,7 @@ body#top {
   padding: 20px;
 }
 #casePage .zoom-copy {
-  padding: 19px;
+  padding: 20px;
 }
 #casePage .demo .cart-replay {
   flex-wrap: wrap;
@@ -9570,12 +9570,12 @@ body#top {
 }
 .palette {
   gap: 4px;
-  margin: 12px 0 25px;
+  margin: 12px 0 24px;
 }
 .palette i {
   height: 57px;
   border-radius: 10px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 .palette span {
   font-size: 10px;
@@ -9584,7 +9584,7 @@ body#top {
   font-size: 11px;
 }
 .token-browser {
-  padding: 14px;
+  padding: 16px;
 }
 .token-row,
 .token-browser button,
@@ -9609,7 +9609,7 @@ body#top {
 }
 @media (max-width: 359px) {
   #casePage main {
-    padding: 0 15px;
+    padding: 0 16px;
   }
   .palette span {
     font-size: 9px;
@@ -9692,7 +9692,7 @@ body#top {
   display: none;
 }
 #casePage .alias span + span:before {
-  padding: 0 7px;
+  padding: 0 8px;
   color: var(--muted);
 }
 #casePage .alias {
@@ -9855,7 +9855,7 @@ html.embedded,
   border-radius: 0;
 }
 .embedded #casePage .cover {
-  padding-top: 6px;
+  padding-top: 8px;
 }
 #casePage footer {
   padding-bottom: max(24px, env(safe-area-inset-bottom));
@@ -9890,13 +9890,13 @@ html.embedded,
   display: inline-flex;
   align-items: center;
 }
-#casePage .hero-variants { width: 138px; height: 56px; padding: 3px; }
+#casePage .hero-variants { width: 138px; height: 56px; padding: 4px; }
 #casePage .hero-variants button { font-size: 15px; }
 #casePage #headerAdd { min-width: 156px; min-height: 52px; }
 #casePage .hero-stage { height: max(var(--size-stage-mobile), 444px); }
 #casePage .sheet-close, #casePage .hero-reset { width: 48px; height: 48px; }
 #casePage .sheet-grab { height: 38px; touch-action: none; }
-#casePage .ritemini button, #casePage .cart-replay button { padding-inline: 5px; }
+#casePage .ritemini button, #casePage .cart-replay button { padding-inline: 4px; }
 #casePage .buttons { flex-wrap: wrap; }
 #casePage .token-foot, #casePage .token-head { flex-wrap: wrap; gap: 8px; }
 #casePage .token-browser select { font-size: 16px; }
@@ -9907,7 +9907,7 @@ html.embedded,
 }
 @media (max-width: 420px) {
   #casePage .rite-switch button { padding-inline: 4px; }
-  #casePage .hero-controls { row-gap: 14px; }
+  #casePage .hero-controls { row-gap: 16px; }
 }
 @media (max-width: 355px) {
   #casePage .rite-switch button span { font-size: 11px; }

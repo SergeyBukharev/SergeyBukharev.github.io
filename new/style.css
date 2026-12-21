@@ -39,7 +39,7 @@
   --button: #f4f4f4;
   --focus: #92bbff;
   --bar: rgb(0 0 0 / 80%);
-  --inset: clamp(16px, 5vw / var(--page-scale), 32px);
+  --inset: 32px;
   --top: max(var(--inset), env(safe-area-inset-top));
   --bottom: calc(16px + env(safe-area-inset-bottom));
   --page-end: calc(var(--bottom) + 96px);
@@ -113,7 +113,7 @@ img, svg { display: block; }
 ul { list-style: none; padding: 0; }
 main > * + *, [role="tabpanel"] > * + * { margin-block-start: var(--section-gap); }
 .profile, .case > header { display: grid; gap: 16px; }
-.portrait { position: relative; width: 137px; margin-bottom: 24px; }
+.portrait { position: relative; width: 136px; margin-bottom: 24px; }
 .bio p + p { margin-top: 8px; }
 .contacts { display: flex; flex-wrap: wrap; gap: 0 20px; }
 .contacts a {
@@ -239,7 +239,7 @@ main > * + *, [role="tabpanel"] > * + * { margin-block-start: var(--section-gap)
   transform: translateX(-50%);
   display: flex;
   gap: 8px;
-  padding: 6px;
+  padding: 8px;
   pointer-events: none;
 }
 .settings::before {
@@ -250,7 +250,7 @@ main > * + *, [role="tabpanel"] > * + * { margin-block-start: var(--section-gap)
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   transform: scaleX(.676);
-  border-radius: 23.5px / 16px;
+  border-radius: 24px / 16px;
 }
 .settings button { pointer-events: auto; }
 #theme { transform: translateX(calc((var(--tap) + 8px) / 2)); }
@@ -303,8 +303,8 @@ dialog::backdrop { background: rgb(0 0 0 / 64%); }
   .job { gap: 8px; }
   .job-title { display: none; }
   .job h3 { font-weight: 400; }
-  .dates { margin-top: 2px; color: inherit; }
-  .job h4 { display: block; margin: 18px 0 4px -4px; }
+  .dates { margin-top: 4px; color: inherit; }
+  .job h4 { display: block; margin: 16px 0 4px -4px; }
   .job p:last-child { margin: 0 0 0 -4px; }
 
 }
@@ -315,52 +315,41 @@ dialog::backdrop { background: rgb(0 0 0 / 64%); }
 }
 
 #copy-toast {
-  --toast-surface: #292a2e;
-  --toast-offset: 13px;
+  --toast-surface: var(--text);
   position: fixed;
-  z-index: 6;
-  bottom: calc(var(--bottom) + var(--tap) + 24px);
+  z-index: 10;
   left: 50%;
   transform: translateX(-50%);
   transform-origin: 50% 100%;
   display: flex;
   align-items: center;
   width: max-content;
-  max-width: calc(100% - 32px);
-  min-height: 52px;
-  padding: 3px 4px 3px 16px;
-  gap: 10px;
-  font: 500 .9rem/1.35 "IBM Plex Mono", monospace;
+  max-width: calc(100vw / var(--page-scale) - 32px);
+  min-height: 56px;
+  padding: 4px 4px 4px 16px;
+  gap: 12px;
+  font: 500 .9375rem/1.35 "IBM Plex Mono", monospace;
   letter-spacing: -.4px;
-  color: var(--text);
+  color: var(--page);
   background: var(--toast-surface);
-  border: 1px solid var(--line);
-  border-radius: 17px;
-  box-shadow: 0 2px 6px rgb(0 0 0 / 8%), 0 12px 30px rgb(0 0 0 / 15%);
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 12%), 0 12px 36px rgb(0 0 0 / 18%);
 }
-[data-theme="light"] #copy-toast { --toast-surface: #fff; }
 #copy-toast > svg { flex: none; }
+#copy-toast [role="status"] { user-select: text; -webkit-user-select: text; }
 #copy-toast button {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   flex: none;
-  color: var(--secondary);
+  color: inherit;
   border-radius: 12px;
 }
 #copy-toast button:focus-visible { outline-offset: -3px; }
 #copy-toast button:active { transform: scale(.92); }
-@media (max-height: 750px) {
-  #copy-toast {
-    top: max(14px, env(safe-area-inset-top));
-    bottom: auto;
-    transform-origin: 50% 0;
-    --toast-offset: -13px;
-  }
-}
 @media (hover: hover) {
-  #copy-toast button:hover { color: var(--text); background: var(--line); }
+  #copy-toast button:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
 }
 @media (prefers-reduced-motion: no-preference) {
   #copy-toast button { transition: color 140ms, background-color 140ms, transform 150ms var(--ease); }

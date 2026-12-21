@@ -1,7 +1,7 @@
 body { --section-gap: 40px; }
-.case > header { margin-top: 18px; gap: 10px; }
+.case > header { margin-top: 16px; gap: 12px; }
 h1, .case > section > h2 { font-size: 1.25rem; line-height: 1.2; }
-.case > section > * + * { margin-top: 10px; }
+.case > section > * + * { margin-top: 12px; }
 .case > section > figure:not(:first-child),
 .case > section > figure + * { margin-top: 16px; }
 figcaption { margin-top: 4px; font-size: .75rem; color: var(--secondary); }
@@ -11,7 +11,7 @@ figcaption { margin-top: 4px; font-size: .75rem; color: var(--secondary); }
   color: #fff;
   background: #000;
   border-radius: 12px;
-  padding: 16px 18px;
+  padding: 16px 20px;
 }
 .method h3 { font-size: 1.125rem; line-height: 1.2; }
 .method li { margin-top: 16px; line-height: 1.25; color: var(--accent); }
@@ -23,11 +23,11 @@ figcaption { margin-top: 4px; font-size: .75rem; color: var(--secondary); }
   font-weight: 500;
   margin-bottom: 8px;
 }
-.stats li + li { margin-top: 22px; }
+.stats li + li { margin-top: 24px; }
 #results .stats { display: grid; gap: 8px; background: none; padding: 0; }
 #results li {
   background: #000;
-  padding: 16px 18px;
+  padding: 16px 20px;
   border-radius: 12px;
   margin: 0;
   line-height: 1.25;
@@ -35,37 +35,68 @@ figcaption { margin-top: 4px; font-size: .75rem; color: var(--secondary); }
 #results strong { font-size: 2.25rem; color: #00ffea; margin-bottom: 16px; }
 
 .examples {
+  --action-height: 68px;
   position: relative;
-  padding: 22px 22px 16px;
+  padding: 24px 20px 16px;
+  overflow: hidden;
   background: white;
   color: #000;
   border-radius: 32px 32px 44px 44px;
   text-align: left;
   touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
 }
-.examples small { display: block; color: #666; font-size: .75rem; max-width: 290px; margin-inline: auto; }
+.examples small { display: block; color: #666; font-size: .75rem; line-height: 20px; max-width: 288px; margin-inline: auto; }
+/* The taller heading sets the row height for both slides, even after a language change. */
+.slides { display: grid; grid-template-columns: minmax(0, 1fr); }
+.slides article {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto var(--action-height);
+  row-gap: 16px;
+}
+.slides article[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
 .examples h3 {
   font-size: 1.125rem;
-  line-height: 1.4;
-  min-height: 2.8em;
-  max-width: 290px;
-  margin: 0 auto 14px;
+  line-height: max(24px, 1.25em);
+  line-height: round(up, max(24px, 1.16em), 4px);
+  min-height: 48px;
+  width: min(100%, 288px);
+  margin: 0 auto;
   text-wrap: balance;
 }
-.phone { width: min(251px, 100% + 40px - 2 * var(--tap)); margin: 0 auto 18px; }
+.phone {
+  grid-area: 2 / 1;
+  width: min(252px, 100% + 32px - 2 * var(--tap));
+  aspect-ratio: 252 / 492;
+  margin-inline: auto;
+}
+@supports (width: round(down, 100cqi, 4px)) {
+  .slides { container-type: inline-size; }
+  .phone {
+    --width: round(down, min(252px, 100cqi + 32px - 2 * var(--tap)), 4px);
+    width: var(--width);
+    height: round(nearest, var(--width) * 492 / 252, 4px);
+  }
+}
 .phone .visual {
-  aspect-ratio: 251 / 491;
+  height: 100%;
   background: white;
   box-shadow: none;
   overflow: hidden;
   border-radius: 16% / 8%;
 }
+.examples .phone .visual { cursor: grab; touch-action: pan-y pinch-zoom; }
+.examples.dragging, .examples.dragging .visual { cursor: grabbing; }
 .phone .visual img { width: 100%; height: 100%; object-fit: cover; }
-.favourite .visual { width: 94%; margin: auto; aspect-ratio: 235.94 / 491; }
+.favourite .visual { width: 94%; margin: auto; }
 .favourite .visual img { transform: scale(1.24); }
 .examples button {
   position: absolute;
-  top: 318px;
+  top: calc(50% - 28px);
   width: var(--tap);
   height: 64px;
   border-radius: 32px;
@@ -81,9 +112,9 @@ summary, #discount-link {
   list-style: none;
   display: grid;
   place-items: center;
-  max-width: 283px;
-  min-height: 68px;
-  padding: 10px 22px;
+  width: min(100%, 284px);
+  height: var(--action-height);
+  padding: 12px 24px;
   margin: 0 auto;
   border-radius: 64px;
   background: #3860ff;
@@ -92,15 +123,30 @@ summary, #discount-link {
   font-size: .9375rem;
   touch-action: manipulation;
 }
+#discount-link { grid-area: 3 / 1; }
+.slides details { grid-area: 2 / 1 / 4; position: relative; pointer-events: none; }
+.slides summary { position: absolute; inset: auto 0 0; pointer-events: auto; }
+.slides article:has(details[open]) .phone { visibility: hidden; }
+.explanation {
+  position: absolute;
+  inset: 0 calc(var(--tap) - 16px) calc(var(--action-height) + 16px);
+  max-width: 288px;
+  margin-inline: auto;
+  overflow: auto;
+  background: white;
+  color: #141518;
+  scrollbar-color: #3860ff white;
+  pointer-events: auto;
+  cursor: text;
+  -webkit-user-select: text;
+  user-select: text;
+}
 summary::-webkit-details-marker { display: none; }
 details:not([open]) summary span:last-child, details[open] summary span:first-child { display: none; }
-details p { margin-top: 16px; }
+.explanation p + p { margin-top: 16px; }
 @media (hover: hover) {
   .examples button:hover { background: #f0f3ff; }
   summary:hover, #discount-link:hover { background: #2444be; }
-}
-@media (max-width: 360px) {
-  .examples button { top: 280px; }
 }
 @media (min-width: 600px) {
   #results .stats { grid-template-columns: 1fr 1fr; }
@@ -140,7 +186,7 @@ details p { margin-top: 16px; }
   display: grid;
   align-items: center;
   height: calc(var(--tap) + 4px);
-  padding: 0 10px;
+  padding: 0 12px;
   touch-action: none;
   user-select: none;
   cursor: grab;
@@ -151,7 +197,7 @@ details p { margin-top: 16px; }
   grid-area: 1 / 1;
   justify-self: center;
   width: 40px;
-  height: 5px;
+  height: 4px;
   background: #d3d5db;
   border-radius: 8px;
 }
@@ -164,7 +210,7 @@ details p { margin-top: 16px; }
   height: var(--tap);
   border-radius: 50%;
 }
-#discount-close svg { background: #f3f4f6; border-radius: 50%; padding: 5px; box-sizing: content-box; }
+#discount-close svg { background: #f3f4f6; border-radius: 50%; padding: 4px; box-sizing: content-box; }
 #discount-close:focus-visible { outline-color: #3860ff; }
 @media (prefers-reduced-motion: no-preference) {
   #discount-dialog[open]::backdrop { animation: dim 300ms ease-out; }
