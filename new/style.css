@@ -50,7 +50,7 @@
 }
 
 :root[data-theme="light"] {
-  color-scheme: light;
+  color-scheme: only light;
   --page: #f8f8f8;
   --text: #1a1b1d;
   --secondary: #595b61;
@@ -65,9 +65,12 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body, h1, h2, h3, h4, p, ul, figure { margin: 0; }
-body {
-  background: var(--page);
+html, body {
+  background-color: var(--page);
   color: var(--text);
+}
+body {
+  color-scheme: inherit;
   font: 1rem/1.5 "IBM Plex Mono", monospace;
   font-synthesis: none;
   letter-spacing: -.5px;
@@ -217,6 +220,26 @@ article > p, .case section > * + * { margin-top: 8px; }
 }
 .dates, .case footer p { color: var(--secondary); text-align: start; }
 .job p:last-child { margin-top: 16px; }
+
+.personal p, .recipe p { margin-top: 12px; text-wrap: balance; }
+.personal a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.personal a:hover { text-decoration-thickness: 2px; }
+.recipe { border-top: 1px solid var(--line); padding-top: 24px; }
+.ingredients {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(88px, 30%, 152px);
+  align-items: center;
+  gap: 16px;
+  margin-block: 20px;
+}
+.ingredients img { width: 100%; height: auto; }
+.ingredients ul { margin-top: 8px; }
+.ingredients li + li { margin-top: 4px; }
 
 .control {
   display: inline-flex;

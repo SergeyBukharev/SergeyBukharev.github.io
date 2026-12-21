@@ -37,7 +37,7 @@
 
 /* Scale the drawing independently of its entrance spring and the hit area. */
 @media (prefers-reduced-motion: no-preference) {
-  .avatar img { transition: scale 160ms cubic-bezier(.2, .8, .2, 1); }
+  .avatar :is(img, canvas) { transition: scale 160ms cubic-bezier(.2, .8, .2, 1); }
   .avatar.is-pressed :is(img, canvas) { scale: .91; }
 }
 

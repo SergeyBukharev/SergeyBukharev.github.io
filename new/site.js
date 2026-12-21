@@ -35,7 +35,16 @@
   }
 
   // Resolve the saved appearance before the stylesheet paints.
-  root.dataset.theme = preference('theme') === 'light' ? 'light' : 'dark';
+  const scheme = document.querySelector('meta[name="color-scheme"]');
+  const toolbar = document.querySelector('meta[name="theme-color"]');
+  function setTheme(theme) {
+    const light = theme === 'light';
+    root.dataset.theme = light ? 'light' : 'dark';
+    // Tell mobile browsers which palette to use before they apply auto-darkening.
+    scheme.content = light ? 'only light' : 'dark';
+    toolbar.content = light ? '#f8f8f8' : '#1a1b1d';
+  }
+  setTheme(preference('theme'));
   root.lang = preference('language') === 'en' ? 'en' : 'ru';
 
   // Some Android browsers reflow the body into a narrower column than the
@@ -67,13 +76,12 @@
       });
     }
 
-    function applyTheme() {
+    function updateThemeLabel() {
       const light = root.dataset.theme === 'light';
       const labels = root.lang === 'en'
         ? ['Switch to light mode', 'Switch to dark mode']
         : ['Включить светлую тему', 'Включить тёмную тему'];
       theme.setAttribute('aria-label', labels[Number(light)]);
-      document.querySelector('meta[name="theme-color"]').content = light ? '#f8f8f8' : '#1a1b1d';
     }
 
     function applyLanguage() {
@@ -82,7 +90,7 @@
       language.textContent = en ? 'RU' : 'EN';
       language.lang = en ? 'ru' : 'en';
       language.setAttribute('aria-label', en ? 'RU — Переключить на русский' : 'EN — Switch to English');
-      applyTheme();
+      updateThemeLabel();
     }
 
     function revealSetting(control) {
@@ -92,7 +100,7 @@
 
     language.addEventListener('click', () => {
       // Keep the current section in view as paragraph lengths change.
-      const marker = [...document.querySelectorAll('main > *, #work article, .other li')]
+      const marker = [...document.querySelectorAll('main > *, #work article, .other li, #about > *')]
         .filter(node => node.getClientRects().length && node.getBoundingClientRect().top <= 80)
         .at(-1);
       const top = marker?.getBoundingClientRect().top;
@@ -103,9 +111,9 @@
       revealSetting(language);
     });
     theme.addEventListener('click', () => {
-      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
       preference('theme', root.dataset.theme);
-      applyTheme();
+      updateThemeLabel();
       revealSetting(theme);
     });
 
@@ -124,7 +132,7 @@
       if (event.persisted) {
         const savedTheme = preference('theme');
         const savedLanguage = preference('language');
-        if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
+        if (savedTheme === 'light' || savedTheme === 'dark') setTheme(savedTheme);
         if (savedLanguage === 'en' || savedLanguage === 'ru') root.lang = savedLanguage;
         applyLanguage();
       }
@@ -320,7 +328,7 @@
 
     document.addEventListener('click', event => {
       if (event.defaultPrevented || event.button || modifiedClick(event)) return;
-      const link = event.target.closest('a.featured, .other a, a.next, .case-controls .back');
+      const link = event.target.closest('a.featured, .other a, .personal a, a.next, .case-controls .back');
       if (!link || link.target || link.origin !== location.origin) return;
       if (link === back && history.state?.backSteps) {
         event.preventDefault();
@@ -347,7 +355,7 @@
       if (!resume && !anchor) return;
       if (resume) history.replaceState({ ...history.state, resume: null }, '');
       await document.fonts?.ready;
-      const link = resume && [...document.links].find(item => item.href === resume.href);
+      const link = resume && [...document.links].find(item => item.href === resume.href && item.getClientRects().length);
       const section = anchor && byId(anchor.slice(1));
       const bar = document.querySelector('.case-controls');
       const target = link ? scrollY + link.getBoundingClientRect().top - resume.top

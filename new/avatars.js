@@ -236,10 +236,10 @@
   } else warm();
 
   // A single WebP atlas keeps rapid taps and touch holds independent of the network.
-  function draw(button, index, fallback) {
+  function draw(button, index, fallback, tile) {
     if (!ready && !fallback) return;
     const id = frame(index);
-    let tile = button.querySelector('canvas');
+    tile ||= button.querySelector('canvas');
     if (!tile) {
       tile = document.createElement('canvas');
       tile.width = 112;
@@ -252,6 +252,7 @@
     ctx.clearRect(0, 0, 112, 192);
     if (fallback) ctx.drawImage(fallback, 0, 0, 112, 192);
     else ctx.drawImage(preview, id % 12 * 112, Math.floor(id / 12) * 192, 112, 192, 0, 0, 112, 192);
+    return tile;
   }
 
   function clearPreviews() {
@@ -331,7 +332,7 @@
     }
   }
 
-  function greet(button, holding = false) {
+  function greet(button, holding = false, update = false) {
     dismiss();
     bubble = button.nextElementSibling;
     const [lang, text, mark] = avatars[frame(requested)];
@@ -355,8 +356,10 @@
     if (!animate) {
       phrase.textContent = text;
     } else {
-      springIn(bubble, .84, 5);
-      bubble.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 135, easing: 'ease-out' });
+      if (!update) {
+        springIn(bubble, .84, 5);
+        bubble.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 135, easing: 'ease-out' });
+      }
       reveal(phrase, text);
       if (!holding) bubble.animate([{ opacity: 1 }, { opacity: 0 }],
         { duration: 220, delay: 2780, fill: 'forwards', easing: 'ease-in' });
@@ -367,8 +370,10 @@
     }
   }
 
-  function beginCycle() {
-    const { button } = press;
+  function beginCycle(active) {
+    if (active !== press) return;
+    const { button } = active;
+    let tile;
     press.cycling = true;
     press.index = shown;
     requested = shown;
@@ -387,13 +392,14 @@
     }
     // Advance the clock every 5 ms, drawing only the last pose of each display frame.
     function tick(now) {
+      if (active !== press) return;
       const elapsed = Math.max(0, now - start);
       const step = Math.floor(elapsed / 5);
       const fallback = !ready && available.length ? available[step % available.length] : null;
       const index = fallback ? fallback.index : wrap(first + step);
       if ((ready || fallback) && index !== press.index) {
         press.index = index;
-        draw(button, index, fallback?.image);
+        tile = draw(button, index, fallback?.image, tile);
       }
       press.raf = requestAnimationFrame(tick);
     }
@@ -407,31 +413,39 @@
     cancelAnimationFrame(raf);
     press = null;
     button.classList.remove('is-pressed');
-    dismiss();
     if (cancelled) {
+      dismiss();
       if (cycling) clearPreviews();
     } else if (cycling) {
-      show(index);
-      greet(button);
+      // The visible preview is already at the chosen pose. No second spring on decode.
+      show(index, false);
+      greet(button, false, true);
     } else change(1);
   }
 
   for (const button of buttons) {
-    button.addEventListener('pointerenter', () => warm());
+    let lastTouch = -Infinity;
+    // Mobile browsers may synthesize a mouse press after pointerup.
+    button.addEventListener('mousedown', event => event.preventDefault());
+    button.addEventListener('keydown', () => { lastTouch = -Infinity; });
+    button.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') warm(); });
     button.addEventListener('pointerdown', event => {
-      if (event.button !== 0 || !event.isPrimary) return;
+      if (event.button !== 0 || !event.isPrimary || press) return;
+      if (event.pointerType === 'touch' && document.activeElement === button) button.blur();
       dismiss();
       warm(true);
       button.classList.add('is-pressed');
       press = { button, id: event.pointerId, x: event.clientX, y: event.clientY, touch: event.pointerType === 'touch' };
-      if (press.touch) press.timer = setTimeout(beginCycle, 500);
+      if (press.touch) press.timer = setTimeout(beginCycle, 500, press);
     });
     button.addEventListener('pointermove', event => {
-      if (press?.id !== event.pointerId || !press.touch) return;
+      // Let the browser cancel a scroll. Finger drift during a hold is harmless.
+      if (press?.id !== event.pointerId || !press.touch || press.cycling) return;
       if (Math.hypot(event.clientX - press.x, event.clientY - press.y) > 10) endPress();
     });
     button.addEventListener('pointerup', event => {
       if (press?.id !== event.pointerId) return;
+      if (press.touch) lastTouch = performance.now();
       const box = button.getBoundingClientRect();
       endPress(event.clientX < box.left || event.clientX > box.right ||
         event.clientY < box.top || event.clientY > box.bottom);
@@ -443,11 +457,13 @@
     }
     button.addEventListener('contextmenu', event => {
       event.preventDefault();
-      if (!press?.touch && event.pointerType !== 'touch') greet(button);
+      if (!press?.touch && event.pointerType !== 'touch' && performance.now() - lastTouch > 600) greet(button);
     });
     button.addEventListener('click', event => {
-      // Pointer releases already advanced once. Keep keyboard and AT activation.
-      if (!event.detail || !window.PointerEvent) change(1);
+      // Pointerup commits once. A late zero-detail touch click is not a keyboard click.
+      if (window.PointerEvent && (event.detail || event.pointerType ||
+          event.sourceCapabilities?.firesTouchEvents || performance.now() - lastTouch < 600)) return;
+      change(1);
     });
   }
 

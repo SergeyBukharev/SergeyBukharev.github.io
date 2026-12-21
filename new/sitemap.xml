@@ -38,6 +38,9 @@
     <image:image>
       <image:loc>https://sergeybukharev.github.io/new/media/golos.webp</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://sergeybukharev.github.io/new/media/mojito.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://sergeybukharev.github.io/new/ds-svyaznoy/</loc>
