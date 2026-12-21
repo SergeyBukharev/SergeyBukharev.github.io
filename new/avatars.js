@@ -8,8 +8,8 @@
 
   // Frame names follow the rows of “avatars set” in Figma.
   const avatars = [
-    ['01', 'ru', 'Привет!', '✦'],
-    ['02', 'en', 'Howdy!', '☆'],
+    ['01', 'ru', 'Привет!', '👋'],
+    ['02', 'en', 'oiia.'],
     ['03', 'it', 'Ciao!', '☀'],
     ['04', 'fi', 'Moi!', '↟'],
     ['05', 'de', 'Hallo!', '☕'],
@@ -159,23 +159,27 @@
     const [, lang, text, mark] = avatars[shown];
     const phrase = document.createElement('span');
     phrase.setAttribute('aria-hidden', 'true');
-    const symbol = document.createElement('span');
-    symbol.className = 'mark';
-    symbol.setAttribute('aria-hidden', 'true');
-    symbol.textContent = mark;
     bubble.lang = lang;
     bubble.setAttribute('aria-label', text);
-    bubble.append(phrase, symbol);
-    if (reducedMotion.matches || !bubble.animate) {
+    bubble.append(phrase);
+    const animate = !reducedMotion.matches && bubble.animate;
+    if (mark) {
+      const symbol = document.createElement('span');
+      symbol.className = 'mark';
+      symbol.setAttribute('aria-hidden', 'true');
+      symbol.textContent = mark;
+      bubble.append(symbol);
+      if (animate) symbol.animate([
+        { transform: 'scale(.65) rotate(-12deg)', opacity: 0 },
+        { transform: 'none', opacity: 1 }
+      ], { duration: 280, delay: 150, fill: 'backwards', easing: 'ease-out' });
+    }
+    if (!animate) {
       phrase.textContent = text;
     } else {
       springIn(bubble, .84, 5);
       bubble.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 135, easing: 'ease-out' });
       reveal(phrase, text);
-      symbol.animate([
-        { transform: 'scale(.65) rotate(-12deg)', opacity: 0 },
-        { transform: 'none', opacity: 1 }
-      ], { duration: 280, delay: 150, fill: 'backwards', easing: 'ease-out' });
       bubble.animate([{ opacity: 1 }, { opacity: 0 }],
         { duration: 220, delay: 2780, fill: 'forwards', easing: 'ease-in' });
     }

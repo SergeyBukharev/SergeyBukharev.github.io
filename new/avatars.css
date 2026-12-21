@@ -33,38 +33,30 @@
 
 #greeting {
   position: absolute;
-  left: calc(100% + 8px);
+  left: 100%;
   top: 10%;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
   width: max-content;
   max-width: calc(100vw / var(--page-scale) - 100% - 48px);
-  padding: 10px 15px;
-  border-radius: 16px 16px 16px 5px;
+  padding: 9px 16px;
+  border-radius: 999px;
   background: var(--text);
   color: var(--page);
-  font-weight: 500;
-  line-height: 1.35;
+  font-size: .9375rem;
+  line-height: 1.4;
   pointer-events: none;
-  transform-origin: left bottom;
-}
-
-#greeting::before {
-  content: "";
-  position: absolute;
-  left: -9px;
-  bottom: 3px;
-  width: 12px;
-  height: 12px;
-  background: inherit;
-  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  transform-origin: left center;
 }
 
 #greeting .mark {
   font-family: "Segoe UI Symbol", "Apple Symbols", sans-serif;
-  font-size: 1.125rem;
+  font-size: 1rem;
   line-height: 1;
+}
+#greeting:lang(ru) .mark {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
 }
 
 #greeting:empty { padding: 0; opacity: 0; }

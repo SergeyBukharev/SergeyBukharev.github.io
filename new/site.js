@@ -133,6 +133,15 @@
         scrollToTabs();
       }
     });
+    addEventListener('pageshow', event => {
+      // WebKit can reset a fragment to the top after un-hiding the About panel.
+      if (event.persisted || location.hash !== '#about') return;
+      requestAnimationFrame(() => {
+        if (scrollY === 0 && location.hash === '#about') {
+          tablist.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
+      });
+    });
     sync();
   }
 
