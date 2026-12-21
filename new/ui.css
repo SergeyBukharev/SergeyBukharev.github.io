@@ -77,26 +77,60 @@ main, .profile, .case > header, .case figure { min-width: 0; }
   height: auto;
   margin: 0 auto;
   padding: var(--nav-top) 0 12px;
-  background: var(--page);
+  background: transparent;
 }
 .case-controls.away,
 :root:has(#contents[open]) .case-controls {
   opacity: 0;
-  transform: translateY(calc(-100% - 12px));
+  transform: translateY(calc(-100% - 20px));
   pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .case-controls { transition: transform 230ms var(--ease), opacity 170ms ease-out; }
-  .case-controls.away { transition-duration: 180ms, 130ms; }
-  :root:has(#contents[open]) .case-controls { transition-duration: 155ms, 110ms; }
+  /* A translucent parent would isolate the filters during the slide. */
+  .case-controls { transition: transform 230ms var(--ease), opacity 0s; }
+  .case-controls.away { transition: transform 180ms var(--ease), opacity 0s 180ms; }
+  :root:has(#contents[open]) .case-controls { transition: transform 155ms var(--ease), opacity 0s 155ms; }
 }
-.case-controls::after {
-  content: "";
+/* A short stack of overlapping masks keeps type and photos soft under the
+   controls, then brings them into focus before the next heading. */
+.nav-glass {
   position: absolute;
-  inset: 100% 0 auto;
-  height: 12px;
-  background: linear-gradient(var(--page), transparent);
+  z-index: -1;
   pointer-events: none;
+  inset: 0 -48px -20px;
+  background: linear-gradient(to bottom, rgb(128 128 128 / 16%), transparent);
+  background: linear-gradient(color-mix(in srgb, var(--page) 42%, transparent), transparent);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) and
+          ((mask-composite: intersect) or (-webkit-mask-composite: source-in)) {
+  .nav-glass { background: none; }
+  .nav-glass::before, .nav-glass > span, .nav-glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    --fade: linear-gradient(#000 calc(100% - var(--start)), transparent calc(100% - var(--end)));
+    --sides: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+    -webkit-backdrop-filter: blur(var(--blur));
+    backdrop-filter: blur(var(--blur));
+    -webkit-mask-image: var(--fade), var(--sides);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--fade), var(--sides);
+    mask-composite: intersect;
+  }
+  .nav-glass::before { --blur: 1px; --start: 16px; --end: 0px; }
+  .nav-glass > :first-child { --blur: 2px; --start: 26px; --end: 8px; }
+  .nav-glass > :nth-child(2) { --blur: 5px; --start: 36px; --end: 14px; }
+  .nav-glass > :last-child { --blur: 10px; --start: 52px; --end: 22px; }
+  .nav-glass::after {
+    --blur: 20px;
+    --start: 76px;
+    --end: 36px;
+    background: linear-gradient(color-mix(in srgb, var(--page) 18%, transparent), transparent);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .case-controls { background: var(--page); }
+  .nav-glass { display: none; }
 }
 .case-controls .control, #contents .close {
   display: inline-flex;
@@ -121,13 +155,13 @@ main, .profile, .case > header, .case figure { min-width: 0; }
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
+.case-controls .control { white-space: nowrap; }
 .case-controls .back span:first-child {
   font: 400 1.65rem/1 "IBM Plex Mono", monospace;
   transform: translateY(-2px);
 }
 .case > header { margin-top: 12px; }
 .discount .case-controls { inset-inline: 0; padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)); }
-.discount .case-controls::after { display: none; }
 .embedded .case-controls { display: none; }
 #contents {
   --panel-width: min(440px, 100% - 32px);

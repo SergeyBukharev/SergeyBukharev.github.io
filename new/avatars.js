@@ -177,6 +177,7 @@
     element.animate(frames, { duration: 440 });
   }
 
+  const greenPortrait = 47; // 48.webp is the only full-bleed photograph.
   const count = avatars.length - 1;
   const wrap = index => (index + count) % count;
   const frame = index => index === count - 1 && document.documentElement.dataset.theme === 'light'
@@ -199,6 +200,7 @@
     image.decoding = 'async';
     image.fetchPriority = priority;
     image.draggable = false;
+    if (id === greenPortrait) image.classList.add('framed');
     image.src = path + String(id + 1).padStart(2, '0') + '.webp' + version;
     const pending = image.decode().then(() => image, () => {
       neighbours.delete(id);
@@ -245,6 +247,7 @@
       tile.setAttribute('aria-hidden', 'true');
       button.append(tile);
     }
+    tile.classList.toggle('framed', id === greenPortrait);
     const ctx = tile.getContext('2d');
     ctx.clearRect(0, 0, 112, 192);
     if (fallback) ctx.drawImage(fallback, 0, 0, 112, 192);
