@@ -129,9 +129,11 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/new/media/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Сергей Бухарев">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script src="/new/site.js?v=6ddfeb2b"></script>
+  <script src="/new/site.js?v=eabd1629"></script>
   <link rel="stylesheet" href="discount.css?v=72ea5153">
-  <link rel="stylesheet" href="/new/ui.css?v=9aee70b2">
+  <link rel="stylesheet" href="/new/ui.css?v=3a706841">
+  <link rel="stylesheet" href="/new/avatars.css?v=e8448022">
+  <script defer src="/new/avatars.js?v=960234ae"></script>
   <script>
     if (self !== top) document.documentElement.classList.add("embedded");
     try {
@@ -445,7 +447,7 @@ const glrgb=hex=>rgbFloat(hex).map(x=>x.toFixed(5)).join(',');
 <body id="top">
   <nav class="case-controls" aria-label="Навигация по кейсу">
     <a class="control back" id="toHyp" href="/new/vsesmart-cashback/#hypotheses"><span aria-hidden="true">←</span><span data-en="Back">Назад</span></a>
-    <button class="control" id="book" type="button" aria-haspopup="dialog" aria-controls="contents"><img src="/new/media/contents.svg" width="24" height="24" alt=""><span data-en="Contents">Содержание</span></button>
+    <button class="control" id="book" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="contents"><img src="/new/media/contents.svg" width="24" height="24" alt=""><span data-en="Contents">Содержание</span></button>
   </nav>
   <dialog id="contents" aria-labelledby="contents-title">
     <header><h2 id="contents-title" data-en="Contents">Содержание</h2><button type="button" class="control close" aria-label="Закрыть" data-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
@@ -670,6 +672,15 @@ const glrgb=hex=>rgbFloat(hex).map(x=>x.toFixed(5)).join(',');
 <footer><span>Прогрессивная скидка</span><a href="#top">Наверх ↑</a></footer>
 </main>
 </div>
+<footer class="signature">
+  <div class="portrait">
+    <button class="avatar" type="button" aria-label="Сменить аватар" data-label="Change avatar" aria-keyshortcuts="Control+ArrowLeft Control+ArrowRight">
+      <img src="/new/media/avatars/01.webp?v=91224d78" alt="Сергей Бухарев в голубой футболке с рюкзаком" data-alt="Sergey Bukharev in a blue T-shirt with a backpack" width="292" height="502" draggable="false" loading="lazy" decoding="async" fetchpriority="low">
+    </button>
+    <div class="greeting" role="status" aria-atomic="true"></div>
+  </div>
+  <small lang="en">made by Sergey Buharev and AI with love in 2026</small>
+</footer>
 <script src="language.js?v=2df39b17"></script>
 <script src="discount.js?v=6108c403"></script>
 </body>

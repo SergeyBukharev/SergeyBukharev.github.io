@@ -193,22 +193,22 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/new/media/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Сергей Бухарев">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script src="/new/site.js?v=6ddfeb2b"></script>
+  <script src="/new/site.js?v=eabd1629"></script>
   <link rel="preload" href="/new/fonts/latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/new/fonts/cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/new/style.css?v=48ced0fd">
-  <link rel="stylesheet" href="/new/avatars.css?v=03732472">
-  <link rel="stylesheet" href="/new/ui.css?v=9aee70b2">
-  <script defer src="/new/avatars.js?v=b39c3b5d"></script>
+  <link rel="stylesheet" href="/new/style.css?v=e956b962">
+  <link rel="stylesheet" href="/new/avatars.css?v=e8448022">
+  <link rel="stylesheet" href="/new/ui.css?v=3a706841">
+  <script defer src="/new/avatars.js?v=960234ae"></script>
 </head>
 <body class="home">
   <main id="top" tabindex="-1">
     <header class="profile">
       <div class="portrait">
-        <button id="avatar" type="button" aria-label="Сменить аватар" data-label="Change avatar" aria-keyshortcuts="Control+ArrowLeft Control+ArrowRight">
-          <img src="/new/media/avatars/01.webp" alt="Сергей Бухарев в голубой футболке с рюкзаком" data-alt="Sergey Bukharev in a blue T-shirt with a backpack" width="438" height="753" draggable="false" fetchpriority="high">
+        <button id="avatar" class="avatar" type="button" aria-label="Сменить аватар" data-label="Change avatar" aria-keyshortcuts="Control+ArrowLeft Control+ArrowRight">
+          <img src="/new/media/avatars/01.webp?v=91224d78" alt="Сергей Бухарев в голубой футболке с рюкзаком" data-alt="Sergey Bukharev in a blue T-shirt with a backpack" width="292" height="502" draggable="false" fetchpriority="high">
         </button>
-        <div id="greeting" role="status" aria-atomic="true"></div>
+        <div id="greeting" class="greeting" role="status" aria-atomic="true"></div>
       </div>
       <h1 data-en="Sergey Bukharev">Сергей Бухарев</h1>
       <div class="bio">
@@ -289,6 +289,15 @@
       </article>
     </section>
   </main>
+  <footer class="signature">
+    <div class="portrait">
+      <button class="avatar" type="button" aria-label="Сменить аватар" data-label="Change avatar" aria-keyshortcuts="Control+ArrowLeft Control+ArrowRight">
+        <img src="/new/media/avatars/01.webp?v=91224d78" alt="Сергей Бухарев в голубой футболке с рюкзаком" data-alt="Sergey Bukharev in a blue T-shirt with a backpack" width="292" height="502" draggable="false" loading="lazy" decoding="async" fetchpriority="low">
+      </button>
+      <div class="greeting" role="status" aria-atomic="true"></div>
+    </div>
+    <small lang="en">made by Sergey Buharev and AI with love in 2026</small>
+  </footer>
   <div id="copy-toast" hidden>
     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6.5 7.3 5.4a2 2 0 0 0 2.4 0l7.3-5.4"/></svg>
     <span role="status" aria-live="polite" aria-atomic="true"></span>

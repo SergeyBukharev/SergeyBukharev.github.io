@@ -3,7 +3,13 @@
   --scroll-thumb: var(--shop-blue);
 }
 body { --section-gap: 40px; }
-.case > header { margin-top: 16px; gap: 12px; }
+#contents a[aria-current] { color: var(--project-ink); }
+.project .case-controls .control, .settings .control, .project #contents .close { background: var(--shop-blue); color: #fff; }
+:is(.case-controls, .settings) .control img { filter: brightness(0) invert(1); }
+@media (hover: hover) {
+  .project :is(.case-controls, .settings) .control:hover, .project #contents .close:hover { background: #2444be; }
+}
+.case > header { margin-top: 16px; gap: 20px; }
 h1, .case > section > h2 { font-size: 1.25rem; line-height: 1.2; }
 .case > section > * + * { margin-top: 12px; }
 .case > section > figure:not(:first-child),
@@ -11,7 +17,7 @@ h1, .case > section > h2 { font-size: 1.25rem; line-height: 1.2; }
 figcaption { margin-top: 4px; font-size: .75rem; color: var(--secondary); }
 
 .method, .stats {
-  --accent: #c4ff00;
+  --accent: var(--night-ink);
   color: #fff;
   background: #000;
   border-radius: 12px;
@@ -36,7 +42,7 @@ figcaption { margin-top: 4px; font-size: .75rem; color: var(--secondary); }
   margin: 0;
   line-height: 1.25;
 }
-#results strong { font-size: 2.25rem; color: #00ffea; margin-bottom: 16px; }
+#results strong { font-size: 2.25rem; color: var(--accent); margin-bottom: 16px; }
 
 .examples {
   --action-height: 68px;

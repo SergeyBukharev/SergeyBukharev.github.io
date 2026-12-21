@@ -167,21 +167,6 @@
       }
     }
 
-    function place() {
-      if (toast.hidden) return;
-      const link = email.getBoundingClientRect();
-      const scale = link.width / email.offsetWidth;
-      const x = (link.left + link.right) / 2 / scale;
-      const width = root.clientWidth / scale;
-      const margin = 16 + toast.offsetWidth / 2;
-      const above = link.top / scale - toast.offsetHeight - 8;
-      const below = link.bottom / scale + 8;
-      const bottom = innerHeight / scale - toast.offsetHeight - 12;
-      toast.style.left = Math.max(margin, Math.min(width - margin, x)) + 'px';
-      toast.style.top = Math.min(bottom, Math.max(12, above >= 12 ? above : below)) + 'px';
-      toast.style.setProperty('--toast-offset', above >= 12 ? '8px' : '-8px');
-    }
-
     function hide() {
       ++request;
       clearTimeout(timer);
@@ -211,7 +196,6 @@
       status.textContent = copied === null ? (en ? 'Copying…' : 'Копирую…') :
         copied ? (en ? 'Email copied' : 'Почта скопирована') : address;
       toast.querySelector('svg').style.display = copied ? '' : 'none';
-      place();
     }
 
     email.addEventListener('click', async event => {
@@ -237,7 +221,6 @@
       updateText();
       schedule();
     });
-    addEventListener('resize', place);
     addEventListener('pagehide', () => {
       ++request;
       clearTimeout(timer);
@@ -389,6 +372,41 @@
     const links = [...contents.querySelectorAll('a')];
     const bar = document.querySelector('.case-controls');
     const book = byId('book');
+    // Ignore elastic overscroll and tiny changes in the browser's toolbar height.
+    let previousY = Math.max(0, scrollY);
+    let navigating = false;
+    let navigationTimer;
+    function endJump() {
+      navigating = false;
+      clearTimeout(navigationTimer);
+    }
+    function revealBar() {
+      previousY = Math.max(0, scrollY);
+      bar.classList.remove('away');
+    }
+    function followDirection() {
+      const y = Math.max(0, Math.min(scrollY, root.scrollHeight - innerHeight));
+      const delta = y - previousY;
+      if (navigating || contents.open || y < 24) {
+        revealBar();
+        previousY = y;
+        return;
+      }
+      if (Math.abs(delta) < 4) return;
+      previousY = y;
+      if (delta < 0) bar.classList.remove('away');
+      else if (y > bar.offsetHeight) bar.classList.add('away');
+    }
+    addEventListener('scroll', followDirection, { passive: true });
+    addEventListener('pageshow', revealBar);
+    for (const type of ['wheel', 'touchstart', 'keydown', 'scrollend']) {
+      addEventListener(type, endJump, { passive: true });
+    }
+    bar.addEventListener('focusin', revealBar);
+    contents.addEventListener('close', () => {
+      book.setAttribute('aria-expanded', 'false');
+      revealBar();
+    });
     function placeMenu() {
       const rect = book.getBoundingClientRect();
       const scale = rect.width / book.offsetWidth;
@@ -404,6 +422,7 @@
         if (a === current) a.setAttribute('aria-current', 'location');
         else a.removeAttribute('aria-current');
       });
+      book.setAttribute('aria-expanded', 'true');
       contents.showModal();
       contents.scrollTop = 0;
       if (current && current.offsetTop + current.offsetHeight > contents.clientHeight) {
@@ -421,6 +440,11 @@
             const steps = history.state?.backSteps;
             history.pushState(steps ? { backSteps: steps + 1 } : null, '', link.hash);
           }
+          // A jump from the contents is not a request to hide the controls.
+          navigating = true;
+          clearTimeout(navigationTimer);
+          navigationTimer = setTimeout(endJump, 1900);
+          revealBar();
           section.focus({ preventScroll: true });
           section.scrollIntoView({ block: 'start', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
         });
@@ -647,7 +671,7 @@
   }
 
   function initMedia() {
-    for (const image of document.querySelectorAll('.visual > img, .cover > img, #avatar img, .zoom-device img')) {
+    for (const image of document.querySelectorAll('.visual > img, .cover > img, .avatar img, .zoom-device img')) {
       trackImage(image, image.parentElement);
     }
   }

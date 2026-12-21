@@ -120,17 +120,19 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/new/media/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Сергей Бухарев">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script src="/new/site.js?v=6ddfeb2b"></script>
+  <script src="/new/site.js?v=eabd1629"></script>
   <link rel="preload" href="/new/fonts/latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/new/fonts/cyrillic-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/new/style.css?v=48ced0fd">
-  <link rel="stylesheet" href="/new/ui.css?v=9aee70b2">
+  <link rel="stylesheet" href="/new/style.css?v=e956b962">
+  <link rel="stylesheet" href="/new/ui.css?v=3a706841">
+  <link rel="stylesheet" href="/new/avatars.css?v=e8448022">
+  <script defer src="/new/avatars.js?v=960234ae"></script>
 </head>
 <body class="project">
   <main id="top" class="case" tabindex="-1">
     <nav class="case-controls" aria-label="Навигация по кейсу" data-label="Project navigation">
       <a class="control back" href="/new/#ds-vsesmart"><span aria-hidden="true">←</span><span data-en="Back">Назад</span></a>
-      <button class="control" id="book" type="button" aria-haspopup="dialog" aria-controls="contents"><img src="/new/media/contents.svg" width="24" height="24" alt=""><span data-en="Contents">Содержание</span></button>
+      <button class="control" id="book" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="contents"><img src="/new/media/contents.svg" width="24" height="24" alt=""><span data-en="Contents">Содержание</span></button>
     </nav>
     <header>
       <h1 data-en="Vsesmart · Design system">Всёсмарт · Дизайн-система</h1>
@@ -174,6 +176,15 @@
     <footer>
       <p data-en="Next project">Следующий проект</p>
       <a class="next" href="/new/vsetak/"><span data-en="VseTak · Employee app">ВсёТак · Сервис для сотрудников</span><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
+      <div class="signature">
+        <div class="portrait">
+          <button class="avatar" type="button" aria-label="Сменить аватар" data-label="Change avatar" aria-keyshortcuts="Control+ArrowLeft Control+ArrowRight">
+            <img src="/new/media/avatars/01.webp?v=91224d78" alt="Сергей Бухарев в голубой футболке с рюкзаком" data-alt="Sergey Bukharev in a blue T-shirt with a backpack" width="292" height="502" draggable="false" loading="lazy" decoding="async" fetchpriority="low">
+          </button>
+          <div class="greeting" role="status" aria-atomic="true"></div>
+        </div>
+        <small lang="en">made by Sergey Buharev and AI with love in 2026</small>
+      </div>
     </footer>
   </main>
   <dialog id="contents" aria-labelledby="contents-title">

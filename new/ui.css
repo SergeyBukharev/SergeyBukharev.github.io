@@ -11,7 +11,7 @@
   --project-ink: var(--night-ink);
   --highlight-text: #111216;
 }
-:root[data-project="vsesmart-cashback"] { --night-ink: #c4ff00; --day-ink: #395c00; }
+:root[data-project="vsesmart-cashback"] { --night-ink: #89b3ff; --day-ink: #224ad2; --focus: var(--project-ink); }
 :root[data-project="vsesmart-checkout"] { --night-ink: #89b3ff; --day-ink: #1c4ee1; }
 :root[data-project="ds-vsesmart"] { --night-ink: #abaeff; --day-ink: #4147cb; }
 :root[data-project="ds-svyaznoy"] { --night-ink: #ff93d6; --day-ink: #a0006a; }
@@ -76,6 +76,17 @@ main, .profile, .case > header, .case figure { min-width: 0; }
   margin: 0 auto;
   padding: var(--nav-top) 0 12px;
   background: var(--page);
+}
+.case-controls.away,
+:root:has(#contents[open]) .case-controls {
+  opacity: 0;
+  transform: translateY(calc(-100% - 12px));
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .case-controls { transition: transform 230ms var(--ease), opacity 170ms ease-out; }
+  .case-controls.away { transition-duration: 180ms, 130ms; }
+  :root:has(#contents[open]) .case-controls { transition-duration: 155ms, 110ms; }
 }
 .case-controls::after {
   content: "";
@@ -211,6 +222,7 @@ html:has(dialog[open]) { overflow: hidden; }
   }
   :root {
     --gutter: 16px;
+    --top: max(env(safe-area-inset-top), clamp(16px, 5vw / var(--page-scale), 32px));
     --nav-top: max(12px, env(safe-area-inset-top));
     --tap: 52px;
     --bottom: max(12px, env(safe-area-inset-bottom));
@@ -242,15 +254,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .contacts a:last-child { padding-right: 4px; }
   .profile + [role="tablist"] { margin-top: 24px; }
   .settings button { width: var(--tap); height: var(--tap); }
-  :is(.project, .home)::after {
-    content: "";
-    position: fixed;
-    inset: auto 0 0;
-    height: calc(var(--tap) + var(--bottom) + 28px);
-    z-index: 3;
-    pointer-events: none;
-    background: linear-gradient(transparent, var(--page) 24px);
-  }
   .settings :is(svg, img), .case-controls img { width: 24px; height: 24px; }
   .case .next { padding-block: 16px; }
   .case section figcaption { font-size: .82rem; }
@@ -279,7 +282,11 @@ html:has(dialog[open]) { overflow: hidden; }
         min-height: calc(100svh - 2 * var(--tap) - var(--bottom) - 68px);
         align-content: space-between;
       }
-      .home [role="tabpanel"] { margin-top: calc(var(--tap) + var(--bottom) + 28px); }
+      .home [role="tabpanel"] {
+        --panel-gap: calc(var(--tap) + var(--bottom) + 28px);
+        margin-top: var(--panel-gap);
+        scroll-margin-block-start: calc(var(--tab-height) + 2 * var(--tab-padding) + var(--panel-gap));
+      }
     }
     @media (max-height: 625px) and (orientation: portrait) {
       .profile { min-height: calc(100svh - 28px); align-content: start; }
@@ -312,7 +319,7 @@ html:has(dialog[open]) { overflow: hidden; }
   #discount-close:active, #discount-link:active, .examples summary:active { transform: scale(.965); }
   .settings button:active, #contents a:active, .other a:active, .next:active { opacity: .7; }
   #viewer[open] { animation: reveal-panel 220ms var(--ease); }
-  #contents[open] { animation: menu-in 280ms cubic-bezier(.16,1,.3,1); }
+  #contents[open] { animation: menu-in 260ms 85ms cubic-bezier(.16,1,.3,1) both; }
   #contents[open]::backdrop, #viewer[open]::backdrop { animation: fade-in 190ms ease-out; }
   #viewer.closing { animation: leave-panel 150ms ease-in both; }
   #contents.closing { animation: menu-out 150ms ease-in both; }
@@ -330,7 +337,7 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 
 /* The image dimensions reserve space even on a cold connection. */
-#avatar, .pan, .zoom-device { position: relative; }
+.avatar, .pan, .zoom-device { position: relative; }
 .loading:not(dialog)::after,
 #discount-dialog.loading::after {
   content: "";
@@ -342,7 +349,7 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 [data-theme="light"] .loading:not(dialog, .pan)::after,
 .discount .loading::after { background: #e6e8ec; }
-#avatar.loading::after {
+.avatar.loading::after {
   inset: 1% 20%;
   border-radius: 40% 40% 28% 28% / 19% 19% 12% 12%;
 }

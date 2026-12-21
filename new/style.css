@@ -113,6 +113,7 @@ img, svg { display: block; }
 ul { list-style: none; padding: 0; }
 main > * + *, [role="tabpanel"] > * + * { margin-block-start: var(--section-gap); }
 .profile, .case > header { display: grid; gap: 16px; }
+.case > header { gap: 24px; }
 .portrait { position: relative; width: 136px; margin-bottom: 24px; }
 .bio p + p { margin-top: 8px; }
 .contacts { display: flex; flex-wrap: wrap; gap: 0 20px; }
@@ -153,7 +154,8 @@ main > * + *, [role="tabpanel"] > * + * { margin-block-start: var(--section-gap)
   scroll-margin-block-start: calc(var(--tab-height) + 2 * var(--tab-padding) + var(--section-gap));
 }
 .featured, .visual { display: block; }
-.featured .visual, article > p, .case section > * + * { margin-top: 8px; }
+.featured .visual { margin-top: 16px; }
+article > p, .case section > * + * { margin-top: 8px; }
 .visual {
   position: relative;
   overflow: hidden;
@@ -315,7 +317,8 @@ dialog::backdrop { background: rgb(0 0 0 / 64%); }
 }
 
 #copy-toast {
-  --toast-surface: var(--text);
+  --toast-offset: 12px;
+  bottom: calc(var(--bottom) + var(--tap) + 28px);
   position: fixed;
   z-index: 10;
   left: 50%;
@@ -330,8 +333,8 @@ dialog::backdrop { background: rgb(0 0 0 / 64%); }
   gap: 12px;
   font: 500 .9375rem/1.35 "IBM Plex Mono", monospace;
   letter-spacing: -.4px;
-  color: var(--page);
-  background: var(--toast-surface);
+  color: #141518;
+  background: #fff;
   border-radius: 16px;
   box-shadow: 0 2px 8px rgb(0 0 0 / 12%), 0 12px 36px rgb(0 0 0 / 18%);
 }
