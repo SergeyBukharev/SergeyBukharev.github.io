@@ -5,9 +5,18 @@
   const byId = id => document.getElementById(id);
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+  // Restore the tab position on return without drawing a ring until Tab is used.
+  const hideFocusRing = () => root.classList.add('hide-focus-ring');
+  hideFocusRing();
+  addEventListener('pagehide', hideFocusRing);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Tab') root.classList.remove('hide-focus-ring');
+  }, true);
+
   // WebKit can forward desktop modifier flags with synthesized touch clicks.
   let touchLink;
   document.addEventListener('pointerdown', event => {
+    hideFocusRing();
     touchLink = event.pointerType === 'touch' ? event.target.closest('a') : null;
   }, { passive: true, capture: true });
 

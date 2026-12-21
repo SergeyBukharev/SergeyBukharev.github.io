@@ -1,3 +1,7 @@
+:root {
+  --shop-blue: #3860ff;
+  --scroll-thumb: var(--shop-blue);
+}
 body { --section-gap: 40px; }
 .case > header { margin-top: 16px; gap: 12px; }
 h1, .case > section > h2 { font-size: 1.25rem; line-height: 1.2; }
@@ -101,7 +105,7 @@ figcaption { margin-top: 4px; font-size: .75rem; color: var(--secondary); }
   height: 64px;
   border-radius: 32px;
   background: white;
-  color: #3860ff;
+  color: var(--shop-blue);
   font-size: 1.875rem;
   line-height: 1;
 }
@@ -117,7 +121,7 @@ summary, #discount-link {
   padding: 12px 24px;
   margin: 0 auto;
   border-radius: 64px;
-  background: #3860ff;
+  background: var(--shop-blue);
   color: white;
   cursor: pointer;
   font-size: .9375rem;
@@ -135,7 +139,7 @@ summary, #discount-link {
   overflow: auto;
   background: white;
   color: #141518;
-  scrollbar-color: #3860ff white;
+  scrollbar-color: var(--shop-blue) white;
   pointer-events: auto;
   cursor: text;
   -webkit-user-select: text;
@@ -211,7 +215,7 @@ details:not([open]) summary span:last-child, details[open] summary span:first-ch
   border-radius: 50%;
 }
 #discount-close svg { background: #f3f4f6; border-radius: 50%; padding: 4px; box-sizing: content-box; }
-#discount-close:focus-visible { outline-color: #3860ff; }
+#discount-close:focus-visible { outline-color: var(--shop-blue); }
 @media (prefers-reduced-motion: no-preference) {
   #discount-dialog[open]::backdrop { animation: dim 300ms ease-out; }
   #discount-dialog.closing::backdrop { animation: undim 220ms ease-in forwards; }

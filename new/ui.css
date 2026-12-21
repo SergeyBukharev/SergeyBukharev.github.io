@@ -26,14 +26,14 @@
   --highlight-text: #fff;
 }
 :root.discount { --night-ink: #a7baff; --day-ink: #304fe0; }
-:root { scrollbar-color: var(--project-ink) var(--page); }
+:root { scrollbar-color: var(--scroll-thumb, var(--project-ink)) var(--page); }
 ::selection { background: var(--project-ink); color: var(--highlight-text); }
 @media (hover: hover) and (pointer: fine) {
   :root:not(.embedded) { scrollbar-gutter: stable; }
   @supports not (scrollbar-color: red blue) {
     ::-webkit-scrollbar { background: var(--page); }
     ::-webkit-scrollbar-thumb {
-      background: var(--project-ink);
+      background: var(--scroll-thumb, var(--project-ink));
       border: 3px solid var(--page);
       border-radius: 20px;
     }
@@ -52,6 +52,7 @@
   --secondary: #bbbcc1;
 }
 :root.discount[data-theme="light"], :root.embedded { --page: #f8f8f8; --text: #1a1b1d; --line: #dedee1; --button: #fff; }
+:root.hide-focus-ring :is(a, button, summary, [tabindex]):focus { outline: none; }
 #casePage :is(h1, h2, h3), #contents a { text-wrap: balance; }
 #casePage :is(p, figcaption, li) { text-align: left; text-wrap: pretty; }
 .zoom-device, .evidence a { cursor: zoom-in; }
