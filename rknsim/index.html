@@ -23,9 +23,9 @@
   <link rel="preload" href="/rknsim/art/arcade.woff" as="font" type="font/woff" crossorigin>
   <script src="/new/site.js?v=1fc5525c"></script>
   <link rel="stylesheet" href="/new/fonts.css?v=ea81a05f">
-  <link rel="stylesheet" href="/rknsim/game.css?v=ae724161">
+  <link rel="stylesheet" href="/rknsim/game.css?v=b190f46d">
   <link rel="modulepreload" href="/rknsim/engine.js?v=71c93b49">
-  <script type="module" src="/rknsim/game.js?v=7e1051bd"></script>
+  <script type="module" src="/rknsim/game.js?v=8b47e91c"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -82,10 +82,12 @@
       <path d="M0 0h5v1h3v2h3V1h3V0h5v1h-4v2h-3v2h-1v2H8V5H7V3H4V1H0z"/>
     </symbol>
   </svg>
-  <picture class="landscape" aria-hidden="true">
-    <source media="(max-aspect-ratio: 4/5)" srcset="/rknsim/art/mobile.webp">
-    <img src="/rknsim/art/sky.webp" alt="" fetchpriority="high">
-  </picture>
+  <div class="landscape" aria-hidden="true">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="/rknsim/art/mobile.webp">
+      <img src="/rknsim/art/sky.webp" alt="" fetchpriority="high">
+    </picture>
+  </div>
   <div class="birds" aria-hidden="true">
     <svg><use href="#bird"/></svg><svg><use href="#bird"/></svg><svg><use href="#bird"/></svg>
   </div>

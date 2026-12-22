@@ -4,6 +4,76 @@ const $ = id => document.getElementById(id);
 const root = document.documentElement;
 const keys = Object.keys(upgrades);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+function initParallax() {
+  const desktop = matchMedia('(min-width: 768px) and (min-aspect-ratio: 4/5) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const landscape = document.querySelector('.landscape');
+  let active;
+
+  async function sync() {
+    active?.abort();
+    if (!desktop.matches) return;
+    active = new AbortController();
+    const { signal } = active;
+    // On the first visit the images can arrive before the service worker takes control.
+    try {
+      const sw = navigator.serviceWorker;
+      sw?.addEventListener('controllerchange', () => {
+        sw.controller?.postMessage({ type: 'cache-parallax' });
+      }, { signal });
+    } catch { /* Storage may be disabled. */ }
+
+    const scene = document.createElement('div');
+    scene.className = 'panorama';
+    const layers = ['clouds', 'city', 'roofs'].map(name => {
+      const image = new Image();
+      image.className = 'plane ' + name;
+      image.alt = '';
+      image.src = '/rknsim/art/layers/' + name + '.webp';
+      scene.append(image);
+      return image;
+    });
+    try {
+      await Promise.all(layers.map(layer => layer.decode()));
+    } catch { return; } // Leave the static picture intact if any plane is unavailable.
+    if (signal.aborted) return;
+    landscape.append(scene);
+
+    const travel = [.45, 1.25, 2.6];
+    let position = 0, target = 0, frame = 0, last = 0;
+    function draw(now) {
+      const elapsed = Math.max(0, now - last);
+      last = now;
+      position += (target - position) * (1 - Math.exp(-elapsed / 90));
+      if (Math.abs(target - position) < .001) position = target;
+      layers.forEach((layer, i) => {
+        layer.style.transform = 'translate3d(' + (position * travel[i]) + '%, 0, 0)';
+      });
+      frame = position === target ? 0 : requestAnimationFrame(draw);
+    }
+    function aim(x) {
+      target = Math.max(-1, Math.min(1, x));
+      if (frame || position === target) return;
+      last = performance.now();
+      frame = requestAnimationFrame(draw);
+    }
+    const center = () => aim(0);
+    window.addEventListener('pointermove', event => {
+      if (event.pointerType === 'mouse') aim(1 - 2 * event.clientX / innerWidth);
+    }, { passive: true, signal });
+    root.addEventListener('pointerleave', center, { signal });
+    window.addEventListener('blur', center, { signal });
+    window.addEventListener('resize', center, { signal });
+    signal.addEventListener('abort', () => {
+      cancelAnimationFrame(frame);
+      scene.remove();
+    });
+  }
+
+  desktop.addEventListener('change', sync);
+  sync();
+}
+
 const saveKey = 'rknsim.v1';
 const maxAway = 4 * 60 * 60 * 1000;
 const labels = {
@@ -401,3 +471,4 @@ save();
 updateSettings();
 render();
 if (idle) notice(tr('Пока тебя не было ', 'While away ') + '+' + compact(idle));
+initParallax();

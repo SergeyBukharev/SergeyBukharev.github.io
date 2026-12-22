@@ -3,6 +3,7 @@ const cacheName = 'sb-portfolio-' + offline.version;
 const warm = new Map();
 const pages = new Set(offline.pages);
 const assets = /^\/(?:new\/(?:media\/|fonts\/|(?:[a-z0-9-]+\/){0,2}[\w-]+\.(?:css|js|webp)$)|rknsim\/(?:art\/)?[\w-]+\.(?:css|js|woff|webp)$)/;
+const parallax = offline.parallax || [];
 
 // Install the HTML, fonts, styles and scripts together. If an update is
 // interrupted, the previous worker can still serve a complete portfolio.
@@ -13,9 +14,9 @@ self.addEventListener('install', event => event.waitUntil((async () => {
   await self.skipWaiting();
 })()));
 
-async function saveMedia(cache) {
+async function saveMedia(cache, files = offline.media) {
   if (self.navigator.connection?.saveData) return;
-  const queue = [...offline.media];
+  const queue = [...files];
   async function next() {
     while (queue.length) {
       const url = queue.shift();
@@ -45,6 +46,10 @@ function store(cache, request, response) {
 // Share an in-flight prefetch with a tap. Never reuse a speculative page
 // beyond 45 seconds. Subsequent visits check the server for newer HTML.
 self.addEventListener('message', event => {
+  if (event.data?.type === 'cache-parallax') {
+    event.waitUntil(caches.open(cacheName).then(cache => saveMedia(cache, parallax)));
+    return;
+  }
   if (event.data?.type !== 'prefetch' || !event.data.url) return;
   const url = new URL(event.data.url, self.location.origin);
   if (url.origin !== self.location.origin || !pages.has(url.pathname) || url.search) return;
@@ -130,7 +135,8 @@ self.addEventListener('fetch', event => {
     return;
   }
   const page = request.mode === 'navigate' && pages.has(url.pathname);
-  const asset = assets.test(url.pathname) && ['image','style','script','font','audio','video'].includes(request.destination);
+  const asset = (assets.test(url.pathname) || parallax.includes(url.pathname)) &&
+    ['image','style','script','font','audio','video'].includes(request.destination);
   if (request.headers.has('Range') && offline.media.includes(url.pathname + url.search)) {
     event.respondWith(partial(request));
     return;
