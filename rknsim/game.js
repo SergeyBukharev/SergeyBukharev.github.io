@@ -1,4 +1,4 @@
-import { Game, upgrades, planets, milestone, MEGA_UNLOCK } from './engine.js?v=5d71fc74';
+import { Game, upgrades, planets, milestone, MEGA_UNLOCK, EMPLOYEE_GOAL, boosts, awardKeys } from './engine.js?v=a44ffb0c';
 
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
@@ -8,6 +8,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 function initParallax() {
   const desktop = matchMedia('(min-width: 768px) and (min-aspect-ratio: 4/5) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   const landscape = document.querySelector('.landscape');
+  const birds = document.querySelector('.birds');
   let active;
 
   async function sync() {
@@ -49,6 +50,8 @@ function initParallax() {
       layers.forEach((layer, i) => {
         layer.style.transform = 'translate3d(' + (position * travel[i]) + '%, 0, 0)';
       });
+      // Move the flock as a whole without interrupting the flight of individual birds.
+      birds.style.transform = 'translate3d(' + (position * .9) + 'vw, 0, 0)';
       frame = position === target ? 0 : requestAnimationFrame(draw);
     }
     function aim(x) {
@@ -66,6 +69,7 @@ function initParallax() {
     window.addEventListener('resize', center, { signal });
     signal.addEventListener('abort', () => {
       cancelAnimationFrame(frame);
+      birds.style.removeProperty('transform');
       scene.remove();
     });
   }
@@ -89,6 +93,17 @@ const labels = {
   saturn: ['Сатурн', 'Saturn'],
   neptune: ['Нептун', 'Neptune']
 };
+const awards = {
+  first: ['power', 'Первый бан', 'First ban', 'Забанить впервые', 'Make your first ban'],
+  auto: ['auto', 'На автопилоте', 'Autopilot', 'Купить автобан', 'Buy auto-ban'],
+  mega: ['turbo', 'Полмиллиона', 'Half a million', 'Набрать 500 000 банов', 'Reach 500,000 bans'],
+  double: ['runet', 'Двойной сбой', 'Double outage', 'Включить оба буста одновременно', 'Run both boosts at once'],
+  mars: ['mars', 'Красная планета', 'Red planet', 'Построить базу на Марсе', 'Build a base on Mars'],
+  employee: ['trophy', 'Сотрудник месяца', 'Employee of the Month'],
+  solar: ['saturn', 'Межпланетная сеть', 'Planetary network', 'Построить все три базы', 'Build all three bases'],
+  protocol: ['protocol', 'Второе дыхание', 'Second wind', 'Начать заново с бонусом ×2', 'Restart with a ×2 bonus']
+};
+const awardTitle = key => tr(awards[key][1], awards[key][2]);
 const translations = [...document.querySelectorAll('[data-en], [data-label]')].map(el => {
   const attr = el.hasAttribute('data-label') ? 'ariaLabel' : 'textContent';
   return { el, attr, ru: el[attr], en: el.dataset.en || el.dataset.label };
@@ -105,6 +120,8 @@ let storageOK = true;
 let previous;
 try { previous = JSON.parse(localStorage.getItem(saveKey)); } catch { /* Fresh session. */ }
 let game = new Game(previous?.game);
+let announced = game.awards.length;
+let viewed = Number.isInteger(previous?.viewed) ? Math.max(0, Math.min(announced, previous.viewed)) : 0;
 let soundOn = previous?.sound !== false;
 let lastTick = Number.isSafeInteger(previous?.time) ? previous.time : Date.now();
 let lastSave = lastTick;
@@ -112,7 +129,7 @@ let dirty = false;
 
 function save() {
   try {
-    localStorage.setItem(saveKey, JSON.stringify({game, sound:soundOn, time:lastTick}));
+    localStorage.setItem(saveKey, JSON.stringify({game, sound:soundOn, time:lastTick, viewed}));
     lastSave = Date.now();
     dirty = false;
   } catch {
@@ -155,6 +172,10 @@ function tone(notes) {
 
 const shop = $('shop');
 const settings = $('settings');
+const collection = $('achievements');
+const effects = $('boosts');
+const dialogs = [shop, settings, collection, effects];
+const openDialog = () => dialogs.find(pane => pane.open);
 const ban = $('ban');
 const score = $('score');
 const rates = document.querySelector('.rates');
@@ -180,8 +201,9 @@ let scoreAnim;
 let capAnim;
 const shifted = () => keyboardShift || pinnedShift || touchShift;
 
-function notice(message) {
+function notice(message, award = false) {
   clearTimeout(noteTimer);
+  $('notice').classList.toggle('award', award);
   $('notice').textContent = message;
   noteTimer = setTimeout(() => { $('notice').textContent = ''; }, 2200);
 }
@@ -337,6 +359,116 @@ function purchase(key) {
   render();
 }
 
+function showAwards() {
+  $('award-count').textContent = game.awards.length + '/' + awardKeys.length;
+  const earned = game.awards.includes('employee');
+  collection.querySelector('.scene').classList.toggle('earned', earned);
+  $('employee-meter').max = EMPLOYEE_GOAL;
+  $('employee-meter').value = earned ? EMPLOYEE_GOAL : game.total;
+  $('employee-status').textContent = earned
+    ? tr('Получено · 100 млн банов', 'Earned · 100M bans')
+    : fmt(game.total) + tr(' / 100 млн', ' / 100M');
+  if (viewed !== game.awards.length) {
+    viewed = game.awards.length;
+    save();
+  }
+  const list = $('award-list');
+  const state = root.lang + game.awards.join('/');
+  if (list.dataset.state === state) return;
+  list.dataset.state = state;
+  list.replaceChildren();
+  // Earned awards first, then the goals still to reach.
+  const ordered = [...game.awards, ...awardKeys.filter(key => !game.awards.includes(key))];
+  for (const key of ordered) {
+    if (key === 'employee') continue;
+    const [icon,,,ru,en] = awards[key];
+    const row = document.createElement('li');
+    const has = game.awards.includes(key);
+    row.dataset.award = key;
+    row.className = has ? 'item earned' : 'item locked';
+    row.innerHTML = '<img width="40" height="40" alt=""><span><b></b><span class="detail"></span></span>' +
+      '<span class="medal" role="img">' + (has ? '✓' : '<svg aria-hidden="true"><use href="#lock"/></svg>') + '</span>';
+    row.querySelector('img').src = '/rknsim/art/' + icon + '.webp';
+    row.querySelector('b').textContent = awardTitle(key);
+    row.querySelector('.detail').textContent = tr(ru, en);
+    row.querySelector('.medal').setAttribute('aria-label', has ? tr('Получено', 'Earned') : tr('Закрыто', 'Locked'));
+    list.append(row);
+  }
+}
+
+const clock = ms => {
+  const seconds = Math.ceil(ms / 1000);
+  return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+};
+
+function updateBoosts() {
+  const active = Object.keys(boosts).map(key => game.activeMs(key)).filter(Boolean);
+  $('boost-timer').hidden = !active.length;
+  $('boost-timer').textContent = active.length ? clock(Math.min(...active)) : '';
+  $('open-boosts').classList.toggle('running', active.length > 0);
+  $('factor').hidden = !game.protocol;
+  $('factor').textContent = game.protocol ? '×' + game.permanent : '';
+  $('power').classList.toggle('boost', shifted() || game.activeMs('dns') > 0);
+  $('rate').classList.toggle('boost', game.activeMs('runet') > 0);
+  if (!effects.open) return;
+  for (const [key, config] of Object.entries(boosts)) {
+    const button = $(key);
+    const remaining = game.activeMs(key);
+    const wait = game.timers[key];
+    const locked = game.total < config.unlock;
+    button.disabled = !game.canBoost(key);
+    button.classList.toggle('running', remaining > 0);
+    button.classList.toggle('locked', locked);
+    button.querySelector('.condition').textContent = remaining ? tr('Действует', 'Active') :
+      wait ? tr('Перезарядка', 'Cooldown') :
+      locked ? tr('От ', 'At ') + fmt(config.unlock) + tr(' банов', ' bans') :
+      button.disabled ? tr('Нужен автобан', 'Needs auto-bans') : '';
+    button.querySelector('.price').textContent = wait ? clock(remaining || wait) : tr('Включить', 'Activate');
+  }
+  const goal = game.nextProtocol;
+  $('protocol-description').textContent = goal
+    ? tr('Начни заново и удвой доход навсегда. ', 'Start over to double earnings permanently. ') +
+      '×' + game.permanent + ' → ×' + game.permanent * 2
+    : tr('Максимальный бонус к доходу ', 'Maximum earnings bonus ') + '×' + game.permanent;
+  $('restart').disabled = game.total < goal;
+  $('restart').hidden = !goal || !$('restart-check').hidden;
+  $('restart').textContent = game.total < goal
+    ? tr('От ', 'At ') + compact(goal) + tr(' банов', ' bans')
+    : tr('Перезапуск · ×', 'Restart · ×') + game.permanent * 2;
+}
+
+for (const key of Object.keys(boosts)) {
+  $(key).addEventListener('click', () => {
+    advance();
+    if (game.startBoost(key)) {
+      tone([440, 659, 880]);
+      save();
+    }
+    render();
+  });
+}
+
+$('restart').addEventListener('click', () => {
+  $('restart-check').hidden = false;
+  $('restart').hidden = true;
+  $('restart-cancel').focus();
+});
+$('restart-cancel').addEventListener('click', () => {
+  $('restart-check').hidden = true;
+  $('restart').hidden = false;
+  $('restart').focus();
+});
+$('restart-confirm').addEventListener('click', () => {
+  advance();
+  if (!game.restart()) return;
+  effects.close();
+  selectTab(tabs[0]);
+  pinnedShift = false;
+  save();
+  render();
+  notice(tr('Новый протокол VPN · Доход ×', 'New VPN protocol · Earnings ×') + game.permanent);
+});
+
 function updateSettings() {
   const label = soundOn ? tr('Выключить звук', 'Mute') : tr('Включить звук', 'Unmute');
   $('sound').setAttribute('aria-label', label);
@@ -353,7 +485,17 @@ function updateSettings() {
 
 function render() {
   const next = keys.filter(key => lastTotal < milestone(key) && game.unlocked(key)).at(-1);
-  if (next && !settings.open) {
+  const newlyEarned = game.awards.slice(announced);
+  announced = game.awards.length;
+  if (newlyEarned.length) {
+    const key = newlyEarned.includes('employee') ? 'employee' : newlyEarned.at(-1);
+    // Purchase receipts already occupy the shop footer. Keep them visible.
+    if (!openDialog()) notice(awardTitle(key), true);
+    else if (shop.open && key === 'employee') shopNote(tr('Достижение · ', 'Achievement · ') + awardTitle(key));
+    else if (shop.open && key === 'mega') shopNote(tr('Мегаулучшения открыты!', 'Mega upgrades unlocked!'));
+    if (key === 'employee') tone([523, 659, 784, 1047, 1318]);
+    save();
+  } else if (next && (shop.open || !openDialog())) {
     const message = groupOf(next) === 'mega' ? tr('Мегаулучшения открыты!', 'Mega upgrades unlocked!') :
       groupOf(next) === 'bases' ? tr('Доступна база · ', 'Base unlocked · ') + tr(...labels[next]) :
       tr('Открыто улучшение «', 'Unlocked · ') + tr(...labels[next]) + tr('»', '');
@@ -366,7 +508,6 @@ function render() {
   score.setAttribute('aria-label', fmt(game.total));
   score.style.setProperty('--score-limit', 90 / digits.length + 'vw');
   $('power').textContent = '+' + compact(game.power + (shifted() ? 10 : 0));
-  $('power').classList.toggle('boost', shifted());
   $('rate').textContent = compact(game.rate);
   rates.classList.toggle('large', game.power >= 1000 || game.rate >= 1000);
   boost.setAttribute('aria-pressed', String(shifted()));
@@ -376,7 +517,11 @@ function render() {
     for (const [i, cell] of [...meter.children].entries()) cell.classList.toggle('lit', i < game.hits);
   }
   if (shop.open) updateItems();
-  if (settings.open) $('lifetime').textContent = fmt(game.total);
+  if (settings.open) $('lifetime').textContent = fmt(game.pastBans + game.total);
+  if (collection.open) showAwards();
+  $('award-badge').hidden = viewed >= announced;
+  $('award-badge').textContent = announced - viewed;
+  updateBoosts();
 }
 
 function pop(parent, el, frames, duration) {
@@ -418,7 +563,7 @@ function feedback(value, special) {
 }
 
 function hit(useShift) {
-  if (shop.open || settings.open) return;
+  if (openDialog()) return;
   advance();
   const value = game.ban(useShift);
   const combo = game.tracksHits && !game.hits;
@@ -480,14 +625,16 @@ $('lang').addEventListener('click', () => {
 
 function toggleDialog(pane) {
   if (pane.open) { pane.close(); return; }
-  if (shop.open || settings.open) return;
+  if (openDialog()) return;
   advance();
   $('notice').textContent = '';
   if (pane === settings) {
     $('reset').hidden = false;
     $('confirmation').hidden = true;
     updateSettings();
-  } else {
+  } else if (pane === effects) {
+    $('restart-check').hidden = true;
+  } else if (pane === shop) {
     shelves.scrollTop = 0;
     shopNote();
   }
@@ -498,7 +645,9 @@ function toggleDialog(pane) {
 }
 $('open-shop').addEventListener('click', () => toggleDialog(shop));
 $('options').addEventListener('click', () => toggleDialog(settings));
-for (const pane of [shop, settings]) {
+$('open-achievements').addEventListener('click', () => toggleDialog(collection));
+$('open-boosts').addEventListener('click', () => toggleDialog(effects));
+for (const pane of dialogs) {
   pane.querySelector('.close').addEventListener('click', () => pane.close());
   pane.addEventListener('click', event => {
     if (event.target !== pane) return;
@@ -519,6 +668,7 @@ $('cancel').addEventListener('click', () => {
 });
 $('confirm').addEventListener('click', () => {
   game = new Game();
+  announced = viewed = 0;
   selectTab(tabs[0]);
   lastTick = Date.now();
   pinnedShift = false;
@@ -531,12 +681,12 @@ $('confirm').addEventListener('click', () => {
 document.addEventListener('keydown', event => {
   if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing || event.repeat) return;
   if (event.key === 'Shift') { keyboardShift = true; render(); return; }
-  if (event.code === 'KeyX' && (shop.open || settings.open)) {
-    (shop.open ? shop : settings).close();
+  if (event.code === 'KeyX' && openDialog()) {
+    openDialog().close();
     return;
   }
   if (event.code === 'KeyE') { toggleDialog(shop); return; }
-  if (shop.open || settings.open) return;
+  if (openDialog()) return;
   if (event.code === 'KeyR') {
     event.preventDefault();
     hit(event.shiftKey || shifted());
@@ -551,7 +701,8 @@ window.addEventListener('blur', () => {
 });
 
 function refresh() {
-  if (advance()) render();
+  const timed = game.timers.dns || game.timers.runet;
+  if (advance() || timed) render();
   if (dirty && Date.now() - lastSave >= 1000) save();
 }
 function pause() {
@@ -568,6 +719,6 @@ document.querySelector('meta[name=color-scheme]').content = 'only light';
 const idle = advance();
 save();
 updateSettings();
-render();
 if (idle) notice(tr('Пока тебя не было ', 'While away ') + '+' + compact(idle));
+render();
 initParallax();

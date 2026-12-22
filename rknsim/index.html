@@ -23,9 +23,9 @@
   <link rel="preload" href="/rknsim/art/arcade.woff" as="font" type="font/woff" crossorigin>
   <script src="/new/site.js?v=1fc5525c"></script>
   <link rel="stylesheet" href="/new/fonts.css?v=ea81a05f">
-  <link rel="stylesheet" href="/rknsim/game.css?v=085b030c">
-  <link rel="modulepreload" href="/rknsim/engine.js?v=5d71fc74">
-  <script type="module" src="/rknsim/game.js?v=773740aa"></script>
+  <link rel="stylesheet" href="/rknsim/game.css?v=2f29b0f9">
+  <link rel="modulepreload" href="/rknsim/engine.js?v=a44ffb0c">
+  <script type="module" src="/rknsim/game.js?v=a2b1fe5f"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -100,7 +100,7 @@
   <main class="stage">
     <section class="counter" aria-labelledby="caption">
       <output id="score" aria-live="off">0</output>
-      <h2 id="caption" data-en="Banned">Забанено</h2>
+      <h2 id="caption"><span data-en="Banned">Забанено</span><span id="factor" hidden></span></h2>
       <div class="rates">
         <span><svg><use href="#pointer"/></svg><b id="power">+1</b> <span data-en="per click">за клик</span></span>
         <span><svg><use href="#bolt"/></svg><b id="rate">0</b> <span data-en="per sec">в сек.</span></span>
@@ -127,6 +127,14 @@
     <p id="notice" role="status"></p>
     <noscript>Для игры включите JavaScript.</noscript>
   </main>
+  <button class="corner key" type="button" id="open-boosts" aria-haspopup="dialog" aria-controls="boosts" aria-label="Бусты" data-label="Boosts">
+    <svg aria-hidden="true"><use href="#bolt"/></svg><span data-en="Boosts">Бусты</span>
+    <span id="boost-timer" hidden></span>
+  </button>
+  <button class="corner key" type="button" id="open-achievements" aria-haspopup="dialog" aria-controls="achievements" aria-label="Достижения" data-label="Achievements">
+    <img src="/rknsim/art/trophy.webp" width="32" height="32" alt=""><span data-en="Achievements">Достижения</span>
+    <span class="badge" id="award-badge" hidden aria-hidden="true"></span>
+  </button>
   <footer>
     <a href="https://t.me/ultraproduct" target="_blank" rel="noopener">@ultraproduct</a>
     <span aria-hidden="true">·</span>
@@ -166,6 +174,52 @@
     </div>
     <p id="shop-note" role="status"></p>
   </dialog>
+  <dialog id="achievements" aria-labelledby="awards-heading">
+    <header class="window-header">
+      <img src="/rknsim/art/trophy.webp" width="32" height="32" alt="">
+      <h2 id="awards-heading" data-en="Achievements">Достижения</h2>
+      <span id="award-count"></span>
+      <button class="key close" type="button" aria-label="Закрыть" data-label="Close" autofocus><svg><use href="#close"/></svg></button>
+    </header>
+    <div class="collection">
+      <div class="scene" data-award="employee">
+        <h3 data-en="Employee of the Month">Сотрудник месяца</h3>
+        <p id="employee-status"></p>
+        <progress id="employee-meter" aria-labelledby="employee-status"></progress>
+      </div>
+      <ul class="items" id="award-list"></ul>
+    </div>
+  </dialog>
+  <dialog id="boosts" aria-labelledby="boosts-heading">
+    <header class="window-header">
+      <svg><use href="#bolt"/></svg><h2 id="boosts-heading" data-en="Boosts">Бусты</h2>
+      <button class="key close" type="button" aria-label="Закрыть" data-label="Close" autofocus><svg><use href="#close"/></svg></button>
+    </header>
+    <div class="effects">
+      <button class="item" id="dns" type="button">
+        <img src="/rknsim/art/dns.webp" width="40" height="40" alt="">
+        <span><b data-en="Break DNS">Сломать DNS</b><span class="detail" data-en="Clicks ×5 for 30 sec">Клики ×5 на 30 сек.</span><span class="condition"></span></span>
+        <span class="price"></span>
+      </button>
+      <button class="item" id="runet" type="button">
+        <img src="/rknsim/art/runet.webp" width="40" height="40" alt="">
+        <span><b data-en="Runet blackout">Уронить Рунет</b><span class="detail" data-en="Auto-bans ×3 for 5 min">Автобан ×3 на 5 мин.</span><span class="condition"></span></span>
+        <span class="price"></span>
+      </button>
+      <section class="protocol">
+        <h3><img src="/rknsim/art/protocol.webp" width="32" height="32" alt=""><span data-en="New VPN protocol">Новый протокол VPN</span></h3>
+        <p id="protocol-description"></p>
+        <button class="key" type="button" id="restart"></button>
+        <div id="restart-check" hidden>
+          <p data-en="Your score, upgrades, bases and boosts will reset. Achievements and the permanent bonus stay.">Счёт, улучшения, базы и бусты обнулятся. Достижения и постоянный бонус останутся.</p>
+          <div>
+            <button class="key" id="restart-cancel" type="button" data-en="Cancel">Отмена</button>
+            <button class="key" id="restart-confirm" type="button" data-en="Restart">Начать заново</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </dialog>
   <dialog id="settings" aria-labelledby="settings-heading">
     <header class="window-header">
       <svg><use href="#gear"/></svg><h2 id="settings-heading" data-en="Settings">Настройки</h2>
@@ -179,7 +233,7 @@
       <p id="save-state"></p>
       <button type="button" id="reset" data-en="Reset progress">Сбросить прогресс</button>
       <div id="confirmation" hidden>
-        <p data-en="Clear all bans, upgrades and bases?">Удалить все баны, улучшения и базы?</p>
+        <p data-en="Delete all progress, including achievements and permanent bonuses?">Удалить весь прогресс, включая достижения и постоянные бонусы?</p>
         <button type="button" id="cancel" data-en="Cancel">Отмена</button>
         <button type="button" id="confirm" data-en="Reset">Сбросить</button>
       </div>

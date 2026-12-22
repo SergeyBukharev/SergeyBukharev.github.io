@@ -141,3 +141,86 @@ test('even at full production four hours offline preserve the fractional balance
   assert.equal(g.tick(14_400_000), g.rate * 14_400);
   assert.equal(g.remainder, 999);
 });
+
+test('Employee of the Month is awarded exactly once at 100M, including old and idle games', () => {
+  const g = new Game({total: 99_999_999, balance: 0});
+  assert.ok(Array.isArray(g.awards));
+  assert.ok(!g.awards.includes('employee'));
+  g.ban();
+  assert.ok(g.awards.includes('employee'));
+  g.ban(true);
+  assert.equal(g.awards.filter(key => key === 'employee').length, 1);
+  assert.ok(new Game({total: 120_000_000}).awards.includes('employee'));
+  const idle = new Game({total: 99_999_900, levels: {server: 1}});
+  idle.tick(10_000);
+  assert.ok(idle.awards.includes('employee'));
+  assert.deepEqual(new Game(JSON.parse(JSON.stringify(idle))).awards, idle.awards);
+});
+
+test('temporary click and auto boosts can overlap and never extend on reactivation or restore', () => {
+  const g = new Game({total: 999, levels: {auto: 1}});
+  assert.equal(typeof g.startBoost, 'function');
+  assert.ok(!g.startBoost('dns'));
+  g.ban();
+  assert.ok(g.startBoost('dns'));
+  assert.equal(g.ban(true), 15);
+  assert.ok(!g.startBoost('runet'));
+  g.earn(500_000);
+  assert.ok(g.startBoost('runet'));
+  assert.ok(g.awards.includes('double'));
+  assert.equal(g.tick(29_500), 88);
+  assert.ok(!g.startBoost('dns'));
+  const restored = new Game(JSON.parse(JSON.stringify(g)));
+  assert.equal(restored.power, 5);
+  assert.equal(restored.tick(500), 2);
+  assert.equal(restored.power, 1);
+  assert.equal(restored.rate, 3);
+  assert.ok(!restored.startBoost('dns'));
+  assert.equal(restored.tick(270_500), 810);
+  assert.equal(restored.rate, 1);
+  assert.equal(restored.tick(500), 1);
+  assert.ok(!restored.startBoost('runet'));
+  assert.ok(restored.startBoost('dns'));
+  restored.tick(600_000);
+  assert.ok(restored.startBoost('runet'));
+  assert.ok(!restored.startBoost('unknown'));
+});
+
+test('an idle boost multiplies only its five minutes, including planetary production', () => {
+  const g = new Game({total: 12_000_000, levels: {mars: 1, auto: 1}});
+  assert.equal(typeof g.startBoost, 'function');
+  assert.ok(g.startBoost('runet'));
+  assert.equal(g.rate, 120003);
+  assert.equal(g.tick(14_400_000), 40001 * (14_400 + 600));
+  assert.equal(g.rate, 40001);
+  assert.ok(g.startBoost('runet'));
+  assert.equal(new Game({total: 500000}).startBoost('runet'), false);
+});
+
+test('protocol resets only the run, doubles permanent output once per goal and retains awards', () => {
+  const g = new Game({total: 99_999_999, balance: 1_000_000, levels: {power: 4, mars: 1, combo: 1}, hits: 4});
+  assert.equal(typeof g.restart, 'function');
+  assert.equal(g.restart(), false);
+  g.earn(1);
+  g.startBoost('dns');
+  assert.ok(g.restart());
+  assert.equal(g.total, 0);
+  assert.equal(g.balance, 0);
+  assert.equal(g.hits, 0);
+  assert.equal(g.rate, 0);
+  assert.ok(Object.values(g.levels).every(level => !level));
+  assert.ok(g.awards.includes('employee') && g.awards.includes('mars') && g.awards.includes('protocol'));
+  assert.equal(g.restart(), false);
+  assert.equal(g.ban(true), 12);
+  g.earn(100_000_000);
+  assert.ok(g.buy('auto') && g.buy('mars'));
+  assert.equal(g.rate, 80002);
+  assert.equal(g.restart(), false);
+  const restored = new Game(JSON.parse(JSON.stringify(g)));
+  assert.equal(restored.power, 2);
+  assert.equal(restored.rate, g.rate);
+  restored.earn(900_000_000);
+  assert.ok(restored.restart());
+  assert.equal(restored.ban(), 4);
+  assert.deepEqual(new Game().awards, []);
+});

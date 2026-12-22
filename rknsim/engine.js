@@ -1,5 +1,11 @@
-// Unless specified, the first price is also the lifetime milestone.
+// Unless specified, the first price is also the milestone for this run.
 export const MEGA_UNLOCK = 500_000;
+export const EMPLOYEE_GOAL = 100_000_000;
+const protocolGoals = [EMPLOYEE_GOAL, 1e9, 1e10, 1e11, 1e12, 1e13];
+export const boosts = {
+  dns: { unlock: 1000, multiplier: 5, duration: 30_000, cooldown: 120_000 },
+  runet: { unlock: MEGA_UNLOCK, multiplier: 3, duration: 300_000, cooldown: 600_000 }
+};
 export const upgrades = {
   power: {
     price: [10, 40, 120, 300, 900, 2500, 8000, 25000, 80000, 250000, 800000],
@@ -56,6 +62,18 @@ export const upgrades = {
 export const planets = Object.keys(upgrades).filter(key => upgrades[key].group === 'bases');
 export const milestone = key => upgrades[key].unlock ?? upgrades[key].price[0];
 
+const achievements = {
+  first: g => g.total >= 1,
+  auto: g => g.levels.auto > 0,
+  mega: g => g.total >= MEGA_UNLOCK,
+  double: g => g.activeMs('dns') && g.activeMs('runet'),
+  mars: g => g.levels.mars > 0,
+  employee: g => g.total >= EMPLOYEE_GOAL,
+  solar: g => planets.every(key => g.levels[key] > 0),
+  protocol: g => g.protocol > 0
+};
+export const awardKeys = Object.keys(achievements);
+
 const integer = (n, max = Number.MAX_SAFE_INTEGER) =>
   Number.isSafeInteger(n) && n >= 0 && n <= max ? n : 0;
 
@@ -69,6 +87,56 @@ export class Game {
     }
     this.hits = integer(saved?.hits, 4);
     this.remainder = integer(saved?.remainder, 999);
+    this.protocol = integer(saved?.protocol, protocolGoals.length);
+    this.pastBans = integer(saved?.pastBans);
+    // Each timer includes both the active effect and the subsequent cooldown.
+    this.timers = {};
+    for (const [key, boost] of Object.entries(boosts)) {
+      this.timers[key] = integer(saved?.timers?.[key], boost.duration + boost.cooldown);
+    }
+    this.awards = Array.isArray(saved?.awards)
+      ? [...new Set(saved.awards.filter(key => awardKeys.includes(key)))] : [];
+    this.collect();
+  }
+
+  collect() {
+    for (const key of awardKeys) {
+      if (!this.awards.includes(key) && achievements[key](this)) this.awards.push(key);
+    }
+  }
+
+  get permanent() {
+    return 2 ** this.protocol;
+  }
+
+  get nextProtocol() {
+    return protocolGoals[this.protocol] ?? null;
+  }
+
+  restart() {
+    if (!this.nextProtocol || this.total < this.nextProtocol) return false;
+    Object.assign(this, new Game({
+      protocol: this.protocol + 1,
+      pastBans: Math.min(this.pastBans + this.total, Number.MAX_SAFE_INTEGER),
+      awards: this.awards
+    }));
+    return true;
+  }
+
+  activeMs(key) {
+    return Math.max(0, this.timers[key] - boosts[key].cooldown);
+  }
+
+  canBoost(key) {
+    return Object.hasOwn(boosts, key) && this.total >= boosts[key].unlock &&
+      !this.timers[key] && (key !== 'runet' || this.rate > 0);
+  }
+
+  startBoost(key) {
+    if (!this.canBoost(key)) return false;
+    this.timers[key] = boosts[key].duration + boosts[key].cooldown;
+    this.collect();
+    return true;
   }
 
   effect(key) {
@@ -76,7 +144,8 @@ export class Game {
   }
 
   get clickMultiplier() {
-    return this.effect('satellite') * this.effect('turbo');
+    const factor = this.activeMs('dns') ? boosts.dns.multiplier : 1;
+    return this.effect('satellite') * this.effect('turbo') * this.permanent * factor;
   }
 
   get power() {
@@ -84,7 +153,8 @@ export class Game {
   }
 
   get autoMultiplier() {
-    return this.effect('satellite') * this.effect('network');
+    const factor = this.activeMs('runet') ? boosts.runet.multiplier : 1;
+    return this.effect('satellite') * this.effect('network') * this.permanent * factor;
   }
 
   get baseRate() {
@@ -117,6 +187,7 @@ export class Game {
     if (!this.canBuy(key)) return false;
     this.balance -= this.price(key);
     this.levels[key]++;
+    this.collect();
     return true;
   }
 
@@ -124,6 +195,7 @@ export class Game {
     const gained = Math.min(amount, Number.MAX_SAFE_INTEGER - this.total);
     this.total += gained;
     this.balance += gained;
+    if (gained) this.collect();
     return gained;
   }
 
@@ -136,11 +208,17 @@ export class Game {
   }
 
   tick(ms) {
-    // Rate × four hours in milliseconds can exceed the safe integer range.
     const elapsed = integer(ms);
-    const rate = this.rate;
-    const fraction = this.remainder + rate * (elapsed % 1000);
+    const boosted = Math.min(elapsed, this.activeMs('runet'));
+    const normalRate = boosted ? this.rate / boosts.runet.multiplier : this.rate;
+    // An offline interval can span expiry. Count only the overlap at the bonus rate.
+    const weighted = elapsed + boosted * (boosts.runet.multiplier - 1);
+    for (const key of Object.keys(boosts)) {
+      this.timers[key] = Math.max(0, this.timers[key] - elapsed);
+    }
+    // Rate × four hours in milliseconds can exceed the safe integer range.
+    const fraction = this.remainder + normalRate * (weighted % 1000);
     this.remainder = fraction % 1000;
-    return this.earn(rate * Math.floor(elapsed / 1000) + Math.floor(fraction / 1000));
+    return this.earn(normalRate * Math.floor(weighted / 1000) + Math.floor(fraction / 1000));
   }
 }
