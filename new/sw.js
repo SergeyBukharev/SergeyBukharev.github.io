@@ -2,7 +2,7 @@ importScripts('/new/offline.js');
 const cacheName = 'sb-portfolio-' + offline.version;
 const warm = new Map();
 const pages = new Set(offline.pages);
-const assets = /^\/new\/(?:media\/|fonts\/|(?:[a-z0-9-]+\/){0,2}[\w-]+\.(?:css|js|webp)$)/;
+const assets = /^\/(?:new\/(?:media\/|fonts\/|(?:[a-z0-9-]+\/){0,2}[\w-]+\.(?:css|js|webp)$)|rknsim\/(?:art\/)?[\w-]+\.(?:css|js|woff|webp)$)/;
 
 // Install the HTML, fonts, styles and scripts together. If an update is
 // interrupted, the previous worker can still serve a complete portfolio.

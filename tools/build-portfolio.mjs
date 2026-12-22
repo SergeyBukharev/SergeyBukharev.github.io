@@ -1,4 +1,4 @@
-// Run from the repository root after updating the portfolio under new/.
+// Run from the repository root after updating new/ or rknsim/.
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const read = path => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
@@ -9,8 +9,12 @@ const digest = value => createHash('sha256').update(value).digest('hex').slice(0
 const pages = ['/'];
 const core = new Set(), media = new Set();
 const snapshot = createHash('sha256');
-for (const path of readdirSync('new', { recursive: true }).filter(f => f.endsWith('index.html')).sort()) {
-  const file = 'new/' + path.replaceAll('\\', '/');
+const engine = digest(read('rknsim/engine.js'));
+write('rknsim/game.js', read('rknsim/game.js').replace(/\.\/engine\.js\?v=[a-f0-9]{8}/, './engine.js?v=' + engine));
+const files = readdirSync('new', { recursive: true }).filter(f => f.endsWith('index.html')).sort()
+  .map(f => 'new/' + f.replaceAll('\\', '/'));
+files.push('rknsim/index.html');
+for (const file of files) {
   const dir = '/' + file.slice(0,-10);
   const url = new URL(dir, 'https://portfolio.invalid');
   const html = read(file).replace(/((?:src|href)=")([^"]+\.(?:js|css))\?v=[a-f0-9]{8}"/g,
@@ -21,12 +25,16 @@ for (const path of readdirSync('new', { recursive: true }).filter(f => f.endsWit
   snapshot.update(html);
   for (const [,reference] of html.matchAll(/\b(?:src|poster|href)="([^"]+)"/g)) {
     const resource = new URL(reference,url);
-    if (resource.origin !== url.origin || !resource.pathname.startsWith('/new/')) continue;
+    if (resource.origin !== url.origin || !/^\/(?:new|rknsim)\//.test(resource.pathname)) continue;
     const key = resource.pathname + resource.search;
-    if (/\.(css|js|woff2)$/.test(resource.pathname)) core.add(key);
+    if (/\.(css|js|woff2?)$/.test(resource.pathname)) core.add(key);
     // Full resolution originals are fetched on demand. The gallery can use its inline preview offline.
     else if (/\.(svg|webp|png|mp4|webm)$/.test(resource.pathname) && (!resource.pathname.includes('/full/') || html.includes('src="' + reference + '"'))) media.add(key);
   }
+}
+// The portrait background and upgrade icons are chosen at runtime.
+for (const name of readdirSync('rknsim/art').sort()) {
+  if (name.endsWith('.webp') && name !== 'preview.webp') media.add('/rknsim/art/' + name);
 }
 for (const [,path] of read('new/fonts.css').matchAll(/url\("([^"]+.woff2)"\)/g)) core.add('/new/' + path);
 const atlas = read('new/avatars.js').match(/const version = '([^']+)'/)[1];

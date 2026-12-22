@@ -1,0 +1,403 @@
+import { Game, upgrades } from './engine.js?v=71c93b49';
+
+const $ = id => document.getElementById(id);
+const root = document.documentElement;
+const keys = Object.keys(upgrades);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const saveKey = 'rknsim.v1';
+const maxAway = 4 * 60 * 60 * 1000;
+const labels = {
+  power: ['Сила бана', 'Ban power'],
+  auto: ['Автобан', 'Auto-ban'],
+  combo: ['Комбо', 'Combo'],
+  server: ['Серверная', 'Server room'],
+  satellite: ['Спутник', 'Satellite']
+};
+const translations = [...document.querySelectorAll('[data-en], [data-label]')].map(el => {
+  const attr = el.hasAttribute('data-label') ? 'ariaLabel' : 'textContent';
+  return { el, attr, ru: el[attr], en: el.dataset.en || el.dataset.label };
+});
+const tr = (ru, en) => root.lang === 'en' ? en : ru;
+const fmt = n => n.toLocaleString(root.lang === 'en' ? 'en-US' : 'ru-RU');
+const compact = n => n < 100000 ? fmt(n) :
+  new Intl.NumberFormat(root.lang, {notation:'compact', maximumFractionDigits:1}).format(n);
+
+let storageOK = true;
+let previous;
+try { previous = JSON.parse(localStorage.getItem(saveKey)); } catch { /* Fresh session. */ }
+let game = new Game(previous?.game);
+let soundOn = previous?.sound !== false;
+let lastTick = Number.isSafeInteger(previous?.time) ? previous.time : Date.now();
+let lastSave = lastTick;
+let dirty = false;
+
+function save() {
+  try {
+    localStorage.setItem(saveKey, JSON.stringify({game, sound:soundOn, time:lastTick}));
+    lastSave = Date.now();
+    dirty = false;
+  } catch {
+    storageOK = false;
+  }
+}
+
+function advance() {
+  const now = Date.now();
+  const elapsed = Math.min(maxAway, Math.max(0, now - lastTick));
+  lastTick = now;
+  const gained = game.tick(elapsed);
+  if (gained > 0) dirty = true;
+  return gained;
+}
+
+// Short square-wave notes. Create the audio context only on a user's gesture.
+let context;
+function tone(notes) {
+  if (!soundOn) return;
+  try {
+    context ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (context.state === 'suspended') context.resume().catch(() => {});
+    for (const [i, freq] of notes.entries()) {
+      const osc = context.createOscillator();
+      const amp = context.createGain();
+      const t = context.currentTime + i * .054;
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(freq, t);
+      osc.frequency.exponentialRampToValueAtTime(freq * .96, t + .075);
+      amp.gain.setValueAtTime(0, t);
+      amp.gain.linearRampToValueAtTime(.025, t + .005);
+      amp.gain.exponentialRampToValueAtTime(.0001, t + .09);
+      osc.connect(amp).connect(context.destination);
+      osc.start(t);
+      osc.stop(t + .1);
+    }
+  } catch { /* Audio is optional. */ }
+}
+
+const shop = $('shop');
+const settings = $('settings');
+const ban = $('ban');
+const score = $('score');
+const boost = $('shift');
+const cap = ban.querySelector('.cap');
+const badge = $('open-shop').querySelector('.badge');
+const gains = document.querySelector('.gains');
+const meter = $('combo-meter');
+const rows = {};
+let keyboardShift = false;
+let pinnedShift = false;
+let touchShift = false;
+let lastTotal = game.total;
+let noteTimer;
+let shopTimer;
+let scoreAnim;
+let capAnim;
+const shifted = () => keyboardShift || pinnedShift || touchShift;
+
+function notice(message) {
+  clearTimeout(noteTimer);
+  $('notice').textContent = message;
+  noteTimer = setTimeout(() => { $('notice').textContent = ''; }, 2200);
+}
+function shopNote(text) {
+  clearTimeout(shopTimer);
+  $('shop-note').textContent = text || tr('Покупки не уменьшают общий счёт.', 'Buying upgrades keeps your total score.');
+  if (text) shopTimer = setTimeout(() => shopNote(), 2700);
+}
+
+for (const key of keys) {
+  const li = document.createElement('li');
+  const button = document.createElement('button');
+  button.className = 'item';
+  button.type = 'button';
+  button.dataset.upgrade = key;
+  button.innerHTML = '<img width="40" height="40" alt=""><span><b></b><span class="detail"></span></span>' +
+    '<span class="price"><svg aria-hidden="true"><use href="#lock"/></svg><span></span></span>';
+  button.querySelector('img').src = '/rknsim/art/' + key + '.webp';
+  button.addEventListener('click', () => purchase(key));
+  li.append(button);
+  $('items').append(li);
+  rows[key] = {
+    button,
+    title: button.querySelector('b'),
+    detail: button.querySelector('.detail'),
+    padlock: button.querySelector('svg'),
+    amount: button.querySelector('.price span')
+  };
+}
+
+function describe(key, level) {
+  const [current, next] = upgrades[key].effect.slice(level);
+  const change = next === undefined ? compact(current) : compact(current) + ' → ' + compact(next);
+  if (key === 'power') return change + tr(' за клик', ' per click');
+  if (key === 'combo') return tr('Каждый 5-й клик ', 'Every 5th click ') + '×' + (next ?? current);
+  if (key === 'satellite') return tr('Все баны ', 'All bans ') + '×' + change;
+  return change + tr(' в сек.', ' per sec');
+}
+
+function updateItems() {
+  $('balance').textContent = fmt(game.balance);
+  for (const key of keys) {
+    const {button,title,detail,padlock,amount} = rows[key];
+    const price = game.price(key);
+    const locked = !game.unlocked(key);
+    const ready = game.canBuy(key);
+    const threshold = upgrades[key].price[0];
+    title.textContent = tr(...labels[key]);
+    detail.textContent = locked
+      ? tr('Откроется при ', 'Unlocks at ') + fmt(threshold)
+      : describe(key, game.levels[key]);
+    button.classList.toggle('locked', locked);
+    button.classList.toggle('maxed', price === null);
+    button.setAttribute('aria-disabled', String(!ready));
+    padlock.style.display = locked ? '' : 'none';
+    amount.textContent = price === null ? tr('Макс.', 'Max') : compact(price);
+    const priceText = price === null ? amount.textContent :
+      tr('Цена ', 'Price ') + fmt(price) + (!ready && !locked ? tr(', не хватает ', ', need ') + fmt(price - game.balance) : '');
+    button.setAttribute('aria-label', [title.textContent, detail.textContent, priceText].join('. '));
+  }
+}
+
+function purchase(key) {
+  advance();
+  const price = game.price(key);
+  if (game.buy(key)) {
+    tone([523, 659, 784]);
+    shopNote(tr(...labels[key]) + tr(' · Уровень ', ' · Level ') + game.levels[key]);
+    if (!reduced.matches) rows[key].button.querySelector('img').animate(
+      [{ transform:'translateY(0)' }, { transform:'translateY(-6px)' }, { transform:'translateY(0)' }],
+      { duration:280, easing:'ease-out' });
+    save();
+  } else if (price !== null) {
+    const needed = !game.unlocked(key) ? price - game.total : price - game.balance;
+    shopNote(tr('Не хватает ещё ', 'Still needed · ') + fmt(needed));
+  } else {
+    shopNote(tr('Достигнут максимальный уровень.', 'Maximum level reached.'));
+  }
+  render();
+}
+
+function updateSettings() {
+  const label = soundOn ? tr('Выключить звук', 'Mute') : tr('Включить звук', 'Unmute');
+  $('sound').setAttribute('aria-label', label);
+  $('sound').title = label;
+  $('sound').querySelector('use').setAttribute('href', soundOn ? '#volume' : '#mute');
+  $('audio').textContent = soundOn ? tr('Вкл.', 'On') : tr('Выкл.', 'Off');
+  $('lang').textContent = tr('Русский', 'English');
+  $('save-state').textContent = storageOK
+    ? tr('Прогресс сохраняется на этом устройстве. Автобан работает до 4 часов в твоё отсутствие.',
+         'Progress is saved on this device. Automatic bans continue for up to 4 hours away.')
+    : tr('Сохранение отключено в браузере. Прогресс доступен только до закрытия страницы.',
+         'Storage is unavailable. Progress lasts until you close this page.');
+}
+
+function render() {
+  const next = keys.filter(key => lastTotal < upgrades[key].price[0] && game.unlocked(key)).at(-1);
+  if (next && !shop.open && !settings.open) {
+    notice(tr('Открыто улучшение «', 'Unlocked · ') + tr(...labels[next]) + tr('»', ''));
+  }
+  lastTotal = game.total;
+  const digits = String(game.total);
+  score.textContent = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  score.setAttribute('aria-label', fmt(game.total));
+  score.style.setProperty('--score-limit', 90 / digits.length + 'vw');
+  $('power').textContent = '+' + compact(game.power + (shifted() ? 10 : 0));
+  $('power').classList.toggle('boost', shifted());
+  $('rate').textContent = compact(game.rate);
+  boost.setAttribute('aria-pressed', String(shifted()));
+  badge.hidden = !keys.some(key => game.canBuy(key));
+  meter.hidden = !game.levels.combo;
+  if (!meter.hidden) {
+    for (const [i, cell] of [...meter.children].entries()) cell.classList.toggle('lit', i < game.hits);
+  }
+  if (shop.open) updateItems();
+  if (settings.open) $('lifetime').textContent = fmt(game.total);
+}
+
+function pop(parent, el, frames, duration) {
+  parent.append(el);
+  const anim = el.animate(frames, {duration, easing:'cubic-bezier(.18,.58,.32,1)'});
+  anim.onfinish = () => el.remove();
+}
+
+function feedback(value, special) {
+  if (reduced.matches || !cap.animate) return;
+  scoreAnim?.cancel();
+  scoreAnim = score.animate([{transform:'scale(1.08)'},{transform:'scale(1)'}], {duration:160,easing:'ease-out'});
+  capAnim?.cancel();
+  capAnim = cap.animate([{transform:'translateY(5.2%)'},{transform:'translateY(0)'}],
+    {duration:195, easing:'cubic-bezier(.18,1.7,.45,1)'});
+  if (gains.childElementCount > 55) return;
+  const x = 35 + Math.random() * 30;
+  const t = document.createElement('span');
+  t.className = special ? 'gain hot' : 'gain';
+  t.textContent = '+' + compact(value);
+  t.style.left = x + '%';
+  t.style.top = '22%';
+  pop(gains, t, [
+    {opacity:0,transform:'translate(-50%, 0) scale(.65)'},
+    {opacity:1,transform:'translate(-50%, -32px) scale(1.08)',offset:.2},
+    {opacity:1,offset:.6},
+    {opacity:0,transform:'translate(-50%, -96px) scale(.94)'}
+  ],610);
+  for (let i=0; i<5; i++) {
+    const spark = document.createElement('i');
+    const dir = i % 2 ? -1 : 1;
+    spark.style.left = 50 + dir * 24 + '%';
+    spark.style.top = 10 + Math.random() * 22 + '%';
+    const dx = dir * (20 + Math.random() * 44);
+    pop(gains, spark, [{opacity:1,transform:'translate(0,0)'}, {
+      opacity:0,transform:'translate(' + dx + 'px,-' + (8 + Math.random()*46) + 'px) scale(.4)'
+    }], 280 + Math.random()*140);
+  }
+}
+
+function hit(useShift) {
+  if (shop.open || settings.open) return;
+  advance();
+  const value = game.ban(useShift);
+  const combo = game.levels.combo > 0 && !game.hits;
+  dirty = true;
+  if (combo && !reduced.matches && meter.animate) {
+    meter.animate([{filter:'brightness(3)'},{filter:'brightness(1)'}], {duration:350});
+  }
+  tone(combo ? [659, 988] : [useShift ? 440 : 330]);
+  feedback(value, combo || useShift);
+  render();
+}
+
+// A short tap latches the on-screen Shift key. A two-finger hold works like a keyboard.
+let pressTime = 0;
+let usedShift = false;
+ban.addEventListener('pointerdown', () => {
+  capAnim?.cancel();
+  if (touchShift) usedShift = true;
+});
+ban.addEventListener('click', event => hit(event.shiftKey || shifted()));
+boost.addEventListener('pointerdown', event => {
+  if (event.button !== 0) return;
+  pressTime = performance.now();
+  usedShift = false;
+  touchShift = true;
+  boost.setPointerCapture(event.pointerId);
+  render();
+});
+boost.addEventListener('pointerup', () => {
+  touchShift = false;
+  render();
+});
+boost.addEventListener('pointercancel', () => {
+  touchShift = false;
+  usedShift = true;
+  render();
+});
+boost.addEventListener('click', event => {
+  if (!event.detail || (!usedShift && performance.now() - pressTime < 400)) pinnedShift = !pinnedShift;
+  render();
+});
+
+function toggleSound() {
+  soundOn = !soundOn;
+  tone([523, 659]);
+  updateSettings();
+  save();
+}
+$('sound').addEventListener('click', toggleSound);
+$('audio').addEventListener('click', toggleSound);
+$('lang').addEventListener('click', () => {
+  root.lang = root.lang === 'ru' ? 'en' : 'ru';
+  for (const {el, attr, ru, en} of translations) el[attr] = tr(ru, en);
+  try { localStorage.setItem('portfolio.language', root.lang); } catch { /* Session only. */ }
+  updateSettings();
+  shopNote();
+  render();
+});
+
+function toggleDialog(pane) {
+  if (pane.open) { pane.close(); return; }
+  if (shop.open || settings.open) return;
+  advance();
+  $('notice').textContent = '';
+  if (pane === settings) {
+    $('reset').hidden = false;
+    $('confirmation').hidden = true;
+    updateSettings();
+  } else shopNote();
+  pane.showModal();
+  pane.scrollTop = 0;
+  tone([392, 523]);
+  render();
+}
+$('open-shop').addEventListener('click', () => toggleDialog(shop));
+$('options').addEventListener('click', () => toggleDialog(settings));
+for (const pane of [shop, settings]) {
+  pane.querySelector('.close').addEventListener('click', () => pane.close());
+  pane.addEventListener('click', event => {
+    if (event.target !== pane) return;
+    const box = pane.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) pane.close();
+  });
+}
+$('reset').addEventListener('click', () => {
+  $('reset').hidden = true;
+  $('confirmation').hidden = false;
+  $('cancel').focus();
+});
+$('cancel').addEventListener('click', () => {
+  $('confirmation').hidden = true;
+  $('reset').hidden = false;
+  $('reset').focus();
+});
+$('confirm').addEventListener('click', () => {
+  game = new Game();
+  lastTick = Date.now();
+  pinnedShift = false;
+  settings.close();
+  save();
+  render();
+  notice(tr('Прогресс сброшен', 'Progress reset'));
+});
+
+document.addEventListener('keydown', event => {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.isComposing || event.repeat) return;
+  if (event.key === 'Shift') { keyboardShift = true; render(); return; }
+  if (event.code === 'KeyX' && (shop.open || settings.open)) {
+    (shop.open ? shop : settings).close();
+    return;
+  }
+  if (event.code === 'KeyE') { toggleDialog(shop); return; }
+  if (shop.open || settings.open) return;
+  if (event.code === 'KeyR') {
+    event.preventDefault();
+    hit(event.shiftKey || shifted());
+  }
+});
+document.addEventListener('keyup', event => {
+  if (event.key === 'Shift') { keyboardShift = event.shiftKey; render(); }
+});
+window.addEventListener('blur', () => {
+  touchShift = keyboardShift = false;
+  render();
+});
+
+function refresh() {
+  if (advance()) render();
+  if (dirty && Date.now() - lastSave >= 1000) save();
+}
+function pause() {
+  advance();
+  save();
+}
+document.addEventListener('visibilitychange', () => document.hidden ? pause() : refresh());
+window.addEventListener('pagehide', pause);
+window.addEventListener('pageshow', refresh);
+setInterval(() => { if (!document.hidden) refresh(); }, 200);
+
+document.querySelector('meta[name=theme-color]').content = '#2294ff';
+document.querySelector('meta[name=color-scheme]').content = 'only light';
+const idle = advance();
+save();
+updateSettings();
+render();
+if (idle) notice(tr('Пока тебя не было ', 'While away ') + '+' + compact(idle));
