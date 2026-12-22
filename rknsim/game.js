@@ -1,4 +1,4 @@
-import { Game, upgrades } from './engine.js?v=71c93b49';
+import { Game, upgrades, planets, milestone, MEGA_UNLOCK } from './engine.js?v=5d71fc74';
 
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
@@ -81,16 +81,25 @@ const labels = {
   auto: ['Автобан', 'Auto-ban'],
   combo: ['Комбо', 'Combo'],
   server: ['Серверная', 'Server room'],
-  satellite: ['Спутник', 'Satellite']
+  satellite: ['Спутник', 'Satellite'],
+  turbo: ['Турбоклик', 'Turbo click'],
+  network: ['Нейросеть', 'Neural net'],
+  pulse: ['Импульс', 'Pulse'],
+  mars: ['Марс', 'Mars'],
+  saturn: ['Сатурн', 'Saturn'],
+  neptune: ['Нептун', 'Neptune']
 };
 const translations = [...document.querySelectorAll('[data-en], [data-label]')].map(el => {
   const attr = el.hasAttribute('data-label') ? 'ariaLabel' : 'textContent';
   return { el, attr, ru: el[attr], en: el.dataset.en || el.dataset.label };
 });
 const tr = (ru, en) => root.lang === 'en' ? en : ru;
-const fmt = n => n.toLocaleString(root.lang === 'en' ? 'en-US' : 'ru-RU');
-const compact = n => n < 100000 ? fmt(n) :
-  new Intl.NumberFormat(root.lang, {notation:'compact', maximumFractionDigits:1}).format(n);
+const formats = Object.fromEntries(['ru','en'].map(lang => [lang, {
+  full: new Intl.NumberFormat(lang),
+  short: new Intl.NumberFormat(lang, {notation:'compact', maximumFractionDigits:1})
+}]));
+const fmt = n => formats[root.lang].full.format(n);
+const compact = n => n < 100000 ? fmt(n) : formats[root.lang].short.format(n);
 
 let storageOK = true;
 let previous;
@@ -148,12 +157,19 @@ const shop = $('shop');
 const settings = $('settings');
 const ban = $('ban');
 const score = $('score');
+const rates = document.querySelector('.rates');
 const boost = $('shift');
 const cap = ban.querySelector('.cap');
 const badge = $('open-shop').querySelector('.badge');
 const gains = document.querySelector('.gains');
 const meter = $('combo-meter');
 const rows = {};
+const tabs = [...shop.querySelectorAll('[role="tab"]')];
+const shelves = shop.querySelector('.shelves');
+const groupOf = key => upgrades[key].group || 'basic';
+const mega = keys.filter(key => groupOf(key) === 'mega');
+const megaLevels = mega.reduce((sum, key) => sum + upgrades[key].price.length, 0);
+let activeGroup = 'basic';
 let keyboardShift = false;
 let pinnedShift = false;
 let touchShift = false;
@@ -169,10 +185,47 @@ function notice(message) {
   $('notice').textContent = message;
   noteTimer = setTimeout(() => { $('notice').textContent = ''; }, 2200);
 }
+function goal() {
+  if (game.total < MEGA_UNLOCK) {
+    return tr('Мегаулучшения при ', 'Mega upgrades at ') + fmt(MEGA_UNLOCK) + tr(' банов', ' bans');
+  }
+  const next = planets.find(key => !game.unlocked(key));
+  if (next) return tr('Следующая база · ', 'Next base · ') + tr(...labels[next]) + ' · ' +
+    compact(milestone(next)) + tr(' банов', ' bans');
+  return keys.every(key => game.price(key) === null)
+    ? tr('Все улучшения на максимуме!', 'All upgrades maxed out!')
+    : tr('Покупки не уменьшают общий счёт.', 'Buying upgrades keeps your total score.');
+}
+
 function shopNote(text) {
   clearTimeout(shopTimer);
-  $('shop-note').textContent = text || tr('Покупки не уменьшают общий счёт.', 'Buying upgrades keeps your total score.');
+  $('shop-note').textContent = text || goal();
   if (text) shopTimer = setTimeout(() => shopNote(), 2700);
+}
+
+function selectTab(tab) {
+  activeGroup = tab.getAttribute('aria-controls');
+  for (const item of tabs) {
+    const active = item === tab;
+    item.setAttribute('aria-selected', String(active));
+    item.tabIndex = active ? 0 : -1;
+    $(item.getAttribute('aria-controls')).hidden = !active;
+  }
+  shelves.scrollTop = 0;
+  shopNote();
+  updateItems();
+}
+
+for (const [i, tab] of tabs.entries()) {
+  tab.addEventListener('click', () => selectTab(tab));
+  tab.addEventListener('keydown', event => {
+    const next = {ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1}[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    const target = tabs[(next + tabs.length) % tabs.length];
+    selectTab(target);
+    target.focus({preventScroll:true});
+  });
 }
 
 for (const key of keys) {
@@ -186,7 +239,7 @@ for (const key of keys) {
   button.querySelector('img').src = '/rknsim/art/' + key + '.webp';
   button.addEventListener('click', () => purchase(key));
   li.append(button);
-  $('items').append(li);
+  $(groupOf(key)).querySelector('.items').append(li);
   rows[key] = {
     button,
     title: button.querySelector('b'),
@@ -198,32 +251,66 @@ for (const key of keys) {
 
 function describe(key, level) {
   const [current, next] = upgrades[key].effect.slice(level);
-  const change = next === undefined ? compact(current) : compact(current) + ' → ' + compact(next);
-  if (key === 'power') return change + tr(' за клик', ' per click');
+  const change = (factor = 1, prefix = '') => prefix + compact(current * factor) +
+    (next === undefined ? '' : ' → ' + prefix + compact(next * factor));
+  if (key === 'power') return change(game.clickMultiplier) + tr(' за клик', ' per click');
   if (key === 'combo') return tr('Каждый 5-й клик ', 'Every 5th click ') + '×' + (next ?? current);
-  if (key === 'satellite') return tr('Все баны ', 'All bans ') + '×' + change;
-  return change + tr(' в сек.', ' per sec');
+  if (key === 'satellite') return tr('Все баны ', 'All bans ') + change(1, '×');
+  if (key === 'turbo') return tr('Сила клика ', 'Click power ') + change(1, '×');
+  if (key === 'network') return tr('Автобан и базы ', 'Auto + bases ') + change(1, '×');
+  if (key === 'pulse') return tr('Каждый 5-й клик +', 'Every 5th click adds ') +
+    (next ?? current) + tr(' сек. автобана', 's of auto-bans');
+  if (groupOf(key) === 'bases' && !level) return '+' + compact(next * game.autoMultiplier) + tr(' в сек.', ' per sec');
+  return change(game.autoMultiplier) + tr(' в сек.', ' per sec');
+}
+
+function updateScene() {
+  if (activeGroup === 'mega') {
+    const unlocked = game.total >= MEGA_UNLOCK;
+    const current = unlocked ? mega.reduce((sum, key) => sum + game.levels[key], 0) : game.total;
+    const target = unlocked ? megaLevels : MEGA_UNLOCK;
+    $('mega-status').textContent = (unlocked ? tr('Уровни ', 'Levels ') : '') + fmt(current) + ' / ' + fmt(target);
+    $('mega-progress').max = target;
+    $('mega-progress').value = current;
+  }
+  if (activeGroup === 'bases') {
+    const built = planets.filter(key => game.levels[key]).length;
+    $('base-count').textContent = built + ' / ' + planets.length;
+    $('base-rate').textContent = '+' + compact(game.baseRate) + tr(' в сек.', ' per sec');
+    $('base-progress').max = planets.length;
+    $('base-progress').value = built;
+  }
 }
 
 function updateItems() {
   $('balance').textContent = fmt(game.balance);
+  updateScene();
+  const available = new Set(keys.filter(key => game.canBuy(key)).map(groupOf));
+  for (const tab of tabs) tab.classList.toggle('ready', available.has(tab.getAttribute('aria-controls')));
   for (const key of keys) {
+    const group = groupOf(key);
+    if (group !== activeGroup) continue;
     const {button,title,detail,padlock,amount} = rows[key];
     const price = game.price(key);
     const locked = !game.unlocked(key);
     const ready = game.canBuy(key);
-    const threshold = upgrades[key].price[0];
-    title.textContent = tr(...labels[key]);
-    detail.textContent = locked
-      ? tr('Откроется при ', 'Unlocks at ') + fmt(threshold)
-      : describe(key, game.levels[key]);
+    const level = game.levels[key];
+    const state = [root.lang, level, locked, ready, game.autoMultiplier, game.clickMultiplier].join('/');
+    const priceText = price === null ? tr('Макс.', 'Max') : tr('Цена ', 'Price ') + fmt(price) +
+      (locked ? tr(', доступно при ', ', unlocks at ') + fmt(milestone(key)) :
+        ready ? '' : tr(', не хватает ', ', need ') + fmt(price - game.balance));
+    if (rows[key].state === state && rows[key].priceText === priceText) continue;
+    rows[key].state = state;
+    rows[key].priceText = priceText;
+    title.textContent = tr(...labels[key]) + (level && group !== 'basic' ? ' · ' + level + '/' + upgrades[key].price.length : '');
+    detail.textContent = locked && group !== 'mega'
+      ? tr('Откроется при ', 'Unlocks at ') + compact(milestone(key))
+      : describe(key, level);
     button.classList.toggle('locked', locked);
     button.classList.toggle('maxed', price === null);
     button.setAttribute('aria-disabled', String(!ready));
     padlock.style.display = locked ? '' : 'none';
     amount.textContent = price === null ? tr('Макс.', 'Max') : compact(price);
-    const priceText = price === null ? amount.textContent :
-      tr('Цена ', 'Price ') + fmt(price) + (!ready && !locked ? tr(', не хватает ', ', need ') + fmt(price - game.balance) : '');
     button.setAttribute('aria-label', [title.textContent, detail.textContent, priceText].join('. '));
   }
 }
@@ -232,15 +319,18 @@ function purchase(key) {
   advance();
   const price = game.price(key);
   if (game.buy(key)) {
-    tone([523, 659, 784]);
-    shopNote(tr(...labels[key]) + tr(' · Уровень ', ' · Level ') + game.levels[key]);
+    const built = groupOf(key) === 'bases' && game.levels[key] === 1;
+    tone(built ? [392, 523, 659, 784, 1047] : [523, 659, 784]);
+    shopNote(tr(...labels[key]) + (built ? tr(' · База построена!', ' · Base built!') :
+      tr(' · Уровень ', ' · Level ') + game.levels[key]));
     if (!reduced.matches) rows[key].button.querySelector('img').animate(
       [{ transform:'translateY(0)' }, { transform:'translateY(-6px)' }, { transform:'translateY(0)' }],
       { duration:280, easing:'ease-out' });
     save();
   } else if (price !== null) {
-    const needed = !game.unlocked(key) ? price - game.total : price - game.balance;
-    shopNote(tr('Не хватает ещё ', 'Still needed · ') + fmt(needed));
+    shopNote(game.unlocked(key)
+      ? tr('Для покупки не хватает ', 'Still needed to buy · ') + fmt(price - game.balance)
+      : tr('До открытия осталось ', 'Still needed to unlock · ') + fmt(milestone(key) - game.total));
   } else {
     shopNote(tr('Достигнут максимальный уровень.', 'Maximum level reached.'));
   }
@@ -262,9 +352,13 @@ function updateSettings() {
 }
 
 function render() {
-  const next = keys.filter(key => lastTotal < upgrades[key].price[0] && game.unlocked(key)).at(-1);
-  if (next && !shop.open && !settings.open) {
-    notice(tr('Открыто улучшение «', 'Unlocked · ') + tr(...labels[next]) + tr('»', ''));
+  const next = keys.filter(key => lastTotal < milestone(key) && game.unlocked(key)).at(-1);
+  if (next && !settings.open) {
+    const message = groupOf(next) === 'mega' ? tr('Мегаулучшения открыты!', 'Mega upgrades unlocked!') :
+      groupOf(next) === 'bases' ? tr('Доступна база · ', 'Base unlocked · ') + tr(...labels[next]) :
+      tr('Открыто улучшение «', 'Unlocked · ') + tr(...labels[next]) + tr('»', '');
+    if (shop.open) shopNote(message);
+    else notice(message);
   }
   lastTotal = game.total;
   const digits = String(game.total);
@@ -274,9 +368,10 @@ function render() {
   $('power').textContent = '+' + compact(game.power + (shifted() ? 10 : 0));
   $('power').classList.toggle('boost', shifted());
   $('rate').textContent = compact(game.rate);
+  rates.classList.toggle('large', game.power >= 1000 || game.rate >= 1000);
   boost.setAttribute('aria-pressed', String(shifted()));
   badge.hidden = !keys.some(key => game.canBuy(key));
-  meter.hidden = !game.levels.combo;
+  meter.hidden = !game.tracksHits;
   if (!meter.hidden) {
     for (const [i, cell] of [...meter.children].entries()) cell.classList.toggle('lit', i < game.hits);
   }
@@ -326,7 +421,7 @@ function hit(useShift) {
   if (shop.open || settings.open) return;
   advance();
   const value = game.ban(useShift);
-  const combo = game.levels.combo > 0 && !game.hits;
+  const combo = game.tracksHits && !game.hits;
   dirty = true;
   if (combo && !reduced.matches && meter.animate) {
     meter.animate([{filter:'brightness(3)'},{filter:'brightness(1)'}], {duration:350});
@@ -392,7 +487,10 @@ function toggleDialog(pane) {
     $('reset').hidden = false;
     $('confirmation').hidden = true;
     updateSettings();
-  } else shopNote();
+  } else {
+    shelves.scrollTop = 0;
+    shopNote();
+  }
   pane.showModal();
   pane.scrollTop = 0;
   tone([392, 523]);
@@ -421,6 +519,7 @@ $('cancel').addEventListener('click', () => {
 });
 $('confirm').addEventListener('click', () => {
   game = new Game();
+  selectTab(tabs[0]);
   lastTick = Date.now();
   pinnedShift = false;
   settings.close();
