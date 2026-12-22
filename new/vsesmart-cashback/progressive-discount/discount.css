@@ -8839,20 +8839,14 @@ body#top {
 }
 #casePage .intro h1,
 #casePage main h2,
-#casePage main .round-copy h3,
-#casePage .zoom-copy h3,
-.token-note h3 {
-  font-family: var(--font-heading);
+#casePage main h3 {
+  font: 500 var(--type-heading)/var(--type-leading) var(--font-heading);
   color: var(--color-title);
-  font-weight: 500;
-  letter-spacing: -0.045em;
-  line-height: 1.16;
+  letter-spacing: var(--type-tracking);
 }
-#casePage .intro h1 {
-  font-size: clamp(30px, 4.35vw, 51px);
-  margin: 24px 0 20px;
-  letter-spacing: -0.059em;
-}
+#casePage main h3 { font-size: var(--type-title); }
+#casePage .intro h1 { margin: 24px 0 20px; }
+#casePage .intro h1 br { display: none; }
 #casePage .intro h1 span {
   color: var(--blue);
 }
@@ -8882,17 +8876,7 @@ body#top {
   letter-spacing: normal;
   margin: 0 0 0 var(--space-heading-gap);
 }
-#casePage main h2 {
-  font-size: clamp(26px, 3.2vw, 38px);
-  max-width: 100%;
-}
-#casePage main .round-copy h3,
-#casePage main .zoom-copy h3,
-.token-note h3 {
-  font-size: var(--type-title);
-  letter-spacing: var(--type-tracking);
-  line-height: 1.4;
-}
+#casePage main h2 { max-width: 100%; }
 #casePage section {
   padding: 48px 0;
 }
@@ -9376,9 +9360,6 @@ body#top {
 #casePage main {
   padding: 0 3.5%;
 }
-#casePage .intro h1 {
-  font-size: 4.1vw;
-}
 #casePage .editorial,
 .token-explainer {
   gap: 20px;
@@ -9398,15 +9379,7 @@ body#top {
 #casePage .intro {
   padding: 0;
 }
-#casePage .intro h1 {
-  font-size: clamp(23px, 6.6vw, 32px);
-  letter-spacing: -0.7px;
-  line-height: 1.22;
-  margin: 12px 0;
-}
-#casePage .intro h1 br {
-  display: none;
-}
+#casePage .intro h1 { margin: 12px 0; }
 #casePage .intro p {
   max-width: 480px;
 }

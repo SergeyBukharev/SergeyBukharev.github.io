@@ -201,8 +201,7 @@
     function updateText() {
       // When copying is blocked, the address remains available to select.
       const en = root.lang === 'en';
-      status.textContent = copied === null ? (en ? 'Copying…' : 'Копирую…') :
-        copied ? (en ? 'Email copied' : 'Почта скопирована') : address;
+      status.textContent = copied ? (en ? 'Email copied' : 'Почта скопирована') : address;
       toast.querySelector('svg').style.display = copied ? '' : 'none';
     }
 
@@ -210,9 +209,20 @@
       if (modifiedClick(event)) return;
       event.preventDefault();
       const id = ++request;
-      const result = copy();
-      copied = null;
+      // Android browsers may show a system clipboard overlay. Wait for the
+      // outcome before painting anything, so there is no second toast or flash.
+      const nativeFeedback = navigator.userAgentData?.platform === 'Android' ||
+        /Android/i.test(navigator.userAgent);
       clearTimeout(timer);
+      const success = await copy();
+      if (id !== request) return;
+      if (success && nativeFeedback) {
+        animation?.cancel();
+        toast.hidden = true;
+        status.textContent = '';
+        return;
+      }
+      copied = success;
       const entering = toast.hidden;
       animation?.cancel();
       toast.hidden = false;
@@ -223,10 +233,6 @@
           { opacity: 1, transform: 'translateX(-50%)' }
         ], { duration: 320, easing: 'cubic-bezier(.16,1,.3,1)' });
       }
-      const success = await result;
-      if (id !== request) return;
-      copied = success;
-      updateText();
       schedule();
     });
     addEventListener('pagehide', () => {
@@ -689,7 +695,13 @@
     let sw;
     try { sw = navigator.serviceWorker; } catch { /* Use native prefetch hints. */ }
     if (sw && self === top) {
-      sw.register('/new/sw.js', { scope: '/new/', updateViaCache: 'none' }).catch(() => {});
+      sw.register('/sw.js', { scope: '/', updateViaCache: 'none' }).then(async registration => {
+        // Retire the previous, narrower scope only once the new one is active.
+        if (!registration.active) return;
+        const previous = await sw.getRegistration('/new/');
+        if (previous?.scope === location.origin + '/new/' &&
+            previous.active?.scriptURL === location.origin + '/new/sw.js') await previous.unregister();
+      }).catch(() => {});
     }
     const links = [...document.querySelectorAll('a.featured, .other a, a.next, #discount-link')];
     if (!links.length) return;

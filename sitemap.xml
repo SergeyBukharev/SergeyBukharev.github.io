@@ -3,6 +3,48 @@
   <url>
     <loc>https://sergeybukharev.github.io/</loc>
     <image:image>
+      <image:loc>https://sergeybukharev.github.io/new/media/avatars/01.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sergeybukharev.github.io/new/media/cashback.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sergeybukharev.github.io/new/media/svyaznoy.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sergeybukharev.github.io/new/media/tyter.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sergeybukharev.github.io/new/media/checkout.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sergeybukharev.github.io/new/media/system.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sergeybukharev.github.io/new/media/vsetak.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sergeybukharev.github.io/new/media/oiia.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sergeybukharev.github.io/new/media/expedition.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sergeybukharev.github.io/new/media/math.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sergeybukharev.github.io/new/media/web.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sergeybukharev.github.io/new/media/golos.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://sergeybukharev.github.io/new/media/mojito.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://sergeybukharev.github.io/archive/</loc>
+    <image:image>
       <image:loc>https://sergeybukharev.github.io/images/5c0a6ce5484e944d7629bca83dec46a4178848c8_public.webp</image:loc>
     </image:image>
     <image:image>
@@ -70,48 +112,6 @@
     </image:image>
     <image:image>
       <image:loc>https://sergeybukharev.github.io/images/593013ce04d34b64b3a1d87ed9f434e82403cf41_h_2538.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://sergeybukharev.github.io/new/</loc>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/avatars/01.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/cashback.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/svyaznoy.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/tyter.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/checkout.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/system.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/vsetak.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/oiia.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/expedition.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/math.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/web.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/golos.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/mojito.webp</image:loc>
     </image:image>
   </url>
   <url>

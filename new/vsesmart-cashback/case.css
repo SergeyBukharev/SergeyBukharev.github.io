@@ -10,7 +10,8 @@ body { --section-gap: 40px; }
   .project :is(.case-controls, .settings) .control:hover, .project #contents .close:hover { background: #2444be; }
 }
 .case > header { margin-top: 16px; gap: 20px; }
-h1, .case > section > h2 { font-size: 1.25rem; line-height: 1.2; }
+#hypotheses > h2 { font-size: 24px; }
+#design > h2, #results > h2 { font-size: 18px; }
 .case > section > * + * { margin-top: 12px; }
 .case > section > figure:not(:first-child),
 .case > section > figure + * { margin-top: 16px; }
@@ -23,7 +24,7 @@ figcaption { margin-top: 4px; font-size: .75rem; color: var(--secondary); }
   border-radius: 12px;
   padding: 16px 20px;
 }
-.method h3 { font-size: 1.125rem; line-height: 1.2; }
+.method h3 { line-height: 1.1; }
 .method li { margin-top: 16px; line-height: 1.25; color: var(--accent); }
 .stats strong {
   display: block;
@@ -70,7 +71,6 @@ figcaption { margin-top: 4px; font-size: .75rem; color: var(--secondary); }
 }
 .slides article[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
 .examples h3 {
-  font-size: 1.125rem;
   line-height: max(24px, 1.25em);
   line-height: round(up, max(24px, 1.16em), 4px);
   min-height: 48px;

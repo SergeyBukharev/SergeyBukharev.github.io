@@ -266,9 +266,17 @@
     const waiting = requestAnimationFrame(() => {
       if (token === revision && !press?.cycling) buttons.forEach(button => draw(button, index));
     });
-    const asset = await pending;
+    let asset = await pending;
     cancelAnimationFrame(waiting);
     if (token !== revision) return;
+    // Offline, use the same small portrait atlas as the long-press animation.
+    if (!asset && ready) {
+      const canvas = draw(buttons[0], index);
+      asset = new Image(112, 192);
+      asset.src = canvas.toDataURL();
+      asset.draggable = false;
+      asset.classList.toggle('framed', frame(index) === greenPortrait);
+    }
     if (!asset) {
       requested = shown;
       clearPreviews();

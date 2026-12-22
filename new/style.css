@@ -55,13 +55,14 @@ main {
   margin-inline: auto;
   overflow-wrap: anywhere;
 }
-h1, h2, .job h4, .next {
-  font-size: 1.125rem;
+h1, h2, h3, .job h4, .next {
+  font-size: 18px;
   font-weight: 500;
-  line-height: 1.3334;
+  line-height: 24px;
   text-wrap: balance;
 }
-h3 { font-size: inherit; font-weight: 500; line-height: inherit; text-wrap: balance; }
+h1, .case > section > h2 { font-size: 20px; }
+.job h3 { font-size: 16px; }
 h1, h2, h3, h4 { letter-spacing: -.5px; }
 p, li, figcaption {
   text-align: left;

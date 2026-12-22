@@ -1,24 +1,40 @@
-// This worker controls only the static portfolio under /new/.
-const cacheName = 'sb-portfolio-v1';
+importScripts('/new/offline.js');
+const cacheName = 'sb-portfolio-' + offline.version;
 const warm = new Map();
-const pages = /^\/new\/(?:[a-z0-9-]+\/){0,2}$/;
+const pages = new Set(offline.pages);
 const assets = /^\/new\/(?:media\/|fonts\/|(?:[a-z0-9-]+\/){0,2}[\w-]+\.(?:css|js|webp)$)/;
 
-self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
-self.addEventListener('activate', event => {
-  event.waitUntil((async () => {
-    for (const name of await caches.keys()) {
-      if (name.startsWith('sb-portfolio-') && name !== cacheName) await caches.delete(name);
+// Install the HTML, fonts, styles and scripts together. If an update is
+// interrupted, the previous worker can still serve a complete portfolio.
+self.addEventListener('install', event => event.waitUntil((async () => {
+  const cache = await caches.open(cacheName);
+  const files = [...offline.pages, ...offline.core];
+  await cache.addAll(files.map(url => new Request(url, { cache: 'no-cache', priority: 'low' })));
+  await self.skipWaiting();
+})()));
+
+async function saveMedia(cache) {
+  if (self.navigator.connection?.saveData) return;
+  const queue = [...offline.media];
+  async function next() {
+    while (queue.length) {
+      const url = queue.shift();
+      try {
+        if (!await cache.match(url)) await cache.add(new Request(url, { priority: 'low' }));
+      } catch { /* A missing image must not block the other cases. */ }
     }
-    await self.clients.claim();
-    // The first page may already have loaded the shared fonts before activation.
-    const cache = await caches.open(cacheName);
-    await Promise.allSettled(['sans-latin', 'sans-cyrillic', 'latin-500', 'cyrillic-500'].map(async name => {
-      const request = new Request('/new/fonts/' + name + '.woff2', { cache: 'force-cache' });
-      if (!await cache.match(request)) await cache.add(request);
-    }));
-  })());
-});
+  }
+  await Promise.all([next(), next(), next()]);
+}
+
+self.addEventListener('activate', event => event.waitUntil((async () => {
+  await self.clients.claim();
+  const cache = await caches.open(cacheName);
+  await saveMedia(cache);
+  for (const name of await caches.keys()) {
+    if (name.startsWith('sb-portfolio-') && name !== cacheName) await caches.delete(name);
+  }
+})()));
 
 function store(cache, request, response) {
   if (response.status !== 200 || response.redirected || response.type !== 'basic' ||
@@ -31,7 +47,7 @@ function store(cache, request, response) {
 self.addEventListener('message', event => {
   if (event.data?.type !== 'prefetch' || !event.data.url) return;
   const url = new URL(event.data.url, self.location.origin);
-  if (url.origin !== self.location.origin || !pages.test(url.pathname) || url.search) return;
+  if (url.origin !== self.location.origin || !pages.has(url.pathname) || url.search) return;
   const key = url.href;
   if (Date.now() - warm.get(key)?.time < 45000) return;
   const task = (async () => {
@@ -58,7 +74,8 @@ async function serve(event, page) {
       if (response) return response;
     }
   }
-  const cached = await cache.match(request);
+  const key = page ? new URL(request.url).pathname : request;
+  const cached = await cache.match(key);
   if (!page && cached) {
     const age = Date.now() - Date.parse(cached.headers.get('Date'));
     if (age > 86400000) {
@@ -68,9 +85,11 @@ async function serve(event, page) {
     return cached;
   }
   try {
-    const response = await fetch(request, page ? { cache: 'no-cache' } : {});
+    const options = page ? { cache: 'no-cache' } : {};
+    if (page && cached && AbortSignal.timeout) options.signal = AbortSignal.timeout(4000);
+    const response = await fetch(request, options);
     if (response.status >= 500 && cached) return cached;
-    event.waitUntil(store(cache, request, response));
+    event.waitUntil(store(cache, key, response));
     return response;
   } catch (error) {
     if (cached) return cached;
@@ -78,14 +97,45 @@ async function serve(event, page) {
   }
 }
 
+// HTML media elements use byte ranges, even for small local videos on iOS.
+async function partial(request) {
+  const range = /^bytes=(\d+)-(\d*)$/.exec(request.headers.get('Range'));
+  if (!range) return fetch(request);
+  const cache = await caches.open(cacheName);
+  const cached = await cache.match(request.url);
+  if (!cached) return fetch(request);
+  const blob = await cached.blob();
+  const start = Number(range[1]);
+  const end = range[2] ? Math.min(Number(range[2]), blob.size - 1) : blob.size - 1;
+  if (start > end) return new Response(null, {
+    status: 416, headers: { 'Content-Range': 'bytes */' + blob.size }
+  });
+  return new Response(blob.slice(start, end + 1), {
+    status: 206, headers: {
+      'Content-Type': blob.type, 'Accept-Ranges': 'bytes',
+      'Content-Length': String(end - start + 1),
+      'Content-Range': 'bytes ' + start + '-' + end + '/' + blob.size
+    }
+  });
+}
+
 self.addEventListener('fetch', event => {
   const request = event.request;
-  if (request.method !== 'GET' || request.headers.has('Range')) return;
+  if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  const page = request.mode === 'navigate' && pages.test(url.pathname) && !url.search;
-  const asset = assets.test(url.pathname) && ['image', 'style', 'script', 'font'].includes(request.destination);
+  if (request.mode === 'navigate' && pages.has(url.pathname + '/')) {
+    url.pathname += '/';
+    event.respondWith(Response.redirect(url, 301));
+    return;
+  }
+  const page = request.mode === 'navigate' && pages.has(url.pathname);
+  const asset = assets.test(url.pathname) && ['image','style','script','font','audio','video'].includes(request.destination);
+  if (request.headers.has('Range') && offline.media.includes(url.pathname + url.search)) {
+    event.respondWith(partial(request));
+    return;
+  }
   if (!page && !asset) return;
-  if (url.search && !/^\?v=[a-f0-9]{8}$/.test(url.search)) return;
+  if (asset && url.search && !/^\?v=[a-f0-9]{8}$/.test(url.search)) return;
   event.respondWith(serve(event, page));
 });

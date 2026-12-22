@@ -2,6 +2,7 @@
   var EMAIL = 'mrbuha@ya.ru';
 
   function showToast(msg) {
+    if (/Android/i.test(navigator.userAgent) || navigator.userAgentData?.platform === 'Android') return;
     var t = document.createElement('div');
     t.textContent = msg;
     Object.assign(t.style, {
