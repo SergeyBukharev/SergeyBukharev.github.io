@@ -772,16 +772,11 @@ body:has(dialog[open]) { overflow: hidden; }
   background-image: linear-gradient(90deg, #201456 28%, transparent 65%), url(art/megawatt.webp);
   background-size: 100% 100%, auto 100%;
 }
-#mega .item { min-height: calc(var(--row) - 12px); padding-block: 4px; }
-#mega .item[data-upgrade="squads"] {
-  min-height: calc(var(--row) + 8px);
-  grid-template-columns: 80px minmax(0, 1fr) auto;
-}
+#mega .item { min-height: calc(var(--row) - 8px); padding-block: 4px; }
 .item[data-upgrade="squads"] img {
   image-rendering: auto;
   -webkit-user-drag: none;
 }
-.item[data-upgrade="squads"] b { text-wrap: balance; }
 #radio-time:not(:empty) {
   display: block;
   color: #1550bb;
@@ -811,7 +806,6 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 450px), (max-height: 730px) {
   #mega .item b { line-height: 18px; }
   #mega .detail { line-height: 16px; margin-top: 2px; }
-  #mega .item[data-upgrade="squads"] { grid-template-columns: 66px minmax(0, 1fr) auto; }
   #mega .scene { height: var(--row); }
 }
 @media (max-width: 360px), (max-height: 620px) {
@@ -819,7 +813,6 @@ body:has(dialog[open]) { overflow: hidden; }
   #mega .scene h3 { font-size: 16px; }
   #mega .scene p { font-size: 12px; }
   #mega .scene progress { height: 8px; }
-  #mega .item[data-upgrade="squads"] { grid-template-columns: 54px minmax(0, 1fr) auto; }
   #mega .item { padding-block: 2px; }
   #radio-time:not(:empty) { font-size: 12px; }
 }
