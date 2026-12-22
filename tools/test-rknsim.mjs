@@ -50,8 +50,8 @@ test('automatic bans accrue by elapsed time, with partial seconds preserved', ()
 });
 
 test('each tier has a price, meaningful progression, a cap and a restorable state', () => {
-  const g = new Game({total: 1e13, balance: 1e13});
   for (const key of Object.keys(upgrades)) {
+    const g = new Game({total: 1e13, balance: 1e13});
     let count = 0, last = 0;
     while (g.price(key) !== null) {
       const price = g.price(key);
@@ -62,9 +62,9 @@ test('each tier has a price, meaningful progression, a cap and a restorable stat
     }
     assert.ok(count > 0);
     assert.equal(g.buy(key), false);
+    const restored = new Game(JSON.parse(JSON.stringify(g)));
+    assert.deepEqual(restored, g);
   }
-  const restored = new Game(JSON.parse(JSON.stringify(g)));
-  assert.deepEqual(restored, g);
 });
 
 test('invalid saved data cannot poison fresh progress', () => {
@@ -77,7 +77,7 @@ test('invalid saved data cannot poison fresh progress', () => {
 
 test('all mega upgrades unlock at 500,000 lifetime bans and stay unlocked after spending', () => {
   const g = new Game({total: 499999, balance: 499999});
-  const keys = ['turbo', 'network', 'pulse'];
+  const keys = ['turbo', 'network', 'pulse', 'squads'];
   for (const key of keys) assert.equal(g.buy(key), false);
   g.ban();
   for (const key of keys) assert.ok(g.canBuy(key), key);
@@ -132,12 +132,14 @@ test('old saves keep the same output and start without any new upgrades', () => 
   assert.equal(g.power, 2500 * 16);
   assert.equal(g.rate, (1800 + 25600) * 16);
   assert.equal(g.balance, 123);
-  for (const key of ['turbo', 'network', 'pulse', 'mars', 'saturn', 'neptune']) assert.equal(g.levels[key], 0);
+  for (const key of ['turbo', 'network', 'pulse', 'squads', 'mars', 'saturn', 'neptune']) assert.equal(g.levels[key], 0);
 });
 
 test('even at full production four hours offline preserve the fractional balance', () => {
   const levels = Object.fromEntries(Object.entries(upgrades).map(([key, item]) => [key, item.price.length]));
+  levels.combo = 0; // Leave one manual upgrade unfinished to keep this run active.
   const g = new Game({total: 1e13, levels, remainder: 999});
+  assert.ok(g.rate > 4_900_000_000);
   assert.equal(g.tick(14_400_000), g.rate * 14_400);
   assert.equal(g.remainder, 999);
 });
@@ -223,4 +225,73 @@ test('protocol resets only the run, doubles permanent output once per goal and r
   assert.ok(restored.restart());
   assert.equal(restored.ban(), 4);
   assert.deepEqual(new Game().awards, []);
+});
+
+test('squads award exactly one discrete ban at each radio interval, including after reload', () => {
+  assert.ok(upgrades.squads);
+  assert.equal(upgrades.squads.group, 'mega');
+  let g = new Game({total: 500_000, balance: 500_000, levels: {satellite: 2, network: 1}, protocol: 1});
+  for (const seconds of [100, 80, 50, 1]) {
+    assert.ok(g.buy('squads'));
+    const before = g.balance;
+    assert.equal(g.tick(seconds * 1000 - 1), 0);
+    g = new Game(JSON.parse(JSON.stringify(g)));
+    assert.equal(g.tick(1), 1);
+    assert.equal(g.balance, before + 1);
+    assert.equal(g.tick(seconds * 1000 * 5), 5);
+  }
+  assert.equal(g.rate, 1);
+  assert.equal(g.buy('squads'), false);
+  assert.equal(g.tick(14_400_000), 14_400);
+});
+
+test('radio progress carries over proportionally on upgrade and never multiplies with auto-bans', () => {
+  const g = new Game({total: 1e6, balance: 1e6, levels: {auto: 1, pulse: 1}});
+  assert.ok(g.buy('squads'));
+  assert.equal(g.tick(50_000), 50);
+  assert.ok(g.buy('squads'));
+  assert.ok(g.startBoost('runet'));
+  assert.equal(g.tick(39_000), 117);
+  assert.equal(g.tick(1000), 4);
+  for (let i=0; i<4; i++) assert.equal(g.ban(), 1);
+  assert.equal(g.ban(), 4);
+  assert.equal(g.tick(14_400_000), 14_400 + 260 * 2 + 180);
+});
+
+test('BANMASTER starts a new VPN round only after the last level of every branch, in any order', () => {
+  const full = Object.fromEntries(Object.entries(upgrades).map(([key, item]) => [key, item.price.length]));
+  for (const last of Object.keys(full)) {
+    const levels = {...full, [last]: full[last] - 1};
+    const g = new Game({total: 2e12, balance: 1e12, levels, remainder: 900, hits: 3});
+    assert.equal(g.awards.includes('banmaster'), false);
+    g.startBoost('dns');
+    assert.ok(g.buy(last), last);
+    assert.ok(g.awards.includes('banmaster'));
+    assert.ok(g.awards.includes('solar') && g.awards.includes('employee') && g.awards.includes('protocol'));
+    assert.equal(g.protocol, 1);
+    assert.equal(g.total, 0);
+    assert.equal(g.pastBans, 2e12);
+    assert.equal(g.balance, 0);
+    assert.equal(g.rate, 0);
+    assert.equal(g.power, 2);
+    assert.equal(g.hits + g.remainder + g.radioElapsed + g.timers.dns, 0);
+    assert.ok(Object.values(g.levels).every(level => level === 0));
+    assert.deepEqual(new Game(JSON.parse(JSON.stringify(g))), g);
+  }
+});
+
+test('manual resets do not grant BANMASTER and old full saves still need the squad', () => {
+  const levels = Object.fromEntries(Object.entries(upgrades).map(([key, item]) => [key, item.price.length]));
+  delete levels.squads;
+  const manual = new Game({total: 2e12, balance: 1e12, levels});
+  assert.equal(manual.total, 2e12);
+  assert.ok(manual.restart());
+  assert.ok(!manual.awards.includes('banmaster'));
+  for (const protocol of [5, 6]) {
+    const g = new Game({total: 2e12, balance: 1e12, levels, protocol, awards: ['banmaster']});
+    for (let i=0; i<4; i++) assert.ok(g.buy('squads'));
+    assert.equal(g.total, 0);
+    assert.equal(g.permanent, 64);
+    assert.equal(g.awards.filter(key => key === 'banmaster').length, 1);
+  }
 });

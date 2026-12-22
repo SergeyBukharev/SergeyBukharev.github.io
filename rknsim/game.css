@@ -641,7 +641,7 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .panorama { animation: shade .24s ease-out; }
-  .shelves section:not([hidden]) { animation: shade .14s ease-out; }
+  .shelves section:not([hidden], #mega) { animation: shade .14s ease-out; }
   .scene progress::-webkit-progress-value { transition: width .26s ease-out; }
   .birds svg { animation: fly 36s linear infinite alternate, flap 1.7s steps(2) infinite; }
   .birds svg:nth-child(2) { animation-delay: -4s, -.6s; }
@@ -761,4 +761,92 @@ body:has(dialog[open]) { overflow: hidden; }
   .birds, .actions kbd[aria-hidden] { display: none; }
   .actions { gap: 4px; }
   footer { padding-block: 0; }
+}
+
+/* Four rows share the same shop height as the other sections. */
+#mega .scene {
+  height: calc(var(--row) + 4px);
+  padding-block: 4px;
+  gap: 4px;
+  background-position: right center;
+  background-image: linear-gradient(90deg, #201456 28%, transparent 65%), url(art/megawatt.webp);
+  background-size: 100% 100%, auto 100%;
+}
+#mega .item { min-height: calc(var(--row) - 12px); padding-block: 4px; }
+#mega .item[data-upgrade="squads"] {
+  min-height: calc(var(--row) + 8px);
+  grid-template-columns: 80px minmax(0, 1fr) auto;
+}
+.item[data-upgrade="squads"] img {
+  image-rendering: auto;
+  -webkit-user-drag: none;
+}
+.item[data-upgrade="squads"] b { text-wrap: balance; }
+#radio-time:not(:empty) {
+  display: block;
+  color: #1550bb;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.collection [data-award="banmaster"].earned b { color: #944307; letter-spacing: .04em; }
+#victory { text-align: center; width: min(384px, 100% - 24px); }
+.victory-art {
+  background: radial-gradient(ellipse at 50% 24%, #5243aa, #262265 54%, #111937);
+  color: white;
+  padding: 24px 8px 20px;
+  border-bottom: 4px solid var(--ink);
+}
+.victory-art img { display: block; margin: 0 auto 12px; image-rendering: pixelated; }
+.victory-art h2 {
+  color: #ffdd55;
+  font: clamp(26px, 8vw, 34px)/1.1 Arcade, var(--font-heading);
+  letter-spacing: .05em;
+  text-shadow: 0 3px #af4c0e, 0 5px #100e2d;
+}
+.victory-art p { margin-top: 12px; font-weight: 600; }
+#victory > p { margin: 20px 18px 12px; text-wrap: balance; }
+#victory-bonus { color: #1749c7; font-family: var(--font-heading); }
+#victory .close { width: calc(100% - 40px); margin: 20px; min-height: 52px; height: 56px; }
+@media (max-width: 450px), (max-height: 730px) {
+  #mega .item b { line-height: 18px; }
+  #mega .detail { line-height: 16px; margin-top: 2px; }
+  #mega .item[data-upgrade="squads"] { grid-template-columns: 66px minmax(0, 1fr) auto; }
+  #mega .scene { height: var(--row); }
+}
+@media (max-width: 360px), (max-height: 620px) {
+  #mega .scene { margin-block: 4px; gap: 2px; }
+  #mega .scene h3 { font-size: 16px; }
+  #mega .scene p { font-size: 12px; }
+  #mega .scene progress { height: 8px; }
+  #mega .item[data-upgrade="squads"] { grid-template-columns: 54px minmax(0, 1fr) auto; }
+  #mega .item { padding-block: 2px; }
+  #radio-time:not(:empty) { font-size: 12px; }
+}
+@media (max-height: 620px) and (max-width: 400px) {
+  #mega .scene {
+    display: grid;
+    height: 34px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1px 4px;
+    padding: 2px 8px;
+    align-content: center;
+    background: #201456;
+    border-radius: 8px;
+  }
+  #mega .scene h3 { font-size: 14px; }
+  #mega .scene p { font-size: 11px; }
+  #mega .scene progress { grid-column: 1 / -1; width: 100%; height: 6px; border: 0; }
+}
+@media (max-height: 480px) {
+  #victory {
+    width: min(492px, 100% - 32px);
+    max-height: calc(100dvh - 24px - env(safe-area-inset-bottom) - env(safe-area-inset-top));
+  }
+  .victory-art { padding: 8px 12px 10px; }
+  .victory-art img { width: 48px; height: 40px; margin-bottom: 6px; }
+  .victory-art h2 { font-size: 26px; }
+  .victory-art p { margin-top: 6px; }
+  #victory > p { margin-block: 8px; }
+  #victory .close { height: 48px; min-height: 48px; margin: 8px 20px 16px; }
 }

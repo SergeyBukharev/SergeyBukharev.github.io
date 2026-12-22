@@ -27,6 +27,11 @@ export const upgrades = {
     price: [5000, 50000, 500000, 5000000, 50000000],
     effect: [1, 2, 4, 8, 16, 32]
   },
+  squads: {
+    group: 'mega', unlock: MEGA_UNLOCK,
+    price: [10, 20, 40, 80],
+    effect: [0, 100, 80, 50, 1] // Seconds between individual radio bans.
+  },
   turbo: {
     group: 'mega', unlock: MEGA_UNLOCK,
     price: [150_000, 20_000_000, 600_000_000, 18_000_000_000],
@@ -59,7 +64,8 @@ export const upgrades = {
   }
 };
 
-export const planets = Object.keys(upgrades).filter(key => upgrades[key].group === 'bases');
+const upgradeKeys = Object.keys(upgrades);
+export const planets = upgradeKeys.filter(key => upgrades[key].group === 'bases');
 export const milestone = key => upgrades[key].unlock ?? upgrades[key].price[0];
 
 const achievements = {
@@ -70,7 +76,8 @@ const achievements = {
   mars: g => g.levels.mars > 0,
   employee: g => g.total >= EMPLOYEE_GOAL,
   solar: g => planets.every(key => g.levels[key] > 0),
-  protocol: g => g.protocol > 0
+  protocol: g => g.protocol > 0,
+  banmaster: g => g.remainingLevels === 0
 };
 export const awardKeys = Object.keys(achievements);
 
@@ -87,6 +94,7 @@ export class Game {
     }
     this.hits = integer(saved?.hits, 4);
     this.remainder = integer(saved?.remainder, 999);
+    this.radioElapsed = integer(saved?.radioElapsed, Math.max(0, this.radioInterval - 1));
     this.protocol = integer(saved?.protocol, protocolGoals.length);
     this.pastBans = integer(saved?.pastBans);
     // Each timer includes both the active effect and the subsequent cooldown.
@@ -97,6 +105,7 @@ export class Game {
     this.awards = Array.isArray(saved?.awards)
       ? [...new Set(saved.awards.filter(key => awardKeys.includes(key)))] : [];
     this.collect();
+    if (!this.remainingLevels) this.restart();
   }
 
   collect() {
@@ -109,14 +118,19 @@ export class Game {
     return 2 ** this.protocol;
   }
 
+  get remainingLevels() {
+    return upgradeKeys.reduce((sum, key) => sum + upgrades[key].price.length - this.levels[key], 0);
+  }
+
   get nextProtocol() {
     return protocolGoals[this.protocol] ?? null;
   }
 
   restart() {
-    if (!this.nextProtocol || this.total < this.nextProtocol) return false;
+    // Completing a run always starts another, even at the permanent bonus cap.
+    if (this.remainingLevels && (!this.nextProtocol || this.total < this.nextProtocol)) return false;
     Object.assign(this, new Game({
-      protocol: this.protocol + 1,
+      protocol: Math.min(this.protocol + 1, protocolGoals.length),
       pastBans: Math.min(this.pastBans + this.total, Number.MAX_SAFE_INTEGER),
       awards: this.awards
     }));
@@ -129,7 +143,7 @@ export class Game {
 
   canBoost(key) {
     return Object.hasOwn(boosts, key) && this.total >= boosts[key].unlock &&
-      !this.timers[key] && (key !== 'runet' || this.rate > 0);
+      !this.timers[key] && (key !== 'runet' || this.autoRate > 0);
   }
 
   startBoost(key) {
@@ -161,8 +175,16 @@ export class Game {
     return planets.reduce((sum, key) => sum + this.effect(key), 0) * this.autoMultiplier;
   }
 
-  get rate() {
+  get autoRate() {
     return (this.effect('auto') + this.effect('server')) * this.autoMultiplier + this.baseRate;
+  }
+
+  get radioInterval() {
+    return this.effect('squads') * 1000;
+  }
+
+  get rate() {
+    return this.autoRate + (this.radioInterval ? 1000 / this.radioInterval : 0);
   }
 
   get tracksHits() {
@@ -185,9 +207,14 @@ export class Game {
 
   buy(key) {
     if (!this.canBuy(key)) return false;
+    const interval = this.radioInterval;
     this.balance -= this.price(key);
     this.levels[key]++;
+    if (key === 'squads' && interval) {
+      this.radioElapsed = Math.floor(this.radioElapsed * this.radioInterval / interval);
+    }
     this.collect();
+    if (!this.remainingLevels) this.restart();
     return true;
   }
 
@@ -203,14 +230,21 @@ export class Game {
     if (this.tracksHits) this.hits = (this.hits + 1) % 5;
     const fifth = this.tracksHits && this.hits === 0;
     const manual = this.power * (fifth ? this.effect('combo') : 1);
-    const pulse = fifth ? this.rate * this.effect('pulse') : 0;
+    const pulse = fifth ? this.autoRate * this.effect('pulse') : 0;
     return this.earn(manual + pulse + (shift ? 10 : 0));
   }
 
   tick(ms) {
     const elapsed = integer(ms);
     const boosted = Math.min(elapsed, this.activeMs('runet'));
-    const normalRate = boosted ? this.rate / boosts.runet.multiplier : this.rate;
+    const normalRate = boosted ? this.autoRate / boosts.runet.multiplier : this.autoRate;
+    // Radios add one whole ban per transmission, outside boosts and multipliers.
+    let radioBans = 0;
+    if (this.radioInterval) {
+      const radioTime = this.radioElapsed + elapsed;
+      radioBans = Math.floor(radioTime / this.radioInterval);
+      this.radioElapsed = radioTime % this.radioInterval;
+    }
     // An offline interval can span expiry. Count only the overlap at the bonus rate.
     const weighted = elapsed + boosted * (boosts.runet.multiplier - 1);
     for (const key of Object.keys(boosts)) {
@@ -219,6 +253,6 @@ export class Game {
     // Rate × four hours in milliseconds can exceed the safe integer range.
     const fraction = this.remainder + normalRate * (weighted % 1000);
     this.remainder = fraction % 1000;
-    return this.earn(normalRate * Math.floor(weighted / 1000) + Math.floor(fraction / 1000));
+    return this.earn(normalRate * Math.floor(weighted / 1000) + Math.floor(fraction / 1000) + radioBans);
   }
 }

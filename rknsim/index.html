@@ -23,9 +23,9 @@
   <link rel="preload" href="/rknsim/art/arcade.woff" as="font" type="font/woff" crossorigin>
   <script src="/new/site.js?v=1fc5525c"></script>
   <link rel="stylesheet" href="/new/fonts.css?v=ea81a05f">
-  <link rel="stylesheet" href="/rknsim/game.css?v=2f29b0f9">
-  <link rel="modulepreload" href="/rknsim/engine.js?v=a44ffb0c">
-  <script type="module" src="/rknsim/game.js?v=a2b1fe5f"></script>
+  <link rel="stylesheet" href="/rknsim/game.css?v=65fe8a39">
+  <link rel="modulepreload" href="/rknsim/engine.js?v=5ef111a0">
+  <script type="module" src="/rknsim/game.js?v=c148e0d3"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -103,7 +103,7 @@
       <h2 id="caption"><span data-en="Banned">Забанено</span><span id="factor" hidden></span></h2>
       <div class="rates">
         <span><svg><use href="#pointer"/></svg><b id="power">+1</b> <span data-en="per click">за клик</span></span>
-        <span><svg><use href="#bolt"/></svg><b id="rate">0</b> <span data-en="per sec">в сек.</span></span>
+        <span><svg><use href="#bolt"/></svg><b id="rate">0</b> <span id="rate-unit">в сек.</span></span>
       </div>
     </section>
     <div class="machine">
@@ -173,6 +173,16 @@
       </section>
     </div>
     <p id="shop-note" role="status"></p>
+  </dialog>
+  <dialog id="victory" aria-labelledby="victory-heading">
+    <div class="victory-art">
+      <img src="/rknsim/art/banmaster.webp" width="96" height="80" alt="">
+      <h2 id="victory-heading">BANMASTER</h2>
+      <p data-en="All upgrades maxed out">Все улучшения на максимуме</p>
+    </div>
+    <p data-en="A new VPN protocol has started the next round. Your achievements are safe.">Новый протокол VPN запустил следующий раунд. Достижения сохранены.</p>
+    <strong id="victory-bonus"></strong>
+    <button class="shop-button close" type="button" autofocus data-en="Continue">Продолжить</button>
   </dialog>
   <dialog id="achievements" aria-labelledby="awards-heading">
     <header class="window-header">

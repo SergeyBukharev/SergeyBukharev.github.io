@@ -1,4 +1,4 @@
-import { Game, upgrades, planets, milestone, MEGA_UNLOCK, EMPLOYEE_GOAL, boosts, awardKeys } from './engine.js?v=a44ffb0c';
+import { Game, upgrades, planets, milestone, MEGA_UNLOCK, EMPLOYEE_GOAL, boosts, awardKeys } from './engine.js?v=5ef111a0';
 
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
@@ -86,6 +86,7 @@ const labels = {
   combo: ['Комбо', 'Combo'],
   server: ['Серверная', 'Server room'],
   satellite: ['Спутник', 'Satellite'],
+  squads: ['Анти VPN отряды', 'Anti-VPN squads'],
   turbo: ['Турбоклик', 'Turbo click'],
   network: ['Нейросеть', 'Neural net'],
   pulse: ['Импульс', 'Pulse'],
@@ -101,7 +102,8 @@ const awards = {
   mars: ['mars', 'Красная планета', 'Red planet', 'Построить базу на Марсе', 'Build a base on Mars'],
   employee: ['trophy', 'Сотрудник месяца', 'Employee of the Month'],
   solar: ['saturn', 'Межпланетная сеть', 'Planetary network', 'Построить все три базы', 'Build all three bases'],
-  protocol: ['protocol', 'Второе дыхание', 'Second wind', 'Начать заново с бонусом ×2', 'Restart with a ×2 bonus']
+  protocol: ['protocol', 'Второе дыхание', 'Second wind', 'Начать заново с бонусом ×2', 'Restart with a ×2 bonus'],
+  banmaster: ['banmaster', 'BANMASTER', 'BANMASTER', 'Прокачать все улучшения и базы до максимума', 'Max out all upgrades and bases']
 };
 const awardTitle = key => tr(awards[key][1], awards[key][2]);
 const translations = [...document.querySelectorAll('[data-en], [data-label]')].map(el => {
@@ -110,7 +112,7 @@ const translations = [...document.querySelectorAll('[data-en], [data-label]')].m
 });
 const tr = (ru, en) => root.lang === 'en' ? en : ru;
 const formats = Object.fromEntries(['ru','en'].map(lang => [lang, {
-  full: new Intl.NumberFormat(lang),
+  full: new Intl.NumberFormat(lang, {maximumFractionDigits:4}),
   short: new Intl.NumberFormat(lang, {notation:'compact', maximumFractionDigits:1})
 }]));
 const fmt = n => formats[root.lang].full.format(n);
@@ -174,7 +176,8 @@ const shop = $('shop');
 const settings = $('settings');
 const collection = $('achievements');
 const effects = $('boosts');
-const dialogs = [shop, settings, collection, effects];
+const victory = $('victory');
+const dialogs = [shop, settings, collection, effects, victory];
 const openDialog = () => dialogs.find(pane => pane.open);
 const ban = $('ban');
 const score = $('score');
@@ -214,9 +217,10 @@ function goal() {
   const next = planets.find(key => !game.unlocked(key));
   if (next) return tr('Следующая база · ', 'Next base · ') + tr(...labels[next]) + ' · ' +
     compact(milestone(next)) + tr(' банов', ' bans');
-  return keys.every(key => game.price(key) === null)
-    ? tr('Все улучшения на максимуме!', 'All upgrades maxed out!')
-    : tr('Покупки не уменьшают общий счёт.', 'Buying upgrades keeps your total score.');
+  if (game.remainingLevels === 1) {
+    return tr('Последняя покупка · BANMASTER и сброс раунда', 'Last purchase · BANMASTER and a new round');
+  }
+  return tr('Покупки не уменьшают общий счёт.', 'Buying upgrades keeps your total score.');
 }
 
 function shopNote(text) {
@@ -259,6 +263,11 @@ for (const key of keys) {
   button.innerHTML = '<img width="40" height="40" alt=""><span><b></b><span class="detail"></span></span>' +
     '<span class="price"><svg aria-hidden="true"><use href="#lock"/></svg><span></span></span>';
   button.querySelector('img').src = '/rknsim/art/' + key + '.webp';
+  if (key === 'squads') {
+    const timer = document.createElement('span');
+    timer.id = 'radio-time';
+    button.querySelector('.detail').after(timer);
+  }
   button.addEventListener('click', () => purchase(key));
   li.append(button);
   $(groupOf(key)).querySelector('.items').append(li);
@@ -278,6 +287,11 @@ function describe(key, level) {
   if (key === 'power') return change(game.clickMultiplier) + tr(' за клик', ' per click');
   if (key === 'combo') return tr('Каждый 5-й клик ', 'Every 5th click ') + '×' + (next ?? current);
   if (key === 'satellite') return tr('Все баны ', 'All bans ') + change(1, '×');
+  if (key === 'squads') {
+    if (!level) return tr('1 бан каждые ', '1 ban every ') + next + tr(' сек.', 's');
+    if (!next) return tr('1 бан в секунду', '1 ban per second');
+    return tr('Интервал ', 'Interval ') + change() + tr(' сек.', 's');
+  }
   if (key === 'turbo') return tr('Сила клика ', 'Click power ') + change(1, '×');
   if (key === 'network') return tr('Автобан и базы ', 'Auto + bases ') + change(1, '×');
   if (key === 'pulse') return tr('Каждый 5-й клик +', 'Every 5th click adds ') +
@@ -307,6 +321,10 @@ function updateScene() {
 function updateItems() {
   $('balance').textContent = fmt(game.balance);
   updateScene();
+  if (activeGroup === 'mega') {
+    $('radio-time').textContent = game.radioInterval > 1000
+      ? tr('До бана ', 'Next ban in ') + clock(game.radioInterval - game.radioElapsed) : '';
+  }
   const available = new Set(keys.filter(key => game.canBuy(key)).map(groupOf));
   for (const tab of tabs) tab.classList.toggle('ready', available.has(tab.getAttribute('aria-controls')));
   for (const key of keys) {
@@ -324,7 +342,7 @@ function updateItems() {
     if (rows[key].state === state && rows[key].priceText === priceText) continue;
     rows[key].state = state;
     rows[key].priceText = priceText;
-    title.textContent = tr(...labels[key]) + (level && group !== 'basic' ? ' · ' + level + '/' + upgrades[key].price.length : '');
+    title.textContent = tr(...labels[key]) + (level && group !== 'basic' ? ' · ' + level + '/' + upgrades[key].price.length : '');
     detail.textContent = locked && group !== 'mega'
       ? tr('Откроется при ', 'Unlocks at ') + compact(milestone(key))
       : describe(key, level);
@@ -340,12 +358,22 @@ function updateItems() {
 function purchase(key) {
   advance();
   const price = game.price(key);
+  const finalPurchase = game.remainingLevels === 1;
   if (game.buy(key)) {
+    if (finalPurchase) {
+      shop.close();
+      selectTab(tabs[0]);
+      pinnedShift = false;
+      save();
+      $('victory-bonus').textContent = tr('Постоянный доход ×', 'Permanent earnings ×') + game.permanent;
+      toggleDialog(victory);
+      return;
+    }
     const built = groupOf(key) === 'bases' && game.levels[key] === 1;
     tone(built ? [392, 523, 659, 784, 1047] : [523, 659, 784]);
-    shopNote(tr(...labels[key]) + (built ? tr(' · База построена!', ' · Base built!') :
+    shopNote(game.remainingLevels === 1 ? '' : tr(...labels[key]) + (built ? tr(' · База построена!', ' · Base built!') :
       tr(' · Уровень ', ' · Level ') + game.levels[key]));
-    if (!reduced.matches) rows[key].button.querySelector('img').animate(
+    if (!reduced.matches && key !== 'squads') rows[key].button.querySelector('img').animate(
       [{ transform:'translateY(0)' }, { transform:'translateY(-6px)' }, { transform:'translateY(0)' }],
       { duration:280, easing:'ease-out' });
     save();
@@ -378,7 +406,7 @@ function showAwards() {
   list.dataset.state = state;
   list.replaceChildren();
   // Earned awards first, then the goals still to reach.
-  const ordered = [...game.awards, ...awardKeys.filter(key => !game.awards.includes(key))];
+  const ordered = [...game.awards].reverse().concat(awardKeys.filter(key => !game.awards.includes(key)));
   for (const key of ordered) {
     if (key === 'employee') continue;
     const [icon,,,ru,en] = awards[key];
@@ -508,7 +536,11 @@ function render() {
   score.setAttribute('aria-label', fmt(game.total));
   score.style.setProperty('--score-limit', 90 / digits.length + 'vw');
   $('power').textContent = '+' + compact(game.power + (shifted() ? 10 : 0));
-  $('rate').textContent = compact(game.rate);
+  const radioOnly = !game.autoRate && game.radioInterval > 1000;
+  $('rate').textContent = radioOnly ? '1' : compact(game.rate);
+  $('rate-unit').textContent = radioOnly
+    ? tr('за ', 'per ') + game.effect('squads') + tr(' сек.', 's')
+    : tr('в сек.', 'per sec');
   rates.classList.toggle('large', game.power >= 1000 || game.rate >= 1000);
   boost.setAttribute('aria-pressed', String(shifted()));
   badge.hidden = !keys.some(key => game.canBuy(key));
@@ -640,7 +672,7 @@ function toggleDialog(pane) {
   }
   pane.showModal();
   pane.scrollTop = 0;
-  tone([392, 523]);
+  tone(pane === victory ? [523, 659, 784, 1047, 1318, 1568] : [392, 523]);
   render();
 }
 $('open-shop').addEventListener('click', () => toggleDialog(shop));
@@ -701,7 +733,7 @@ window.addEventListener('blur', () => {
 });
 
 function refresh() {
-  const timed = game.timers.dns || game.timers.runet;
+  const timed = game.timers.dns || game.timers.runet || (shop.open && game.radioInterval);
   if (advance() || timed) render();
   if (dirty && Date.now() - lastSave >= 1000) save();
 }
