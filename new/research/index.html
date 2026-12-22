@@ -37,8 +37,8 @@
     document.querySelector('meta[name=theme-color]').content = savedTheme === 'dark' ? '#181818' : '#ffffff';
   </script>
   <link rel="stylesheet" href="/new/fonts.css?v=ea81a05f">
-  <link rel="stylesheet" href="guide.css?v=bd081893">
-  <script defer src="guide.js?v=25e43078"></script>
+  <link rel="stylesheet" href="guide.css?v=7404ca25">
+  <script defer src="guide.js?v=1c3778b4"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -253,17 +253,25 @@
         <h2 id="title-2">Как выбрать метод</h2>
         <p class="lead">Начните с того, чего вы пока не знаете. Для поиска причин восстановите опыт клиента. Для проверки интерфейса дайте задачу. Для оценки эффекта сравните результаты.</p>
         <div class="tool" id="method-tool">
-          <label class="field-label" for="method">Что хотите выяснить?</label>
-          <select id="method" class="input">
-            <option value="interview">Почему клиенты бросают оформление?</option>
-            <option value="prototype">Справятся ли люди с новым сценарием?</option>
-            <option value="context">Как на самом деле устроена работа?</option>
-            <option value="frequency">Как часто возникает проблема?</option>
-            <option value="ab">Изменился ли результат благодаря продукту?</option>
-            <option value="diary">Как меняется опыт со временем?</option>
-            <option value="concept">Как клиенты понимают наше предложение?</option>
-            <option value="tree">Где человек будет искать нужный раздел?</option>
-          </select>
+          <label id="method-label" class="field-label" for="method">Что хотите выяснить?</label>
+          <div id="method-picker" class="relative">
+            <select id="method" class="input">
+              <option value="interview">Почему клиенты бросают оформление?</option>
+              <option value="prototype">Справятся ли люди с новым сценарием?</option>
+              <option value="context">Как на самом деле устроена работа?</option>
+              <option value="frequency">Как часто возникает проблема?</option>
+              <option value="ab">Изменился ли результат благодаря продукту?</option>
+              <option value="diary">Как меняется опыт со временем?</option>
+              <option value="concept">Как клиенты понимают наше предложение?</option>
+              <option value="tree">Где человек будет искать нужный раздел?</option>
+            </select>
+            <button type="button" id="method-trigger" class="input" aria-labelledby="method-label method-caption"
+                    aria-haspopup="listbox" aria-expanded="false" aria-controls="method-menu" hidden>
+              <span id="method-caption"></span>
+              <svg class="size-5 shrink-0" aria-hidden="true"><use href="#i-down"/></svg>
+            </button>
+            <div id="method-menu" role="listbox" aria-labelledby="method-label" hidden></div>
+          </div>
           <div id="method-result" class="mt-5" aria-live="polite">
             <div data-method="interview"><strong>Интервью и аналитика</strong><p>Найдите в воронке шаг, на котором уходят клиенты. Попросите людей восстановить последний случай, включая то, что произошло после отказа.</p><p class="text-muted">По рассказам нельзя оценить долю таких клиентов.</p></div>
             <div data-method="prototype" hidden><strong>Модерируемый UX-тест</strong><p>Предложите задачу на прототипе. Посмотрите, где люди остановятся, что попробуют и смогут ли закончить без помощи.</p><p class="text-muted">Проверяйте поведение на реальном продукте отдельно.</p></div>
@@ -737,6 +745,12 @@
       <button id="plan-method" class="btn plain">К методу<svg class="size-[18px]" aria-hidden="true"><use href="#i-arrow"/></svg></button>
     </div>
   </dialog>
+  <dialog id="method-sheet" aria-labelledby="method-title">
+    <div class="dialog-top">
+      <strong id="method-title">Что хотите выяснить?</strong>
+      <button class="icon-btn" data-close aria-label="Закрыть список"><svg class="size-5" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+  </dialog>
   <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-info">
     <form method="dialog">
       <h2 id="confirm-title">Сбросить отметки?</h2>
@@ -747,6 +761,12 @@
       </div>
     </form>
   </dialog>
-  <p id="message" role="status" aria-atomic="true"></p>
+  <div id="toast">
+    <span class="toast-badge" aria-hidden="true">
+      <svg class="size-5"><use href="#i-check"/></svg>
+    </span>
+    <p id="message" role="status" aria-atomic="true"></p>
+    <button type="button" class="icon-btn" aria-label="Закрыть уведомление"><svg class="size-5" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
 </body>
 </html>

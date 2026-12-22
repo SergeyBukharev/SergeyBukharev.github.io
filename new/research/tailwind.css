@@ -222,7 +222,58 @@
   select.input { text-overflow: ellipsis; padding-right: 1.75rem; }
   textarea.input { resize: vertical; min-height: 6rem; }
   textarea.input::placeholder { color: var(--muted); }
-  .input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  #method-trigger {
+    @apply flex min-h-13 items-center justify-between gap-3 text-left;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  #method-trigger svg { color: var(--muted); transition: transform .18s; }
+  #method-trigger[aria-expanded=true] {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--wash);
+    outline: none;
+  }
+  #method-trigger[aria-expanded=true] svg { color: var(--accent); transform: rotate(180deg); }
+  #method-menu {
+    @apply overflow-y-auto overscroll-contain p-2 text-base;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  #method-picker #method-menu {
+    @apply absolute inset-x-0 z-10 rounded-2xl border border-edge bg-paper;
+    top: calc(100% + .5rem);
+    max-height: var(--room);
+    box-shadow: 0 4px 10px #0000000a, 0 16px 40px #00000021;
+    animation: enter .15s ease-out;
+  }
+  #method-picker #method-menu.above { top: auto; bottom: calc(100% + .5rem); }
+  #method-menu [role=option] {
+    @apply flex min-h-12 w-full items-center justify-between gap-3 rounded-[10px] px-3 py-2.5 text-left leading-snug;
+  }
+  #method-menu [role=option]::after {
+    content: "";
+    width: 14px;
+    height: 8px;
+    flex: none;
+    margin: 0 4px 4px 0;
+    transform: rotate(-45deg);
+  }
+  @media (hover:hover) {
+    #method-trigger:hover { border-color: var(--accent); }
+    #method-menu [aria-selected=false]:hover { background: var(--hover); }
+  }
+  #method-menu [aria-selected=true] { @apply bg-wash font-medium text-accent; }
+  #method-menu [aria-selected=true]::after { border-width: 0 0 2px 2px; }
+  :root:not(.hide-focus-ring) #method-menu [role=option]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  #method-menu [role=option]:active { background: var(--wash); }
+  #method-sheet[open] {
+    @apply flex flex-col;
+    margin: auto auto 0;
+    border-radius: 1.5rem 1.5rem 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  #method-sheet .dialog-top { @apply shrink-0 border-b border-edge; }
+  #method-sheet #method-menu { @apply min-h-0; }
   #quiz label { @apply mt-2 flex min-h-13 items-center gap-3 rounded-xl border border-edge bg-paper px-4 py-3 text-base; }
   #quiz label:first-of-type { margin-top: 1rem; }
   #quiz label:has(:checked) { border-color: var(--accent); }
@@ -325,12 +376,21 @@
   mark { @apply bg-wash font-semibold text-accent; }
   #confirm { width: min(27rem, 100% - 2rem); padding: 1.5rem; }
   #confirm h2 { @apply text-xl; }
-  #message:not(:empty) {
-    @apply fixed left-1/2 z-30 w-max max-w-[90vw] -translate-x-1/2 rounded-xl bg-ink px-5 py-3 text-center text-[.94rem] font-medium text-paper shadow-lg;
-    bottom: calc(1.5rem + env(safe-area-inset-bottom));
-    animation: enter .15s ease-out;
-    pointer-events: none;
+  #toast {
+    @apply fixed inset-x-0 z-30 mx-auto flex w-fit items-center gap-3 rounded-2xl border border-edge bg-paper p-2 pl-3.5 text-[.94rem] font-medium text-ink;
+    bottom: calc(1.25rem + env(safe-area-inset-bottom));
+    max-width: min(30rem, 100% - 2rem);
+    box-shadow: 0 4px 10px #0000000a, 0 16px 40px #00000021;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .16s, transform .18s ease-out, visibility .18s;
   }
+  #toast.visible { visibility: visible; opacity: 1; transform: translateY(0); }
+  .toast-badge { @apply grid size-8 shrink-0 place-items-center rounded-[10px] bg-wash text-accent; }
+  #toast.warning .toast-badge svg { display: none; }
+  #toast.warning .toast-badge::after { content: "!"; font-weight: 700; }
+  #toast button { @apply text-muted; }
   @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
   @keyframes drawer-in { from { transform: translateX(-100%); } }
   @media (max-width: 74rem) {
@@ -411,7 +471,7 @@
     .chapter-foot a { font-size: .875rem; }
   }
   @media print {
-    #rail, .topbar, .btn, dialog, .hero img, .text-link, .chapter-foot, footer { display: none !important; }
+    #rail, .topbar, .btn, dialog, #method-menu, #toast, .hero img, .text-link, .chapter-foot, footer { display: none !important; }
     .workspace { margin: 0; }
     .frame, .read { width: 100%; }
     .checklist { break-inside: avoid; }

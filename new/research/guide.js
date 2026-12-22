@@ -5,12 +5,27 @@
   const all = selector => [...document.querySelectorAll(selector)];
   const key = 'portfolio.research.v1';
   const message = $('#message');
+  const toast = $('#toast');
   let timer;
-  function notify(text) {
-    message.textContent = text;
+  function dismissToast() {
     clearTimeout(timer);
-    timer = setTimeout(() => { message.textContent = ''; }, 3400);
+    toast.classList.remove('visible');
   }
+  function scheduleDismiss() {
+    clearTimeout(timer);
+    timer = setTimeout(dismissToast, toast.classList.contains('warning') ? 6500 : 3600);
+  }
+  function notify(text, warning = false) {
+    toast.classList.toggle('warning', warning);
+    toast.classList.add('visible');
+    message.textContent = text;
+    scheduleDismiss();
+  }
+  $('#toast button').addEventListener('click', dismissToast);
+  toast.addEventListener('pointerenter', () => clearTimeout(timer));
+  toast.addEventListener('pointerleave', scheduleDismiss);
+  toast.addEventListener('focusin', () => clearTimeout(timer));
+  toast.addEventListener('focusout', scheduleDismiss);
 
   const root = document.documentElement;
   const theme = $('#theme');
@@ -51,7 +66,7 @@
 
   const entries = all('.entry[href^="#"]');
   const sections = entries.map(link => $(link.hash));
-  let active;
+  let active = entries.findIndex(entry => entry.hasAttribute('aria-current'));
   function highlight() {
     const y = Math.min(innerHeight * .3, 220);
     const atEnd = scrollY + innerHeight >= root.scrollHeight - 2;
@@ -129,7 +144,7 @@
       }));
       return true;
     } catch {
-      if (!warned) notify(saveWarning);
+      if (!warned) notify(saveWarning, true);
       warned = true;
       return false;
     }
@@ -169,10 +184,121 @@
     $('#brief-status').textContent = save() ? 'Черновик сохранён в этом браузере.' : saveWarning;
   }));
 
+  // Keep the select as the single source for search, strategy links and saved choices.
+  const picker = $('#method-picker');
+  const trigger = $('#method-trigger');
+  const menu = $('#method-menu');
+  const sheet = $('#method-sheet');
+  const compact = matchMedia('(max-width: 39.99rem), (max-height: 30rem)');
+  const options = [...method.options].map((option, index) => {
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.tabIndex = -1;
+    row.setAttribute('role', 'option');
+    row.textContent = option.label;
+    row.addEventListener('click', () => {
+      method.selectedIndex = index;
+      method.dispatchEvent(new Event('change', {bubbles: true}));
+      closePicker();
+    });
+    menu.append(row);
+    return row;
+  });
+
   function updateMethod() {
+    $('#method-caption').textContent = method.selectedOptions[0].label;
+    options.forEach((row, i) => row.setAttribute('aria-selected', i === method.selectedIndex));
     for (const el of all('[data-method]')) el.hidden = el.dataset.method !== method.value;
   }
   method.addEventListener('change', () => { updateMethod(); save(); });
+
+  function positionMenu() {
+    if (menu.hidden || sheet.open) return;
+    const rect = trigger.getBoundingClientRect();
+    const top = $('.topbar').getBoundingClientRect().bottom;
+    if (rect.bottom < top || rect.top > innerHeight) return closePicker(false);
+    const below = innerHeight - rect.bottom - 20;
+    const above = rect.top - top - 20;
+    const flip = below < menu.scrollHeight + 2 && above > below;
+    menu.classList.toggle('above', flip);
+    menu.style.setProperty('--room', Math.max(0, flip ? above : below) + 'px');
+  }
+  function focusOption(index) {
+    const row = options[index];
+    options.forEach(item => { item.tabIndex = item === row ? 0 : -1; });
+    row.focus({preventScroll: true});
+    // Scroll just the options. Moving the document would detach the menu from its field.
+    const item = row.getBoundingClientRect();
+    const box = menu.getBoundingClientRect();
+    if (item.top < box.top + 8) menu.scrollTop -= box.top + 8 - item.top;
+    else if (item.bottom > box.bottom - 8) menu.scrollTop += item.bottom - box.bottom + 8;
+  }
+  function openPicker(index = method.selectedIndex) {
+    prefix = '';
+    menu.hidden = false;
+    trigger.setAttribute('aria-expanded', 'true');
+    if (compact.matches) sheet.showModal();
+    else positionMenu();
+    focusOption(index);
+  }
+  function closePicker(restoreFocus = true) {
+    if (menu.hidden) return;
+    menu.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+    if (sheet.open) sheet.close();
+    if (restoreFocus) trigger.focus({preventScroll: true});
+  }
+  function mountPicker() {
+    closePicker(false);
+    (compact.matches ? sheet : picker).append(menu);
+    menu.setAttribute('aria-labelledby', compact.matches ? 'method-title' : 'method-label');
+    trigger.setAttribute('aria-haspopup', compact.matches ? 'dialog' : 'listbox');
+    trigger.setAttribute('aria-controls', compact.matches ? sheet.id : menu.id);
+  }
+  mountPicker();
+  compact.addEventListener('change', mountPicker);
+  method.hidden = true;
+  trigger.hidden = false;
+  $('#method-label').htmlFor = trigger.id;
+  trigger.addEventListener('click', () => menu.hidden ? openPicker() : closePicker());
+  trigger.addEventListener('keydown', event => {
+    if (!['ArrowDown','ArrowUp','Home','End'].includes(event.key)) return;
+    event.preventDefault();
+    root.classList.remove('hide-focus-ring');
+    openPicker(event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1 : method.selectedIndex);
+  });
+  let prefix = '', lastType = 0;
+  menu.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const current = options.indexOf(event.target);
+    const last = options.length - 1;
+    const keys = {ArrowDown: Math.min(current + 1, last), ArrowUp: Math.max(current - 1, 0), Home: 0, End: last};
+    if (event.key === 'Escape' || (!sheet.open && event.key === 'Tab' && event.shiftKey)) {
+      event.preventDefault();
+      closePicker();
+    } else if (event.key in keys) {
+      event.preventDefault();
+      root.classList.remove('hide-focus-ring');
+      focusOption(keys[event.key]);
+    } else if (event.key.length === 1 && /\p{L}/u.test(event.key)) {
+      root.classList.remove('hide-focus-ring');
+      const now = performance.now();
+      prefix = (now - lastType < 650 ? prefix : '') + event.key.toLowerCase();
+      lastType = now;
+      const match = options.findIndex(row => row.textContent.toLowerCase().startsWith(prefix));
+      if (match >= 0) focusOption(match);
+    }
+  });
+  sheet.addEventListener('close', () => { if (!sheet.open) closePicker(); });
+  document.addEventListener('pointerdown', event => {
+    if (!sheet.open && !picker.contains(event.target)) closePicker(false);
+  });
+  document.addEventListener('focusin', event => {
+    if (!sheet.open && !menu.contains(event.target) && event.target !== trigger) closePicker(false);
+  });
+  addEventListener('scroll', positionMenu, {passive: true});
+  addEventListener('resize', positionMenu);
+  addEventListener('pagehide', () => closePicker(false));
 
   function showPlan(article) {
     preview = article;
