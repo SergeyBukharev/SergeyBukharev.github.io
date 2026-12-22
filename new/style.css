@@ -202,13 +202,14 @@ article > p, .case section > * + * { margin-top: 8px; }
 .recipe { border-top: 1px solid var(--line); padding-top: 24px; }
 .ingredients {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(88px, 30%, 152px);
+  grid-template-columns: min(36%, 208px) minmax(0, 1fr);
   align-items: center;
-  gap: 16px;
-  margin-block: 20px;
+  gap: clamp(16px, 4%, 24px);
+  margin-block: 24px;
 }
-.ingredients img { width: 100%; height: auto; }
+.ingredients img { width: 100%; height: auto; max-height: 224px; object-fit: contain; }
 .ingredients ul { margin-top: 8px; }
+.ingredients li { text-wrap: balance; }
 .ingredients li + li { margin-top: 4px; }
 
 .control {
