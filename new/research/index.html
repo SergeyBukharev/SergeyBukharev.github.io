@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
+  <title>Исследования для бизнеса · Методичка Сергея Бухарева</title>
+  <meta name="description" content="Практическая методичка о том, как выбрать стратегию, провести интервью и UX-тест, оценить эффект и подготовить решение. Внутри — 8 чек-листов и шаблон брифа.">
+  <meta name="author" content="Сергей Бухарев">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://sergeybukharev.github.io/new/research/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sergeybukharev.github.io/new/research/">
+  <meta property="og:title" content="Исследования для бизнеса">
+  <meta property="og:description" content="Практическая методичка о том, как выбрать стратегию, провести интервью и UX-тест, оценить эффект и подготовить решение. Внутри — 8 чек-листов и шаблон брифа.">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="https://sergeybukharev.github.io/new/media/previews/research.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:alt" content="Оранжевая тетрадь с лупой и листами с графиками">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sergeybukharev.github.io/new/media/previews/research.webp">
+  <link rel="icon" type="image/webp" href="/new/media/research.webp">
+  <link rel="apple-touch-icon" href="/new/media/research.webp">
+  <link rel="preload" href="/new/fonts/cyrillic-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/new/fonts/sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/new/site.js?v=1fc5525c"></script>
+  <script>
+    // This edition of the handbook is in Russian, including its search and forms.
+    document.documentElement.lang = 'ru';
+    let savedTheme;
+    try { savedTheme = localStorage.getItem('portfolio.theme'); } catch {}
+    document.documentElement.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
+    document.querySelector('meta[name=color-scheme]').content = savedTheme === 'dark' ? 'dark' : 'only light';
+    document.querySelector('meta[name=theme-color]').content = savedTheme === 'dark' ? '#181818' : '#ffffff';
+  </script>
+  <link rel="stylesheet" href="/new/fonts.css?v=ea81a05f">
+  <link rel="stylesheet" href="guide.css?v=bd081893">
+  <script defer src="guide.js?v=25e43078"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    "@id": "https://sergeybukharev.github.io/new/research/#guide",
+    "name": "Исследования для бизнеса",
+    "description": "Практическая методичка о том, как выбрать стратегию, провести интервью и UX-тест, оценить эффект и подготовить решение. Внутри — 8 чек-листов и шаблон брифа.",
+    "url": "https://sergeybukharev.github.io/new/research/",
+    "image": "https://sergeybukharev.github.io/new/media/previews/research.webp",
+    "author": {
+      "@type": "Person",
+      "@id": "https://sergeybukharev.github.io/#person",
+      "name": "Сергей Бухарев",
+      "url": "https://sergeybukharev.github.io/"
+    },
+    "inLanguage": "ru",
+    "isAccessibleForFree": true,
+    "learningResourceType": "Практическая методичка",
+    "hasPart": [
+      {
+        "@type": "WebPageElement",
+        "name": "Задача бизнеса",
+        "url": "https://sergeybukharev.github.io/new/research/#s1"
+      },
+      {
+        "@type": "WebPageElement",
+        "name": "Выбор метода",
+        "url": "https://sergeybukharev.github.io/new/research/#s2"
+      },
+      {
+        "@type": "WebPageElement",
+        "name": "Поиск участников",
+        "url": "https://sergeybukharev.github.io/new/research/#s3"
+      },
+      {
+        "@type": "WebPageElement",
+        "name": "Интервью",
+        "url": "https://sergeybukharev.github.io/new/research/#s4"
+      },
+      {
+        "@type": "WebPageElement",
+        "name": "UX-тест и RITE",
+        "url": "https://sergeybukharev.github.io/new/research/#s5"
+      },
+      {
+        "@type": "WebPageElement",
+        "name": "Анализ данных",
+        "url": "https://sergeybukharev.github.io/new/research/#s6"
+      },
+      {
+        "@type": "WebPageElement",
+        "name": "Метрики и отчёт",
+        "url": "https://sergeybukharev.github.io/new/research/#s7"
+      },
+      {
+        "@type": "WebPageElement",
+        "name": "Чек-листы",
+        "url": "https://sergeybukharev.github.io/new/research/#s8"
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="bg-paper text-ink antialiased">
+  <a class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-paper focus:p-3" href="#start">К материалам</a>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="absolute" aria-hidden="true">
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="round"><g stroke-width="3.4"><path d="M12 0v24M0 12h24M3.51 3.51l16.98 16.98M3.51 20.49 20.49 3.51"/></g></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m7 7-7-7-7 7"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4q6-1.5 10 2 4-3.5 10-2v15q-6-1.5-10 1-4-2.5-10-1zM12 6v14"/></symbol>
+    <symbol id="i-intro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16M8 4v16M12 6v14m3-15 5 15"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h11M10 12h11M10 18h11M2 6l1.5 1.5L7 4M2 12l1.5 1.5L7 10M2 18l1.5 1.5L7 16"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M20 4l-1.5 1.5m-13 13L4 20"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h12"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6" stroke-width="2.6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V4q0-1 1-1h12q1 0 1 1v16l-7-4z"/></symbol>
+    <symbol id="i-product" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="var(--apricot)" d="m4 25 28-14-5 28-8-7-7 6 1-10z"/><path d="m5 24 34-17-6 33-14-11-7 8 1-9z" fill="var(--paper)"/><path d="M13 28 39 7 19 29l-7 8z" fill="var(--orange)"/><path d="m5 35-2 2m20 1-3 3" stroke="var(--orange)"/></symbol>
+    <symbol id="i-pricing" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14 23 5l15 7v14L20 40 5 27z" fill="var(--apricot)" stroke="none"/><rect x="5" y="9" width="29" height="20" transform="rotate(-14 19.5 19)" fill="var(--orange)" rx="3.5"/><rect x="7" y="16" width="32" height="21" rx="4" fill="var(--paper)"/><path d="M8 22h30M13 31h6"/><circle cx="32.5" cy="30" r="3" fill="var(--orange)" stroke="none"/></symbol>
+    <symbol id="i-market" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="23" r="16.5" fill="var(--paper)"/><path d="M5 23h32M21 6.5c-10 9-10 24 0 33 10-9 10-24 0-33ZM9 33c6-4 18-4 24 0M9 13c6 4 18 4 24 0"/><path d="M32 3c-5 0-8 3.8-8 8.2 0 4.5 8 12 8 12s8-7.5 8-12C40 6.8 37 3 32 3Z" fill="var(--orange)"/><circle cx="32" cy="11" r="2.5" fill="#fff" stroke="none"/></symbol>
+    <symbol id="i-service" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 12 36 20v13L20 41 4 33z" fill="var(--paper)"/><path d="m4 20 16 8 16-8M20 28v13M12 16l16 8v6"/><path d="M32 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9Z" fill="var(--orange)"/><path d="M9 5v7M5.5 8.5h7" stroke="var(--orange)"/></symbol>
+    <symbol id="i-traffic" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 27 4 12q6 2 7-2l-5-12" fill="var(--orange)"/><path d="m13 15 18-9 3 27-20-5Z" fill="var(--paper)"/><path d="m13 15 1 13-6 .5q-6 .5-5-11 .2-2 4-2Z" fill="var(--orange)"/><path d="m36 11 3-3m-2 11 5-.5m-4 8 4 2" stroke="var(--orange)"/></symbol>
+    <symbol id="i-idea" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 31c0-6-6-7-6-15a12 12 0 0 1 24 0c0 8-6 9-6 15z" fill="var(--apricot)"/><path d="M18 36h8m-6 4h4M22 31V20m-5-4 5 5 5-5"/><path d="M3 9l3 2m-4 8h4M38 11l3-2m-3 10h4" stroke="var(--orange)"/><path d="M15 15q1-5 6-6" stroke="var(--orange)" stroke-width="3"/></symbol>
+  </svg>
+  <div id="rail">
+    <aside id="sidebar" aria-label="Навигация по методичке">
+      <div class="flex items-center justify-between gap-3 px-2">
+        <a href="#start" class="flex min-h-11 items-center gap-2.5 text-[1.4rem] font-semibold tracking-tight"><svg class="size-8 text-pop" aria-hidden="true"><use href="#i-star"/></svg>Методичка</a>
+        <button type="button" class="icon-btn desk:hidden" data-close aria-label="Закрыть меню"><svg class="size-5" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <button type="button" class="search-trigger" data-search aria-keyshortcuts="Control+k Meta+k">
+        <svg class="size-[18px]" aria-hidden="true"><use href="#i-search"/></svg> Поиск <kbd class="ml-auto hidden desk:inline">Ctrl K</kbd>
+      </button>
+      <nav class="grow" aria-label="Содержание">
+        <a class="entry" href="#start" aria-current="location"><svg class="size-5" aria-hidden="true"><use href="#i-intro"/></svg>Введение</a>
+        <a class="entry" href="#strategies"><svg class="size-5" aria-hidden="true"><use href="#i-stack"/></svg>Стратегии конкуренции</a>
+        <p class="micro mt-7 mb-2 px-3">Главы</p>
+        <a class="entry" href="#s1"><span class="num">01</span>Задача бизнеса<svg class="tick ml-auto size-4" aria-hidden="true"><use href="#i-check"/></svg></a>
+        <a class="entry" href="#s2"><span class="num">02</span>Выбор метода<svg class="tick ml-auto size-4" aria-hidden="true"><use href="#i-check"/></svg></a>
+        <a class="entry" href="#s3"><span class="num">03</span>Поиск участников<svg class="tick ml-auto size-4" aria-hidden="true"><use href="#i-check"/></svg></a>
+        <a class="entry" href="#s4"><span class="num">04</span>Интервью<svg class="tick ml-auto size-4" aria-hidden="true"><use href="#i-check"/></svg></a>
+        <a class="entry" href="#s5"><span class="num">05</span>UX-тест и RITE<svg class="tick ml-auto size-4" aria-hidden="true"><use href="#i-check"/></svg></a>
+        <a class="entry" href="#s6"><span class="num">06</span>Анализ данных<svg class="tick ml-auto size-4" aria-hidden="true"><use href="#i-check"/></svg></a>
+        <a class="entry" href="#s7"><span class="num">07</span>Метрики и отчёт<svg class="tick ml-auto size-4" aria-hidden="true"><use href="#i-check"/></svg></a>
+        <a class="entry" href="#s8"><span class="num">08</span>Чек-листы<svg class="tick ml-auto size-4" aria-hidden="true"><use href="#i-check"/></svg></a>
+        <div class="mt-4 border-t border-edge pt-4">
+          <a class="entry" href="#brief"><svg class="size-5" aria-hidden="true"><use href="#i-brief"/></svg>Мой бриф</a>
+          <a class="entry" href="#sources"><svg class="size-5" aria-hidden="true"><use href="#i-library"/></svg>Источники</a>
+          <a class="entry mobile-return" href="/#research"><svg class="size-5" aria-hidden="true"><use href="#i-back"/></svg>Портфолио</a>
+        </div>
+      </nav>
+      <div class="foot-progress">
+        <div class="flex items-center justify-between text-sm font-medium"><span>Изучено глав</span><span id="read-count" class="tabular-nums">0 / 8</span></div>
+        <progress class="meter" id="read-bar" max="8" value="0" aria-label="Изучено глав"></progress>
+      </div>
+    </aside>
+  </div>
+  <dialog id="drawer" aria-label="Содержание"></dialog>
+  <div class="workspace">
+    <header class="topbar case-controls">
+      <div class="frame flex items-center gap-1 sm:gap-3">
+        <button type="button" id="menu" class="icon-btn -ml-2 desk:hidden" aria-label="Содержание" aria-haspopup="dialog"><svg class="size-6" aria-hidden="true"><use href="#i-menu"/></svg></button>
+        <a class="back hidden min-h-11 items-center gap-2 font-medium text-muted hover:text-ink sm:flex" href="/#research"><svg class="size-[18px]" aria-hidden="true"><use href="#i-back"/></svg>Портфолио</a>
+        <div class="ml-auto flex items-center gap-1 sm:gap-2">
+          <button class="icon-btn desk:hidden" type="button" aria-label="Поиск по методичке" data-search><svg class="size-5" aria-hidden="true"><use href="#i-search"/></svg></button>
+          <button type="button" id="theme" class="icon-btn" aria-label="Сменить тему"><svg class="night size-5" aria-hidden="true"><use href="#i-moon"/></svg><svg class="day size-5" aria-hidden="true"><use href="#i-sun"/></svg></button>
+          <span class="mx-1 hidden h-5 w-px bg-edge sm:block"></span>
+          <a id="check-link" class="btn plain" href="#s8" aria-label="Чек-листы"><svg class="size-5" aria-hidden="true"><use href="#i-list"/></svg><span class="hidden sm:inline">Чек-листы</span></a>
+          <a class="btn primary" href="#brief"><svg class="size-[18px]" aria-hidden="true"><use href="#i-brief"/></svg>Мой бриф</a>
+        </div>
+      </div>
+    </header>
+    <main class="frame">
+      <section id="start" class="hero" tabindex="-1">
+        <div class="intro">
+          <div class="hero-meta"><svg class="size-[18px]" aria-hidden="true"><use href="#i-book"/></svg>Практическое руководство</div>
+          <h1>Исследования<br>для бизнеса</h1>
+          <p>Как понять, что нужно клиентам, проверить идею и&nbsp;решить, во&nbsp;что стоит вкладываться.</p>
+          <a id="begin" href="#s1" class="btn action"><span>Начать чтение</span><svg class="size-5" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <img class="book" src="book.webp" width="880" height="660" fetchpriority="high" alt="Оранжевая тетрадь с лупой и графиками">
+      </section>
+      <section id="strategies" class="strategies border-y border-edge">
+        <h2>Стратегии конкуренции</h2>
+        <p class="mt-2 text-muted">Выберите, за счёт чего хотите выделиться. Для каждой стратегии есть план проверки.</p>
+        <div class="routes">
+          <button type="button" data-strategy="product" aria-haspopup="dialog" class="route">
+            <svg class="art" aria-hidden="true"><use href="#i-product"/></svg><svg class="route-arrow" aria-hidden="true"><use href="#i-go"/></svg><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>
+            <span class="route-name">Улучшить продукт</span><span class="route-sub">Убрать лишние шаги</span>
+          </button>
+          <button type="button" data-strategy="pricing" aria-haspopup="dialog" class="route">
+            <svg class="art" aria-hidden="true"><use href="#i-pricing"/></svg><svg class="route-arrow" aria-hidden="true"><use href="#i-go"/></svg><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>
+            <span class="route-name">Сменить бизнес-модель</span><span class="route-sub">Пересмотреть способ оплаты</span>
+          </button>
+          <button type="button" data-strategy="market" aria-haspopup="dialog" class="route">
+            <svg class="art" aria-hidden="true"><use href="#i-market"/></svg><svg class="route-arrow" aria-hidden="true"><use href="#i-go"/></svg><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>
+            <span class="route-name">Освоить новый рынок</span><span class="route-sub">Найти упущенный сегмент</span>
+          </button>
+          <button type="button" data-strategy="service" aria-haspopup="dialog" class="route">
+            <svg class="art" aria-hidden="true"><use href="#i-service"/></svg><svg class="route-arrow" aria-hidden="true"><use href="#i-go"/></svg><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>
+            <span class="route-name">Добавить услугу</span><span class="route-sub">Предложить сопровождение</span>
+          </button>
+          <button type="button" data-strategy="traffic" aria-haspopup="dialog" class="route">
+            <svg class="art" aria-hidden="true"><use href="#i-traffic"/></svg><svg class="route-arrow" aria-hidden="true"><use href="#i-go"/></svg><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>
+            <span class="route-name">Снизить цену привлечения</span><span class="route-sub">Сравнить каналы трафика</span>
+          </button>
+          <button type="button" data-strategy="idea" aria-haspopup="dialog" class="route">
+            <svg class="art" aria-hidden="true"><use href="#i-idea"/></svg><svg class="route-arrow" aria-hidden="true"><use href="#i-go"/></svg><svg class="choice-tick" aria-hidden="true"><use href="#i-check"/></svg>
+            <span class="route-name">Найти новый подход</span><span class="route-sub">Решить старую задачу иначе</span>
+          </button>
+        </div>
+      </section>
+      <section class="chapter read" id="s1" aria-labelledby="title-1">
+        <div class="kicker">Глава 01</div>
+        <h2 id="title-1">Какое решение нужно принять?</h2>
+        <p class="lead">Представьте, что завтра у вас будут ответы. Что команда сделает иначе? Если действие уже определено, сначала уточните, какую неопределённость осталось снять.</p>
+        <div class="table-box">
+          <table>
+            <caption class="sr-only">Вопросы для постановки задачи</caption>
+            <thead><tr><th scope="col">Обсудите с командой</th><th scope="col">Что записать в бриф</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Что решаем?</th><td data-label="Что записать в бриф">Выпускаем новую версию, меняем текущую, откладываем или отказываемся от идеи.</td></tr>
+              <tr><th scope="row">Что уже знаем?</th><td data-label="Что записать в бриф">Данные воронки, обращения в поддержку, отзывы и выводы прошлых тестов.</td></tr>
+              <tr><th scope="row">Чего не хватает?</th><td data-label="Что записать в бриф">В какой ситуации возникает препятствие, кто с ним сталкивается и что делает дальше.</td></tr>
+              <tr><th scope="row">Чем рискуем?</th><td data-label="Что записать в бриф">Стоимость ошибки, сроки и возможность вернуть всё как было.</td></tr>
+              <tr><th scope="row">Как выберем вариант?</th><td data-label="Что записать в бриф">Какие наблюдения изменят решение и что заставит нас отказаться от гипотезы.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Пример с электронной подписью</h3>
+        <p>Клиенты начинают оформлять подпись и уходят на шаге выбора носителя. Команда предполагает, что люди не понимают, зачем покупать токен. Спросите, как они выбирали носитель в последний раз и что произошло дальше.</p>
+        <p>Если человек не понял назначение токена, проверьте новое пояснение. Если у него уже есть подходящий носитель, покажите, где выбрать свой. Это разные решения одной видимой проблемы.</p>
+        <aside class="note"><strong>Когда можно остановиться</strong> Если прошлые исследования и свежая аналитика уже помогают выбрать действие, используйте эти данные. Зафиксируйте, что осталось неизвестным.</aside>
+        <a class="text-link" href="#brief">Записать решение в бриф</a>
+        <div class="chapter-foot">
+          <label class="done hit-area-3"><input type="checkbox" data-read="1"><span>Глава изучена</span></label>
+          <a href="#s2" class="inline-flex min-h-11 items-center gap-2 font-medium text-accent hover:underline">Дальше<svg class="size-4" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </section>
+      <section class="chapter read" id="s2" aria-labelledby="title-2">
+        <div class="kicker">Глава 02</div>
+        <h2 id="title-2">Как выбрать метод</h2>
+        <p class="lead">Начните с того, чего вы пока не знаете. Для поиска причин восстановите опыт клиента. Для проверки интерфейса дайте задачу. Для оценки эффекта сравните результаты.</p>
+        <div class="tool" id="method-tool">
+          <label class="field-label" for="method">Что хотите выяснить?</label>
+          <select id="method" class="input">
+            <option value="interview">Почему клиенты бросают оформление?</option>
+            <option value="prototype">Справятся ли люди с новым сценарием?</option>
+            <option value="context">Как на самом деле устроена работа?</option>
+            <option value="frequency">Как часто возникает проблема?</option>
+            <option value="ab">Изменился ли результат благодаря продукту?</option>
+            <option value="diary">Как меняется опыт со временем?</option>
+            <option value="concept">Как клиенты понимают наше предложение?</option>
+            <option value="tree">Где человек будет искать нужный раздел?</option>
+          </select>
+          <div id="method-result" class="mt-5" aria-live="polite">
+            <div data-method="interview"><strong>Интервью и аналитика</strong><p>Найдите в воронке шаг, на котором уходят клиенты. Попросите людей восстановить последний случай, включая то, что произошло после отказа.</p><p class="text-muted">По рассказам нельзя оценить долю таких клиентов.</p></div>
+            <div data-method="prototype" hidden><strong>Модерируемый UX-тест</strong><p>Предложите задачу на прототипе. Посмотрите, где люди остановятся, что попробуют и смогут ли закончить без помощи.</p><p class="text-muted">Проверяйте поведение на реальном продукте отдельно.</p></div>
+            <div data-method="context" hidden><strong>Контекстное наблюдение</strong><p>Посмотрите, как человек работает в привычной обстановке, какие инструменты совмещает и в каких случаях обращается за помощью.</p><p class="text-muted">Само присутствие наблюдателя может повлиять на действия.</p></div>
+            <div data-method="frequency" hidden><strong>Аналитика или опрос</strong><p>Определите событие и у кого оно могло произойти. Сравните доли по сегментам за один и тот же период.</p><p class="text-muted">Проверьте полноту данных и кого не охватил опрос.</p></div>
+            <div data-method="ab" hidden><strong>Рандомизированный A/B-тест</strong><p>Случайно распределите пользователей по группам. Заранее выберите главный показатель, допустимые потери и срок проверки.</p><p class="text-muted">Нужны достаточный трафик и сопоставимые условия.</p></div>
+            <div data-method="diary" hidden><strong>Дневниковое исследование</strong><p>Договоритесь с участниками, когда и как фиксировать события. После периода наблюдения разберите с ними конкретные записи.</p><p class="text-muted">Учитывайте пропуски и нагрузку на участников.</p></div>
+            <div data-method="concept" hidden><strong>Интервью по концепции</strong><p>Покажите идею и попросите пересказать смысл своими словами. Для сравнения языка разных людей можно собрать фокус-группу.</p><p class="text-muted">Мнения в группе влияют друг на друга. Спрос проверяйте по действиям.</p></div>
+            <div data-method="tree" hidden><strong>Сортировка карточек и тест дерева</strong><p>Предложите сгруппировать карточки по смыслу. Затем дайте другим участникам найти задачу в текстовой структуре меню.</p><p class="text-muted">Так можно проверить структуру, но для оценки всего пути нужен UX-тест.</p></div>
+          </div>
+          <a class="text-link" href="#s8">Открыть чек-листы</a>
+        </div>
+        <h3>Зачем сочетать методы</h3>
+        <p>Воронка показывает, на каком шаге теряются заказы. Интервью помогает предложить объяснение, тест прототипа — заметить препятствие. Чтобы выяснить, повлияла ли правка на покупки, понадобится отдельная проверка на реальном трафике.</p>
+        <div class="chapter-foot">
+          <label class="done hit-area-3"><input type="checkbox" data-read="2"><span>Глава изучена</span></label>
+          <a href="#s3" class="inline-flex min-h-11 items-center gap-2 font-medium text-accent hover:underline">Дальше<svg class="size-4" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </section>
+      <section class="chapter read" id="s3" aria-labelledby="title-3">
+        <div class="kicker">Глава 03</div>
+        <h2 id="title-3">Кого пригласить</h2>
+        <p class="lead">Выбирайте участников по действиям и условиям работы. В компании решение о покупке, оплату и повседневную работу с сервисом часто берут на себя разные люди.</p>
+        <div class="table-box">
+          <table>
+            <caption class="sr-only">Критерии отбора участников</caption>
+            <thead><tr><th scope="col">Кого искать</th><th scope="col">На что обратить внимание</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Завершили задачу</th><td data-label="На что обратить внимание">Недавно прошли нужный путь. Выясните, что им помогло.</td></tr>
+              <tr><th scope="row">Остановились</th><td data-label="На что обратить внимание">Дошли до интересующего шага и ушли. Узнайте, как они решили задачу потом.</td></tr>
+              <tr><th scope="row">Новые клиенты</th><td data-label="На что обратить внимание">Впервые сталкиваются с процессом. Проверьте, что понятно без объяснений.</td></tr>
+              <tr><th scope="row">Опытные клиенты</th><td data-label="На что обратить внимание">Регулярно повторяют задачу. Попросите показать привычные приёмы и исключения.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Вопросы для отбора в B2B</h3>
+        <ul class="bullets">
+          <li>Когда вы в последний раз оформляли электронную подпись?</li>
+          <li>Для кого вы её оформляли? За что отвечали лично?</li>
+          <li>Что сделали самостоятельно? На каком шаге потребовалась помощь?</li>
+          <li>На каком устройстве работали? Был ли у вас свой токен?</li>
+        </ul>
+        <p>Для узкой группы можно запланировать первые 5–6 интервью или около пяти UX-тестов. Продолжайте набор, если встречаются новые важные темы, противоречия или остались непроверенные роли. Маленькая группа может пропустить редкие случаи.</p>
+        <h3>Перед встречей</h3>
+        <div class="task-list">
+          <label class="task hit-area-3"><input type="checkbox" data-organize="goal"><span>Согласовать цель, критерии отбора, время и вознаграждение.</span></label>
+          <label class="task hit-area-3"><input type="checkbox" data-organize="consent"><span>Обсудить добровольность участия и получить отдельное согласие на запись.</span></label>
+          <label class="task hit-area-3"><input type="checkbox" data-organize="data"><span>Подготовить тестовый аккаунт и вымышленные данные. Хранить обезличенные записи в доступном только команде месте.</span></label>
+        </div>
+        <div class="chapter-foot">
+          <label class="done hit-area-3"><input type="checkbox" data-read="3"><span>Глава изучена</span></label>
+          <a href="#s4" class="inline-flex min-h-11 items-center gap-2 font-medium text-accent hover:underline">Дальше<svg class="size-4" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </section>
+      <section class="chapter read" id="s4" aria-labelledby="title-4">
+        <div class="kicker">Глава 04</div>
+        <h2 id="title-4">Как провести интервью</h2>
+        <p class="lead">Отведите около 40 минут на разговор о последнем выпуске электронной подписи. Дайте человеку сначала рассказать историю своими словами, затем уточните детали.</p>
+        <ol class="timeline">
+          <li><span>5 мин</span><div><strong>Знакомство</strong><p>Объясните цель встречи и право пропустить вопрос. Уточните, что входит в обязанности участника.</p></div></li>
+          <li><span>10 мин</span><div><strong>Последний случай</strong><p>«Вспомните, как вы в последний раз оформляли подпись. Что послужило поводом? С чего вы начали?»</p></div></li>
+          <li><span>10 мин</span><div><strong>Препятствия</strong><p>«В какой момент вы остановились? Что попробовали? К кому обратились и какие варианты ещё рассматривали?»</p></div></li>
+          <li><span>10 мин</span><div><strong>Выбор</strong><p>«Как вы определили, какой носитель вам подойдёт? Когда узнали цену? Что повлияло на выбор?»</p></div></li>
+          <li><span>5 мин</span><div><strong>Завершение</strong><p>«Чем всё закончилось? Что осталось непонятным? О чём я забыл спросить?» Поблагодарите участника.</p></div></li>
+        </ol>
+        <h3>Как убрать подсказку из вопроса</h3>
+        <div class="table-box">
+          <table>
+            <caption class="sr-only">Примеры вопросов</caption>
+            <thead><tr><th scope="col">С подсказкой</th><th scope="col">Нейтрально</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Вам было неудобно выбирать токен?</th><td data-label="Нейтрально">Как вы выбирали токен?</td></tr>
+              <tr><th scope="row">Вам понравится короткая форма?</th><td data-label="Нейтрально">Вспомните, как вы заполняли форму в прошлый раз.</td></tr>
+              <tr><th scope="row">Почему вы нажали не туда?</th><td data-label="Нейтрально">Что вы ожидали увидеть после нажатия?</td></tr>
+              <tr><th scope="row">Купили бы по такой цене?</th><td data-label="Нейтрально">Когда вы в последний раз платили за эту задачу? Как выбирали?</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <fieldset class="tool" id="quiz">
+          <legend class="sr-only">Практика интервью</legend>
+          <p class="kicker">Практика</p>
+          <p class="font-semibold">Какой вопрос поможет узнать о реальном опыте?</p>
+          <label><input type="radio" name="quiz" value="forecast">Вам бы понравился новый интерфейс?</label>
+          <label><input type="radio" name="quiz" value="past">Вспомните последний случай. Что вы делали?</label>
+          <label><input type="radio" name="quiz" value="leading">Вы же хотите сократить число шагов?</label>
+          <p id="quiz-result" role="status"></p>
+        </fieldset>
+        <div class="chapter-foot">
+          <label class="done hit-area-3"><input type="checkbox" data-read="4"><span>Глава изучена</span></label>
+          <a href="#s5" class="inline-flex min-h-11 items-center gap-2 font-medium text-accent hover:underline">Дальше<svg class="size-4" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </section>
+      <section class="chapter read" id="s5" aria-labelledby="title-5">
+        <div class="kicker">Глава 05</div>
+        <h2 id="title-5">UX-тест и быстрые итерации RITE</h2>
+        <p class="lead">Дайте человеку реалистичную задачу и понаблюдайте за действиями. Оставьте ему выбор маршрута. Название нужной кнопки подскажет ответ.</p>
+        <h3>Пример задания для интернет-магазина</h3>
+        <blockquote>«Вы собрали товары для дома. На покупку у вас 5 000 ₽. Проверьте корзину и подготовьте заказ к оформлению так, как сделали бы это обычно».</blockquote>
+        <p>После попытки уточните, как участник понял итоговую цену. Может ли он объяснить, какая скидка уже действует, сколько нужно добавить и к какой сумме применится новая скидка?</p>
+        <div class="tool" id="rite">
+          <div class="kicker">Учебный пример</div>
+          <h3>Прогрессивная скидка</h3>
+          <fieldset class="segments">
+            <legend class="sr-only">Этап тестирования</legend>
+            <label><input type="radio" class="sr-only" name="step" value="0" checked><span>Версия 1</span></label>
+            <label><input type="radio" class="sr-only" name="step" value="1"><span>Наблюдение</span></label>
+            <label><input type="radio" class="sr-only" name="step" value="2"><span>Версия 2</span></label>
+            <label><input type="radio" class="sr-only" name="step" value="3"><span>Проверка</span></label>
+          </fieldset>
+          <div class="grid items-center gap-6 sm:grid-cols-2">
+            <div class="basket">
+              <span class="text-sm font-medium">В корзине</span><b class="block text-3xl font-semibold">4 200 ₽</b>
+              <div id="discount">
+                <b>Скидка 5%</b>
+                <div hidden><b>Ещё 800 ₽ до скидки 10%</b><div class="discount-meter"></div><small>Скидка 5% уже действует</small></div>
+              </div>
+            </div>
+            <div aria-live="polite" class="step-info">
+              <div><strong>Что видит клиент?</strong><p>В первой версии показана текущая скидка. Попросите участника объяснить, как изменится цена, если добавить товар.</p></div>
+              <div hidden><strong>Где возникла трудность?</strong><p>Участник вернулся в каталог, затем проверил корзину ещё раз. Он пытается выяснить, сколько не хватает до следующего порога.</p></div>
+              <div hidden><strong>Что поменяли?</strong><p>Показываем недостающие 800 ₽ и поясняем, что текущая скидка уже учтена. Условия акции остаются прежними.</p></div>
+              <div hidden><strong>Как проверить?</strong><p>Дайте ту же задачу новым участникам. Попросите назвать текущую скидку и сумму до следующей ступени. Запишите ответы отдельно для каждой версии.</p></div>
+            </div>
+          </div>
+        </div>
+        <h3>Когда менять прототип</h3>
+        <p>В RITE команда исправляет понятную проблему между сессиями и сразу проверяет новую версию. Сохраните исходный экран, запишите причину и время правки. Когда объяснений несколько, соберите дополнительные наблюдения.</p>
+        <p>Отмечайте самостоятельный результат, успех с подсказкой или остановку. Сравнивайте версии по отдельности. Влияние подсказки на продажи проверяйте отдельным экспериментом.</p>
+        <a class="text-link" href="/new/vsesmart-cashback/#hypotheses">Посмотреть кейс «Всёсмарт»</a>
+        <div class="chapter-foot">
+          <label class="done hit-area-3"><input type="checkbox" data-read="5"><span>Глава изучена</span></label>
+          <a href="#s6" class="inline-flex min-h-11 items-center gap-2 font-medium text-accent hover:underline">Дальше<svg class="size-4" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </section>
+      <section class="chapter read" id="s6" aria-labelledby="title-6">
+        <div class="kicker">Глава 06</div>
+        <h2 id="title-6">От наблюдений к решениям</h2>
+        <p class="lead">Возьмите один эпизод и разделите запись на три части. Что произошло? Как вы это объясняете? Какое изменение поможет проверить объяснение?</p>
+        <div class="table-box">
+          <table>
+            <caption class="sr-only">Разбор эпизодов тестирования корзины</caption>
+            <thead><tr><th scope="col">Наблюдение</th><th scope="col">Объяснение</th><th scope="col">Что проверить</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Покупатель дважды возвращался в каталог и проверял сумму корзины.</th><td data-label="Объяснение">Возможно, он искал порог следующей скидки.</td><td data-label="Что проверить">Показать недостающую сумму в каталоге и корзине.</td></tr>
+              <tr><th scope="row">Покупатель решил, что скидка действует только на добавленный товар.</th><td data-label="Объяснение">Неясно, к какой сумме применяется скидка.</td><td data-label="Что проверить">Показать пример расчёта для всей подходящей части заказа.</td></tr>
+              <tr><th scope="row">Покупатель сразу перешёл к оплате.</th><td data-label="Объяснение">Он уже выбрал всё нужное или спешил.</td><td data-label="Что проверить">Уточнить причину и проверить, не мешает ли подсказка оформить заказ.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Как собрать картину</h3>
+        <ol class="steps">
+          <li>Разбейте записи на эпизоды. Сохраните связь с обезличенным участником, версией и временем на записи.</li>
+          <li>Присвойте короткие метки, например «цена» или «поиск порога». Добавляйте новые темы по ходу разбора.</li>
+          <li>Сравните группы с разными задачами. Найдите случаи, которые противоречат основному объяснению.</li>
+          <li>Опишите ситуацию, действие и возможную потребность. Сформулируйте гипотезу и укажите, что могло бы её опровергнуть.</li>
+        </ol>
+        <aside class="note"><strong>Пример формулировки JTBD</strong>Когда я собрал всё нужное, хочу понять выгоду от небольшой доплаты, чтобы решить, стоит ли добавлять товар. Такую трактовку нужно сверить с поведением и словами покупателей.</aside>
+        <p>Выделяйте сегменты по тому, как люди решают задачу. Если трое из пяти участников запутались, это повод разобраться в барьере. Его распространённость во всей аудитории пока неизвестна.</p>
+        <div class="chapter-foot">
+          <label class="done hit-area-3"><input type="checkbox" data-read="6"><span>Глава изучена</span></label>
+          <a href="#s7" class="inline-flex min-h-11 items-center gap-2 font-medium text-accent hover:underline">Дальше<svg class="size-4" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </section>
+      <section class="chapter read" id="s7" aria-labelledby="title-7">
+        <div class="kicker">Глава 07</div>
+        <h2 id="title-7">Как оценить эффект для бизнеса</h2>
+        <p class="lead">Проведите связь от наблюдения до денег. Например, покупатель видит сумму до следующей скидки, дополняет корзину и оплачивает заказ. Что при этом происходит с прибылью?</p>
+        <div class="table-box">
+          <table>
+            <caption class="sr-only">План проверки для корзины</caption>
+            <thead><tr><th scope="col">Этап</th><th scope="col">Пример со скидкой</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Гипотеза</th><td data-label="Пример со скидкой">Если показать остаток до порога, часть покупателей добавит ещё один нужный товар.</td></tr>
+              <tr><th scope="row">Поведение</th><td data-label="Пример со скидкой">Доля добавлений после показа блока и доля корзин, достигших порога.</td></tr>
+              <tr><th scope="row">Основная метрика</th><td data-label="Пример со скидкой">Маржинальный доход на участника эксперимента с учётом скидок и переменных затрат.</td></tr>
+              <tr><th scope="row">Защитные метрики</th><td data-label="Пример со скидкой">Доля оплат, возвратов и жалоб. Определите допустимые изменения до запуска.</td></tr>
+              <tr><th scope="row">Проверка</th><td data-label="Пример со скидкой">В A/B-тесте сохраните одинаковые условия скидки. Одной группе покажите остаток, другой — прежнюю версию.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Цена ошибки</h3>
+        <p>Представьте две группы по 100 посетителей. В первой 10 заказов приносят по 500 ₽ маржинального дохода. Во второй заказов уже 12, но каждый приносит 380 ₽ после скидки.</p>
+        <div class="comparison">
+          <div><span>Старая корзина</span><strong>50 ₽</strong><small>10 × 500 ₽ / 100</small></div>
+          <div><span>Новая корзина</span><strong>45,60 ₽</strong><small>12 × 380 ₽ / 100</small></div>
+        </div>
+        <p>В этом учебном примере заказов стало больше, а доход на посетителя снизился на 8,8%. По этим числам нельзя судить о статистической значимости. Заранее задайте минимально полезный эффект, необходимую выборку и длительность проверки.</p>
+        <h3>Что включить в отчёт</h3>
+        <p>Начните с решения и его обоснования. Приложите описание выборки, версии, эпизоды, ограничения и контрпримеры. Зафиксируйте следующее действие, ответственного, срок и критерий успеха.</p>
+        <a href="#brief" class="text-link">Перейти к шаблону брифа</a>
+        <div class="chapter-foot">
+          <label class="done hit-area-3"><input type="checkbox" data-read="7"><span>Глава изучена</span></label>
+          <a href="#s8" class="inline-flex min-h-11 items-center gap-2 font-medium text-accent hover:underline">Дальше<svg class="size-4" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </section>
+      <section class="chapter read" id="s8" aria-labelledby="title-8">
+        <div class="kicker">Глава 08</div>
+        <h2 id="title-8">Чек-листы исследования</h2>
+        <p class="lead">Отмечайте выполненные шаги. Исключите методы, которые не нужны в вашем проекте. Если вернёте их позже, прежние отметки сохранятся.</p>
+        <div class="check-tools">
+          <div class="flex items-center justify-between gap-2 font-semibold">
+            <span>Выполнено шагов</span><span class="tabular-nums" id="task-count" aria-live="polite">0 / 62</span>
+          </div>
+          <progress id="task-bar" class="meter" value="0" max="62" aria-label="Выполнено шагов"></progress>
+          <div class="actions">
+            <button id="research-export" class="btn primary"><svg class="size-[18px]" aria-hidden="true"><use href="#i-download"/></svg>Скачать чек-листы</button>
+            <button id="research-reset" class="btn subtle">Сбросить отметки</button>
+          </div>
+        </div>
+        <div id="groups">
+          <details class="checklist" id="list-prep" data-group="prep" open>
+            <summary>
+              <span class="grow"><small>До начала · для всех методов</small><strong>Планирование исследования</strong></span>
+              <span data-total class="text-sm tabular-nums text-muted">0 / 8</span><svg class="size-[18px] shrink-0" aria-hidden="true"><use href="#i-down"/></svg>
+            </summary>
+            <div class="task-list">
+              <label class="task hit-area-3"><input type="checkbox" data-task="prep-01"><span>Зафиксировать продуктовое решение, которое зависит от исследования.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="prep-02"><span>Сформулировать исследовательский вопрос без подсказки нужного ответа.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="prep-03"><span>Собрать аналитику, обращения и выводы прошлых исследований.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="prep-04"><span>Записать гипотезы и свидетельства, которые могли бы их опровергнуть.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="prep-05"><span>Подобрать метод под исследовательский вопрос.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="prep-06"><span>Определить целевые сегменты и критерии включения в выборку.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="prep-07"><span>Согласовать сроки, ресурсы, критерий завершения и ответственных.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="prep-08"><span>Подготовить гайд, пробную сессию и правила хранения данных.</span></label>
+            </div>
+          </details>
+          <details class="checklist" id="list-recruit" data-group="recruit">
+            <summary>
+              <span class="grow"><small>До сессий</small><strong>Рекрутинг и этика</strong></span>
+              <span data-total class="text-sm tabular-nums text-muted">0 / 8</span><svg class="size-[18px] shrink-0" aria-hidden="true"><use href="#i-down"/></svg>
+            </summary>
+            <div class="task-list">
+              <label class="task hit-area-3"><input type="checkbox" data-task="recruit-01"><span>Составить скринер с проверяемыми критериями отбора.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="recruit-02"><span>Не раскрывать желаемые ответы и проверяемую гипотезу в скринере.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="recruit-03"><span>Набрать участников с релевантным опытом и разными сценариями.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="recruit-04"><span>Согласовать время, формат, доступность и вознаграждение.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="recruit-05"><span>Объяснить добровольность участия и возможность прекратить сессию.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="recruit-06"><span>Получить отдельное согласие на запись, если она необходима.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="recruit-07"><span>Назначить анонимные ID и ограничить доступ к персональным данным.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="recruit-08"><span>Проверить связь, оборудование, тестовые аккаунты и резервный план.</span></label>
+            </div>
+          </details>
+          <details class="checklist" id="list-interview" data-group="interview">
+            <summary>
+              <span class="grow"><small>Метод · исследование опыта</small><strong>Глубинное интервью</strong></span>
+              <span data-total class="text-sm tabular-nums text-muted">0 / 8</span><svg class="size-[18px] shrink-0" aria-hidden="true"><use href="#i-down"/></svg>
+            </summary>
+            <label class="skip hit-area-3"><input type="checkbox" data-skip="interview">Исключить этот метод</label>
+            <div class="task-list">
+              <label class="task hit-area-3"><input type="checkbox" data-task="interview-01"><span>Подготовить открытые нейтральные вопросы и вопросы для уточнения.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="interview-02"><span>Начать с знакомства, цели сессии и согласия участника.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="interview-03"><span>Попросить вспомнить последний конкретный случай.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="interview-04"><span>Восстановить последовательность действий, контекст, цели и затруднения.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="interview-05"><span>Уточнять причины и примеры без оценки и наведения на ответ.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="interview-06"><span>Фиксировать цитаты, факты и наблюдения отдельно от интерпретаций.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="interview-07"><span>В конце уточнить, что не было обсуждено, и поблагодарить участника.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="interview-08"><span>Сразу после сессии записать ключевые эпизоды и новые вопросы.</span></label>
+            </div>
+          </details>
+          <details class="checklist" id="list-test" data-group="test">
+            <summary>
+              <span class="grow"><small>Метод · проверка интерфейса</small><strong>Модерируемый UX-тест</strong></span>
+              <span data-total class="text-sm tabular-nums text-muted">0 / 8</span><svg class="size-[18px] shrink-0" aria-hidden="true"><use href="#i-down"/></svg>
+            </summary>
+            <label class="skip hit-area-3"><input type="checkbox" data-skip="test">Исключить этот метод</label>
+            <div class="task-list">
+              <label class="task hit-area-3"><input type="checkbox" data-task="test-01"><span>Определить сценарии и признаки успешного выполнения каждой задачи.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="test-02"><span>Подготовить реалистичный прототип или тестовые данные без личных сведений.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="test-03"><span>На пробной сессии проверить задачи, время и работу прототипа.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="test-04"><span>Объяснить участнику, что проверяем удобство интерфейса.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="test-05"><span>Давать задачи без названий кнопок, путей и подсказок.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="test-06"><span>Наблюдать действия, ошибки, остановки и обходные пути.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="test-07"><span>Фиксировать успех, частичный успех, неуспех и вмешательство модератора отдельно.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="test-08"><span>Задавать уточняющие вопросы после выполнения и сохранить обезличенные свидетельства.</span></label>
+            </div>
+          </details>
+          <details class="checklist" id="list-rite" data-group="rite">
+            <summary>
+              <span class="grow"><small>Метод · тестирование и исправление</small><strong>Быстрые итерации RITE</strong></span>
+              <span data-total class="text-sm tabular-nums text-muted">0 / 8</span><svg class="size-[18px] shrink-0" aria-hidden="true"><use href="#i-down"/></svg>
+            </summary>
+            <label class="skip hit-area-3"><input type="checkbox" data-skip="rite">Исключить этот метод</label>
+            <div class="task-list">
+              <label class="task hit-area-3"><input type="checkbox" data-task="rite-01"><span>Договориться, кто анализирует проблемы и кто может быстро внести правки.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="rite-02"><span>Определить критерии, по которым проблема требует немедленного исправления.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="rite-03"><span>Провести тест текущей версии и записать наблюдения с ID версии.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="rite-04"><span>Отделить очевидные проблемы от неоднозначных случаев, требующих проверки.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="rite-05"><span>Зафиксировать причину правки, ожидаемый эффект и изменённый участок.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="rite-06"><span>Проверить исправление на новых подходящих участниках.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="rite-07"><span>Записать новые ошибки после правок. Разделять результаты разных версий.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="rite-08"><span>Завершить итерации по согласованному критерию и описать оставшиеся риски.</span></label>
+            </div>
+          </details>
+          <details class="checklist" id="list-context" data-group="context">
+            <summary>
+              <span class="grow"><small>Метод · поведение в естественных условиях</small><strong>Контекст и дневниковые исследования</strong></span>
+              <span data-total class="text-sm tabular-nums text-muted">0 / 6</span><svg class="size-[18px] shrink-0" aria-hidden="true"><use href="#i-down"/></svg>
+            </summary>
+            <label class="skip hit-area-3"><input type="checkbox" data-skip="context">Исключить этот метод</label>
+            <div class="task-list">
+              <label class="task hit-area-3"><input type="checkbox" data-task="context-01"><span>Определить исследуемые события, контекст и период наблюдения.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="context-02"><span>Согласовать наблюдение и границы допустимой записи.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="context-03"><span>Подготовить простой дневник или карту наблюдений с полями для контекста.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="context-04"><span>Не вмешиваться в обычные действия без необходимости. Отмечать вмешательства.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="context-05"><span>Фиксировать реальные инструменты, барьеры и обходные пути.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="context-06"><span>Проверить полноту записей и уточнить непонятные эпизоды на финальной встрече.</span></label>
+            </div>
+          </details>
+          <details class="checklist" id="list-analysis" data-group="analysis">
+            <summary>
+              <span class="grow"><small>После сессий</small><strong>Анализ и синтез</strong></span>
+              <span data-total class="text-sm tabular-nums text-muted">0 / 8</span><svg class="size-[18px] shrink-0" aria-hidden="true"><use href="#i-down"/></svg>
+            </summary>
+            <div class="task-list">
+              <label class="task hit-area-3"><input type="checkbox" data-task="analysis-01"><span>Обезличить материалы и связать наблюдения с участником, сценарием и версией.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="analysis-02"><span>Разделить факты, цитаты, интерпретации и предположения.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="analysis-03"><span>Сгруппировать повторяющиеся эпизоды в темы, не теряя первичные свидетельства.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="analysis-04"><span>Проверить различия между сегментами и контрпримеры к основным выводам.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="analysis-05"><span>Оценить влияние проблем на выполнение задачи и уверенность в выводе.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="analysis-06"><span>Сопоставить качественные данные с аналитикой, если она доступна.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="analysis-07"><span>Выделить нерешённые вопросы, ограничения выборки и возможные смещения.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="analysis-08"><span>Сформулировать рекомендации, связанные с конкретными доказательствами.</span></label>
+            </div>
+          </details>
+          <details class="checklist" id="list-report" data-group="report">
+            <summary>
+              <span class="grow"><small>После исследования · продуктовый эффект</small><strong>Отчёт и проверка изменений</strong></span>
+              <span data-total class="text-sm tabular-nums text-muted">0 / 8</span><svg class="size-[18px] shrink-0" aria-hidden="true"><use href="#i-down"/></svg>
+            </summary>
+            <div class="task-list">
+              <label class="task hit-area-3"><input type="checkbox" data-task="report-01"><span>Сверить выводы с исходным исследовательским вопросом.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="report-02"><span>Описать метод, рекрутинг, выборку, версии и ограничения.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="report-03"><span>Показать свидетельства для ключевых выводов без персональных данных.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="report-04"><span>Не выдавать частоту проблем в качественной выборке за частоту во всей аудитории.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="report-05"><span>Приоритизировать изменения и согласовать владельца, срок и следующее действие.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="report-06"><span>Определить ожидаемое изменение поведения и основную продуктовую метрику.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="report-07"><span>Заранее согласовать защитные метрики и критерий успешности эксперимента.</span></label>
+              <label class="task hit-area-3"><input type="checkbox" data-task="report-08"><span>Запланировать повторный тест или количественную проверку и сохранить отчёт.</span></label>
+            </div>
+          </details>
+        </div>
+        <p class="fine">Отметки сохраняются в этом браузере. Скачайте список, чтобы передать его команде.</p>
+        <div class="chapter-foot">
+          <label class="done hit-area-3"><input type="checkbox" data-read="8"><span>Глава изучена</span></label>
+          <a href="#brief" class="inline-flex min-h-11 items-center gap-2 font-medium text-accent hover:underline">К брифу<svg class="size-4" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </section>
+      <section id="brief" class="read">
+        <div class="kicker">Рабочий шаблон</div>
+        <h2>Мой бриф</h2>
+        <p class="lead">Заполните первые три поля до встреч. После исследования добавьте свидетельства, решение и способ измерить эффект.</p>
+        <div id="brief-selection" class="note" hidden>
+          <div class="flex items-center justify-between gap-2">
+            <span class="micro">Стратегия</span>
+            <button class="icon-btn -mr-2" id="remove-strategy" aria-label="Убрать стратегию из брифа"><svg class="size-5" aria-hidden="true"><use href="#i-close"/></svg></button>
+          </div>
+          <strong></strong>
+          <p></p>
+          <button class="text-link" id="reopen">Посмотреть план</button>
+        </div>
+        <a href="#strategies" class="text-link" id="choose-strategy">Выбрать стратегию</a>
+        <div class="mt-6 grid gap-5">
+          <label class="field-label">Решение и цель<textarea class="input" data-field="goal" rows="3" placeholder="Что предстоит решить? Что изменится после исследования?"></textarea></label>
+          <label class="field-label">Данные и метод<textarea class="input" data-field="method" rows="3" placeholder="Что уже известно? Кого, когда и как изучаем?"></textarea></label>
+          <label class="field-label">Гипотезы<textarea class="input" data-field="hypotheses" rows="3" placeholder="Чего мы ожидаем и что опровергнет предположение?"></textarea></label>
+          <label class="field-label">Свидетельства<textarea class="input" data-field="evidence" rows="3" placeholder="Какие эпизоды, цитаты и исключения важны?"></textarea></label>
+          <label class="field-label">Вывод и действие<textarea class="input" data-field="action" rows="3" placeholder="Что меняем, кто отвечает и когда проверяем?"></textarea></label>
+          <label class="field-label">Измерение<textarea class="input" data-field="metrics" rows="3" placeholder="Какую метрику отслеживаем? Какой эффект считаем достаточным?"></textarea></label>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn primary" id="export"><svg class="size-[18px]" aria-hidden="true"><use href="#i-download"/></svg>Скачать бриф</button>
+          <button type="button" class="btn subtle" id="reset">Очистить бриф</button>
+        </div>
+        <p class="fine" id="brief-status">Черновик хранится только в этом браузере. Не указывайте личные данные участников.</p>
+      </section>
+      <section class="read" id="sources">
+        <h2>Источники</h2>
+        <p>В основе методички — рецензия Майи Майровской, открытое оглавление книги К. Ефимова и А. Жичкиной и материалы о методах исследования. Все сценарии и расчёты здесь учебные.</p>
+        <ul class="links">
+          <li><a href="https://habr.com/ru/companies/skbkontur/articles/1121744/" target="_blank" rel="noopener noreferrer">Рецензия UX-исследователя Контура<svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-go"/></svg></a></li>
+          <li><a href="https://qual.education/book" target="_blank" rel="noopener noreferrer">Страница книги и оглавление<svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-go"/></svg></a></li>
+          <li><a href="https://www.nngroup.com/articles/which-ux-research-methods/" target="_blank" rel="noopener noreferrer">NN/g · Карта исследовательских методов<svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-go"/></svg></a></li>
+          <li><a href="https://www.nngroup.com/articles/interview-sample-size/" target="_blank" rel="noopener noreferrer">NN/g · Размер выборки для интервью<svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-go"/></svg></a></li>
+          <li><a href="https://www.nngroup.com/articles/user-interviews/" target="_blank" rel="noopener noreferrer">NN/g · Как проводить интервью<svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-go"/></svg></a></li>
+          <li><a href="https://www.jpattonassociates.com/wp-content/uploads/2015/04/rite_method.pdf" target="_blank" rel="noopener noreferrer">Medlock и соавторы · Метод RITE, PDF<svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-go"/></svg></a></li>
+          <li><a href="https://www.nngroup.com/articles/ux-research-cheat-sheet/" target="_blank" rel="noopener noreferrer">NN/g · Выбор метода на разных этапах<svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-go"/></svg></a></li>
+        </ul>
+      </section>
+      <footer class="read flex flex-wrap items-center justify-between gap-3 text-sm font-medium">
+        <a href="/" class="inline-flex min-h-11 items-center gap-2 hover:text-accent"><svg class="size-4" aria-hidden="true"><use href="#i-back"/></svg>Сергей Бухарев</a>
+        <a href="#start" class="inline-flex min-h-11 items-center gap-1.5 hover:text-accent">Наверх<svg class="size-4" aria-hidden="true"><use href="#i-up"/></svg></a>
+      </footer>
+    </main>
+  </div>
+  <dialog id="finder" aria-label="Поиск по методичке">
+    <div class="flex items-center gap-3 border-b border-edge px-4 py-2">
+      <svg class="size-5 shrink-0 text-muted" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="query" type="search" aria-label="Запрос" autocomplete="off" placeholder="Поиск по методичке" class="h-12 min-w-0 grow" autofocus>
+      <button class="icon-btn" data-close aria-label="Закрыть поиск"><svg class="size-5" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <p id="match-count" class="fine px-5 pt-3" aria-live="polite"></p>
+    <div id="results"></div>
+  </dialog>
+  <dialog id="plan" aria-labelledby="plan-title">
+    <div class="dialog-top">
+      <span class="micro" id="plan-title">Стратегия конкуренции</span>
+      <button class="icon-btn" data-close aria-label="Закрыть стратегию" autofocus><svg class="size-5" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <article data-plan="product" data-suggest="prototype" hidden>
+      <svg class="size-12" aria-hidden="true"><use href="#i-product"/></svg>
+      <h2>Улучшить продукт</h2>
+      <p>Когда конкуренты ведут клиента к результату через десять шагов, попробуйте оставить два. Например, повторить прошлый заказ можно без нового поиска товаров.</p>
+      <dl>
+        <dt>Вопрос исследования</dt><dd>На каком шаге покупатель теряет время и зачем ему этот шаг?</dd>
+        <dt>Как проверить</dt><dd>Сравните два пути к повторному заказу. Дайте покупателям одинаковую задачу в обоих прототипах, меняя порядок показа. Отметьте паузы, ошибки и обращения за помощью.</dd>
+        <dt>Как принять решение</dt><dd>Сравните время до заказа и долю успешных попыток. Сокращайте путь, только если люди по-прежнему замечают ошибки и могут их исправить.</dd>
+      </dl>
+    </article>
+    <article data-plan="pricing" data-suggest="interview" hidden>
+      <svg class="size-12" aria-hidden="true"><use href="#i-pricing"/></svg>
+      <h2>Сменить бизнес-модель</h2>
+      <p>Конкуренты продают подписку за каждого сотрудника. Команде, где одни работают каждый день, а другие только согласуют результат, может подойти единая цена за компанию.</p>
+      <dl>
+        <dt>Вопрос исследования</dt><dd>Как компания решала, за кого покупать доступ, когда в последний раз продлевала подписку?</dd>
+        <dt>Как проверить</dt><dd>Отдельно поговорите с покупателем, администратором и сотрудниками. Изучите прошлый счёт без личных данных. На пилоте предложите реальный выбор между тарифами за место и за команду.</dd>
+        <dt>Как принять решение</dt><dd>Сопоставьте долю оплаченных предложений и доход на компанию с учётом затрат. Проверьте, что новые продажи покрывают потери от перехода действующих клиентов.</dd>
+      </dl>
+    </article>
+    <article data-plan="market" data-suggest="context" hidden>
+      <svg class="size-12" aria-hidden="true"><use href="#i-market"/></svg>
+      <h2>Освоить новый рынок</h2>
+      <p>Крупные сервисы записи могут хорошо работать в столице, но требовать постоянного интернета. В небольших городах с перебоями связи запись всё ещё ведут в тетради.</p>
+      <dl>
+        <dt>Вопрос исследования</dt><dd>Как владельцы салонов в выбранном городе ведут запись, когда пропадает связь?</dd>
+        <dt>Как проверить</dt><dd>Посмотрите, как администраторы работают в течение смены. Сравните две группы с разным качеством связи. Предложите пилот с локальной записью в одном городе.</dd>
+        <dt>Как принять решение</dt><dd>Считайте долю салонов, которые приняли повторную запись и продлили подписку. Оцените стоимость подключения и местной поддержки до выхода в следующий город.</dd>
+      </dl>
+    </article>
+    <article data-plan="service" data-suggest="diary" hidden>
+      <svg class="size-12" aria-hidden="true"><use href="#i-service"/></svg>
+      <h2>Добавить услугу</h2>
+      <p>У сервиса аналитики можно купить доступ к отчётам. Вторая версия предложения включает разбор цифр и консультацию о том, что изменить в рекламе.</p>
+      <dl>
+        <dt>Вопрос исследования</dt><dd>Что клиент сделал после последнего отчёта и где ему понадобился специалист?</dd>
+        <dt>Как проверить</dt><dd>Попросите клиентов вести дневник решений после отчёта. Предложите части новых клиентов платное сопровождение и учитывайте время консультанта на каждый запрос.</dd>
+        <dt>Как принять решение</dt><dd>Сравните продления, время до первого решения и доход после оплаты работы специалиста. Если спрос есть, но сопровождение съедает маржу, ограничьте объём услуги.</dd>
+      </dl>
+    </article>
+    <article data-plan="traffic" data-suggest="ab" hidden>
+      <svg class="size-12" aria-hidden="true"><use href="#i-traffic"/></svg>
+      <h2>Снизить цену привлечения</h2>
+      <p>Люди охотно переходят по объявлению о бесплатном уроке, но уходят с экрана оплаты курса. Проверьте, совпадает ли обещание в рекламе с предложением на сайте.</p>
+      <dl>
+        <dt>Вопрос исследования</dt><dd>Где меняются ожидания клиента между объявлением, посадочной страницей и оплатой?</dd>
+        <dt>Как проверить</dt><dd>Сопоставьте воронки по источникам. В одном канале случайно распределите посетителей между двумя вариантами страницы. Сохраните цену и условия покупки одинаковыми.</dd>
+        <dt>Как принять решение</dt><dd>Считайте стоимость платящего клиента и долю возвратов. Масштабируйте канал, только если покупка окупается. Дешёвых кликов для решения мало.</dd>
+      </dl>
+    </article>
+    <article data-plan="idea" data-suggest="prototype" hidden>
+      <svg class="size-12" aria-hidden="true"><use href="#i-idea"/></svg>
+      <h2>Найти новый подход</h2>
+      <p>Задача остаётся прежней — запомнить новые слова. Вместо списка для зубрёжки предложите короткие сцены из любимого сериала с повторением реплик.</p>
+      <dl>
+        <dt>Вопрос исследования</dt><dd>Как человек в последний раз пытался запомнить слово и что помогло вспомнить его через неделю?</dd>
+        <dt>Как проверить</dt><dd>Дайте двум группам один набор слов на одинаковое время. Одна учит по карточкам, вторая — по сценам. Через неделю проверьте слова в новых фразах без подсказок.</dd>
+        <dt>Как принять решение</dt><dd>Сравните долю верно использованных слов и возвраты к следующему уроку. Если людям веселее, а запоминают они меньше, доработайте упражнение.</dd>
+      </dl>
+    </article>
+    <div class="dialog-actions">
+      <button id="apply-strategy" class="btn primary"><svg class="size-[18px]" aria-hidden="true"><use href="#i-brief"/></svg>Добавить в бриф</button>
+      <button id="plan-method" class="btn plain">К методу<svg class="size-[18px]" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-info">
+    <form method="dialog">
+      <h2 id="confirm-title">Сбросить отметки?</h2>
+      <p class="mt-2 text-muted" id="confirm-info"></p>
+      <div class="actions">
+        <button class="btn subtle" value="cancel" autofocus>Отмена</button>
+        <button class="btn primary" value="confirm" data-confirm>Сбросить</button>
+      </div>
+    </form>
+  </dialog>
+  <p id="message" role="status" aria-atomic="true"></p>
+</body>
+</html>

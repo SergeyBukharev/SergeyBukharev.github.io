@@ -172,6 +172,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://sergeybukharev.github.io/new/research/</loc>
+    <image:image>
+      <image:loc>https://sergeybukharev.github.io/new/research/book.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://sergeybukharev.github.io/rknsim/</loc>
     <image:image>
       <image:loc>https://sergeybukharev.github.io/rknsim/art/rkn-sim-og.png</image:loc>
