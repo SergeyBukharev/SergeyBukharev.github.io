@@ -144,8 +144,8 @@ main, .profile, .case > header, .case figure { min-width: 0; }
   padding: 0 16px;
   background: var(--button);
   color: #141518;
-  font: 500 1rem/1.2 "IBM Plex Mono", monospace;
-  letter-spacing: -.4px;
+  font: 500 1rem/1.2 var(--font-body);
+  letter-spacing: normal;
   box-shadow: none;
   border: none;
   border-radius: 12px;
@@ -156,7 +156,7 @@ main, .profile, .case > header, .case figure { min-width: 0; }
 }
 .case-controls .control { white-space: nowrap; }
 .case-controls .back span:first-child {
-  font: 400 1.65rem/1 "IBM Plex Mono", monospace;
+  font: 400 1.65rem/1 var(--font-body);
   transform: translateY(-2px);
 }
 .case > header { margin-top: 12px; }
@@ -180,8 +180,8 @@ main, .profile, .case > header, .case figure { min-width: 0; }
   padding: 0 20px 12px;
   color: var(--text);
   background: var(--page);
-  font: 400 1rem/1.4 "IBM Plex Mono", monospace;
-  letter-spacing: -.45px;
+  font: 400 1rem/1.4 var(--font-body);
+  letter-spacing: normal;
   overscroll-behavior: contain;
   overflow-y: auto;
 }
@@ -200,8 +200,8 @@ main, .profile, .case > header, .case figure { min-width: 0; }
 #contents h2 {
   margin: 0;
   color: inherit;
-  font: 500 1.18rem/1.25 "IBM Plex Mono", monospace;
-  letter-spacing: inherit;
+  font: 500 1.18rem/1.25 var(--font-heading);
+  letter-spacing: -.5px;
 }
 #contents .close { padding: 0; }
 #contents nav { display: block; margin: 0; padding: 0; height: auto; }
@@ -441,8 +441,8 @@ html:has(dialog[open]) { overflow: hidden; }
   border: 0;
   padding: 0;
   margin: auto;
-  font: 500 1rem/1 "IBM Plex Mono", monospace;
-  letter-spacing: -.5px;
+  font: 500 1rem/1 var(--font-body);
+  letter-spacing: normal;
 }
 [data-theme="light"] #viewer {
   --glass: rgb(255 255 255 / 97%);

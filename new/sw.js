@@ -13,7 +13,7 @@ self.addEventListener('activate', event => {
     await self.clients.claim();
     // The first page may already have loaded the shared fonts before activation.
     const cache = await caches.open(cacheName);
-    await Promise.allSettled(['latin-400', 'cyrillic-400', 'latin-500', 'cyrillic-500'].map(async name => {
+    await Promise.allSettled(['sans-latin', 'sans-cyrillic', 'latin-500', 'cyrillic-500'].map(async name => {
       const request = new Request('/new/fonts/' + name + '.woff2', { cache: 'force-cache' });
       if (!await cache.match(request)) await cache.add(request);
     }));

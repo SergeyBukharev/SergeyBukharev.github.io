@@ -9,7 +9,7 @@
       transform: 'translateX(-50%) translateY(16px)',
       background: 'rgba(20,20,20,0.88)', color: '#fff',
       padding: '10px 22px', borderRadius: '10px',
-      fontSize: '14px', fontFamily: 'Inter, sans-serif',
+      fontSize: '14px', fontFamily: 'var(--font-body)',
       letterSpacing: '0.01em', zIndex: '99999', opacity: '0',
       transition: 'opacity 0.22s ease, transform 0.22s ease',
       pointerEvents: 'none', backdropFilter: 'blur(8px)',
