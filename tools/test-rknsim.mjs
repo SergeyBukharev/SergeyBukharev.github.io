@@ -258,7 +258,7 @@ test('radio progress carries over proportionally on upgrade and never multiplies
   assert.equal(g.tick(14_400_000), 14_400 + 260 * 2 + 180);
 });
 
-test('BANMASTER starts a new VPN round only after the last level of every branch, in any order', () => {
+test('BANMASTER starts a new KVN round only after the last level of every branch, in any order', () => {
   const full = Object.fromEntries(Object.entries(upgrades).map(([key, item]) => [key, item.price.length]));
   for (const last of Object.keys(full)) {
     const levels = {...full, [last]: full[last] - 1};

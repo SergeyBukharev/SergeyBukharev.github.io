@@ -86,7 +86,7 @@ const labels = {
   combo: ['Комбо', 'Combo'],
   server: ['Серверная', 'Server room'],
   satellite: ['Спутник', 'Satellite'],
-  squads: ['Анти VPN отряды', 'Anti-VPN squads'],
+  squads: ['Анти KVN отряды', 'Anti-KVN squads'],
   turbo: ['Турбоклик', 'Turbo click'],
   network: ['Нейросеть', 'Neural net'],
   pulse: ['Импульс', 'Pulse'],
@@ -494,7 +494,7 @@ $('restart-confirm').addEventListener('click', () => {
   pinnedShift = false;
   save();
   render();
-  notice(tr('Новый протокол VPN · Доход ×', 'New VPN protocol · Earnings ×') + game.permanent);
+  notice(tr('Новый протокол KVN · Доход ×', 'New KVN protocol · Earnings ×') + game.permanent);
 });
 
 function updateSettings() {
