@@ -1,5 +1,5 @@
 // Run from the repository root after updating new/ or rknsim/.
-import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 const read = path => readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
 const write = (path, contents) => {
@@ -13,7 +13,27 @@ const engine = digest(read('rknsim/engine.js'));
 write('rknsim/game.js', read('rknsim/game.js').replace(/\.\/engine\.js\?v=[a-f0-9]{8}/, './engine.js?v=' + engine));
 const files = readdirSync('new', { recursive: true }).filter(f => f.endsWith('index.html')).sort()
   .map(f => 'new/' + f.replaceAll('\\', '/'));
-files.push('rknsim/index.html');
+// The original case files remain available at bookmarked /new/ URLs.
+// Publish the same cases at the root and resolve local assets against their source.
+const isCase = html => /<html\b[^>]*\bdata-project=/.test(html);
+const cases = files.filter(file => isCase(read(file)));
+const casePaths = new Set(cases.map(file => '/' + file.slice(0, -10)));
+function publishCase(dir, html) {
+  const publicDir = dir.slice('/new/'.length);
+  const target = publicDir + 'index.html';
+  if (existsSync(target) && !isCase(read(target))) {
+    throw Error('Case URL already occupied, archive the previous page first: /' + publicDir);
+  }
+  const page = html.replaceAll('https://sergeybukharev.github.io/', 'https://buharev.site/')
+    .replace(/\/new\/(?:[\w-]+\/)+(?=["#])/g, path =>
+      casePaths.has(path) ? path.slice(4) : path)
+    .replace(/\b(src|href)="([a-z0-9-]+\.(?:css|js|webp)(?:\?[^"]+)?)"/g, '$1="' + dir + '$2"');
+  mkdirSync(publicDir, { recursive: true });
+  write(target, page);
+  pages.push('/' + publicDir);
+  snapshot.update(page);
+}
+files.push('rknsim/index.html', 'test/case-1/index.html');
 for (const file of files) {
   const dir = '/' + file.slice(0,-10);
   const url = new URL(dir, 'https://portfolio.invalid');
@@ -21,11 +41,12 @@ for (const file of files) {
     (_,prefix,src) => prefix + src + '?v=' + digest(read(new URL(src,url).pathname.slice(1))) + '"');
   write(file,html);
   if (dir === '/new/') write('index.html',html);
+  if (casePaths.has(dir)) publishCase(dir, html);
   pages.push(dir);
   snapshot.update(html);
   for (const [,reference] of html.matchAll(/\b(?:src|poster|href)="([^"]+)"/g)) {
     const resource = new URL(reference,url);
-    if (resource.origin !== url.origin || !/^\/(?:new|rknsim)\//.test(resource.pathname)) continue;
+    if (resource.origin !== url.origin || !/^\/(?:new|rknsim|test\/case-1)\//.test(resource.pathname)) continue;
     const key = resource.pathname + resource.search;
     if (/\.(css|js|woff2?)$/.test(resource.pathname)) core.add(key);
     // Full resolution originals are fetched on demand. The gallery can use its inline preview offline.

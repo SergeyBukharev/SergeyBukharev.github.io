@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sergeybukharev.github.io/sitemap.xml
+Sitemap: https://buharev.site/sitemap.xml

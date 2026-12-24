@@ -1,1063 +1,1075 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
-    <loc>https://sergeybukharev.github.io/</loc>
+    <loc>https://buharev.site/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/avatars/01.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/avatars/01.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/cashback.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/cashback.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/svyaznoy.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/svyaznoy.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/tyter.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/tyter.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/checkout.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/checkout.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/system.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/system.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/vsetak.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/vsetak.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/oiia.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/oiia.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/expedition.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/expedition.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/rknsim.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/rknsim.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/math.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/math.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/web.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/web.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/golos.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/golos.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/mojito-photo.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/mojito-photo.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/chakhokhbili.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://sergeybukharev.github.io/archive/</loc>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/5c0a6ce5484e944d7629bca83dec46a4178848c8_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/6783118992249ba8f9c489bef41ed22c12b6fd5a_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/db4ddbc94635e76d2ee38479c277cc6006fedf6b_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/33a9f788e71e28a71741cc60c57457861e224fe7_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/29382ff0be26dab282fd814cbdb4c3c702ec8941_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/7a72b71034a40a7464e545f27a4e2da5ac4ed4bc_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/578519f1021d69609de4500afb0bc60adad081a4_w_1404.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/197692dcb7f135925154a7e060bdd8bf6522e23d_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/24f68a976d5d6084c3cbb0513daf6edf776ce843_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/ff6a9fd79b9b66e0d0d358a9bb9d3c7aee89e6c1_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/ed4745ac4489d766fbf0a217637bcdba7a246625_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/178bb2aaa8fc665e765cce619ae66cc99b1b001e_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/df036fbde598984e0cfa3499966726c96f630a27_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/dfe6e26765834d557a789c8abebe3e67e0c526ae_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/16309e6973b5eb626f1ab5ac4d17e4551f579b3a_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/f9b897af74a2b3f6d2132cd043eeb64a7fea08ab_w_1832.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/d7bcfdebfe0f95e887cefd9f99061445e52580f0_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/662176fe0a7b9f29320c4fffecdd3dc6eddc24cc_w_1494.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/82fb57a16ac13dff3488f70200ee696847f93fe0_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/af6bb93b641d3a0740411cbfb119f7863bc3d690_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/4d075d092a7641e75975d4af07ca7c97ffcf7329_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/3bcadaeb3ecfff901a1b454db0db4a038ea511a7_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/593013ce04d34b64b3a1d87ed9f434e82403cf41_h_2538.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/chakhokhbili.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/new/ds-svyaznoy/</loc>
+    <loc>https://buharev.site/archive/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/svyaznoy.webp</image:loc>
+      <image:loc>https://buharev.site/images/5c0a6ce5484e944d7629bca83dec46a4178848c8_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/sv-palette.webp</image:loc>
+      <image:loc>https://buharev.site/images/6783118992249ba8f9c489bef41ed22c12b6fd5a_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/sv-components.webp</image:loc>
+      <image:loc>https://buharev.site/images/db4ddbc94635e76d2ee38479c277cc6006fedf6b_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/sv-guide.webp</image:loc>
+      <image:loc>https://buharev.site/images/33a9f788e71e28a71741cc60c57457861e224fe7_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/sv-screens.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://sergeybukharev.github.io/new/ds-vsesmart/</loc>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/system.webp</image:loc>
+      <image:loc>https://buharev.site/images/29382ff0be26dab282fd814cbdb4c3c702ec8941_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/ds-tokens.webp</image:loc>
+      <image:loc>https://buharev.site/images/7a72b71034a40a7464e545f27a4e2da5ac4ed4bc_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/ds-states.webp</image:loc>
+      <image:loc>https://buharev.site/images/578519f1021d69609de4500afb0bc60adad081a4_w_1404.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/ds-catalog.webp</image:loc>
+      <image:loc>https://buharev.site/images/197692dcb7f135925154a7e060bdd8bf6522e23d_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/ds-mobile.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://sergeybukharev.github.io/new/expedition/</loc>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/exp-sketch.webp</image:loc>
+      <image:loc>https://buharev.site/images/24f68a976d5d6084c3cbb0513daf6edf776ce843_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/exp-play.webp</image:loc>
+      <image:loc>https://buharev.site/images/ff6a9fd79b9b66e0d0d358a9bb9d3c7aee89e6c1_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/exp-map.webp</image:loc>
+      <image:loc>https://buharev.site/images/ed4745ac4489d766fbf0a217637bcdba7a246625_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/exp-site.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://sergeybukharev.github.io/new/research/</loc>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/research/book.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://sergeybukharev.github.io/rknsim/</loc>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/rknsim/art/rkn-sim-og.png</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://sergeybukharev.github.io/new/math/</loc>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/math-intro.webp</image:loc>
+      <image:loc>https://buharev.site/images/178bb2aaa8fc665e765cce619ae66cc99b1b001e_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/math-inventory.webp</image:loc>
+      <image:loc>https://buharev.site/images/df036fbde598984e0cfa3499966726c96f630a27_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/math-mail.webp</image:loc>
+      <image:loc>https://buharev.site/images/dfe6e26765834d557a789c8abebe3e67e0c526ae_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/math-map.webp</image:loc>
+      <image:loc>https://buharev.site/images/16309e6973b5eb626f1ab5ac4d17e4551f579b3a_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/f9b897af74a2b3f6d2132cd043eeb64a7fea08ab_w_1832.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/d7bcfdebfe0f95e887cefd9f99061445e52580f0_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/662176fe0a7b9f29320c4fffecdd3dc6eddc24cc_w_1494.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/82fb57a16ac13dff3488f70200ee696847f93fe0_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/af6bb93b641d3a0740411cbfb119f7863bc3d690_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/4d075d092a7641e75975d4af07ca7c97ffcf7329_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/3bcadaeb3ecfff901a1b454db0db4a038ea511a7_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/593013ce04d34b64b3a1d87ed9f434e82403cf41_h_2538.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/new/oiia/</loc>
+    <loc>https://buharev.site/ds-svyaznoy/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/oiia-start.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/svyaznoy.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/oiia-room.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/sv-palette.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/oiia-test.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/sv-components.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/oiia-flow.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/sv-guide.webp</image:loc>
     </image:image>
-  </url>
-  <url>
-    <loc>https://sergeybukharev.github.io/new/tyter/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/tyter.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/sv-screens.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/new/vsesmart-cashback/</loc>
+    <loc>https://buharev.site/ds-vsesmart/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/vs-store.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/system.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/vs-basket.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/ds-tokens.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/vs-old-basket.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/ds-states.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/vs-total.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/ds-catalog.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/ds-mobile.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://buharev.site/expedition/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/exp-sketch.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/exp-play.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/exp-map.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/exp-site.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://buharev.site/new/research/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/new/research/book.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://buharev.site/rknsim/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/rknsim/art/rkn-sim-og.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://buharev.site/math/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/math-intro.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/math-inventory.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/math-mail.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/math-map.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://buharev.site/oiia/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/oiia-start.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/oiia-room.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/oiia-test.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/oiia-flow.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://buharev.site/tyter/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/tyter.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://buharev.site/vsesmart-cashback/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/vs-store.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/vs-basket.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/vs-old-basket.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/vs-total.webp</image:loc>
     </image:image>
     <video:video>
-      <video:thumbnail_loc>https://sergeybukharev.github.io/new/media/vs-discount.webp?v=e73f6468</video:thumbnail_loc>
+      <video:thumbnail_loc>https://buharev.site/new/media/vs-discount.webp?v=e73f6468</video:thumbnail_loc>
       <video:title>Как меняется скидка в корзине «Всёсмарт»</video:title>
       <video:description>При добавлении товаров в корзину шкала заполняется, скидка увеличивается с 5 до 10%, а сумма заказа пересчитывается.</video:description>
-      <video:content_loc>https://sergeybukharev.github.io/new/media/vs-discount.mp4?v=feef4781</video:content_loc>
+      <video:content_loc>https://buharev.site/new/media/vs-discount.mp4?v=feef4781</video:content_loc>
       <video:duration>9</video:duration>
     </video:video>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/new/vsesmart-cashback/progressive-discount/</loc>
+    <loc>https://buharev.site/vsesmart-cashback/progressive-discount/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/vsesmart-cashback/progressive-discount/interview.webp</image:loc>
+      <image:loc>https://buharev.site/new/vsesmart-cashback/progressive-discount/interview.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/vsesmart-cashback/progressive-discount/home.webp</image:loc>
+      <image:loc>https://buharev.site/new/vsesmart-cashback/progressive-discount/home.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/vsesmart-cashback/progressive-discount/cart.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://sergeybukharev.github.io/new/vsesmart-checkout/</loc>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/checkout-journey.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/checkout-steps.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/checkout-tests.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/checkout-order.webp</image:loc>
+      <image:loc>https://buharev.site/new/vsesmart-cashback/progressive-discount/cart.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/new/vsetak/</loc>
+    <loc>https://buharev.site/vsesmart-checkout/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/vs-sketch.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/checkout-journey.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/vs-screens.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/checkout-steps.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/vs-test.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/checkout-tests.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/vs-widget.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://sergeybukharev.github.io/new/web/</loc>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/web-audio.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/web-business.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/web-config.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/web-choice.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/checkout-order.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/agentik/b-demo/</loc>
+    <loc>https://buharev.site/vsetak/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/agentik/b-demo/mascot.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/vs-sketch.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/vs-screens.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/vs-test.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/vs-widget.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/agentik/</loc>
+    <loc>https://buharev.site/web/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/agentik/brand/agentik-og.png</image:loc>
+      <image:loc>https://buharev.site/new/media/web-audio.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/web-business.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/web-config.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/web-choice.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/cases/ds-svyaznoy/</loc>
+    <loc>https://buharev.site/agentik/b-demo/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/7a72b71034a40a7464e545f27a4e2da5ac4ed4bc_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/9a7ffc6a55fb2fc2a99d41c7d6a40dfcd7623310_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/9dd6fa24dc8048c7f55ce9f6c319b5f82fc5f8f9_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/56354971c0d1241b2069821aea2518a9996469d4_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/81717a780105e37089ac7a80e8a9408dc7fdab72_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/a13ee6f1069750ea177488d31d5f9114a6ee7430_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/9ce1808e9a9dd6f719ff8223b010f05ebaf63dda_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/051b1b7c99588772bfdc41fc7ef28dd3669fa5e0_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/e13926bc49a8a8002bf41a2fee019cc4263c0860_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/b91e33fc2f8c546d0b4c735b8b9637d0c446777d_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/897f2abdd83bbd2d6005f5a60909a80b29936ae3_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/0b96016f8fd6a3da8c10e216eeaeea67836d200a_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/f09749b6183bc02497491b26963b417ce2463a7c_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/6deb4141d8199cd397d85fd4c44c0778d6fd7ebe_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/846080460d4fea943b11af71ecb4b6bcf070091d_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/bf2407d1189107b1cf3907947e16a8e98ebccaf8_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/a3123e96d1ca9a309ff8f2b2eb482aff8ad8f000_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/689815401a37734798f855e4dcdaed3dab83d2dc_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/add96b21fd9601ec3d293011da53c49ae30836e2_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/ab87636929d687f26faf311a36b25880f924046e_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/cd0509d0e0bc94f01b7e15dc274c21797e6416b1_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/af6bb93b641d3a0740411cbfb119f7863bc3d690_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/2250ccb9b8173d719a4b644c9d6a38d67a9c0a2a_public.webp</image:loc>
+      <image:loc>https://buharev.site/agentik/b-demo/mascot.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/cases/ds-vsesmart/</loc>
+    <loc>https://buharev.site/agentik/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/33a9f788e71e28a71741cc60c57457861e224fe7_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/35c7ea57b0d8d58fe238411fa63d0aeb13b04c24_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/b5249a0e2109fb310b90c85c2d37ff98d3b4e9cd_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/79acd3c7e3590d03fc9fb4477a66e8c37bf2607b_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/3cc1734ee82e4ee8ab4b48ae43076e3a15a4a1f6_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/0b0d5bc11f1fefbd208a8d3260c17bcc6640599d_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/b197f14dd8eeac73b9b1eb02c7ee1e404e0ed1c2_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/8f2f669c546c7013744065645b5bc4467c2948bb_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/e3ae32045c354ee12fe7ee0c06ddaefa7fc1c3b5_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/6ca5d7c9553d9fec76a180a21003ed16e888a994_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/a971623155dbab1a23f8d0d56bb10328ce419547_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/922eaf7bd717b68067af0b00080c25c22be8abf9_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/f2998d228bc0653b7a55545224bff2edb6840452_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/88d06b7a90929417368ca17502240c3f952ffb0d_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/7ae09a512bcca991c9d6746519000e8a11704ea4_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/a2e69a396a28b571ce73ff9e6c308a9147022378_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/3cfcb3ca244e2226c7a1e4818b3fc83f70d2c1a0_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/33a3a6a1e0737133572860c17df4535947633661_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/5060c895fb5d6d77790974cc3b4b8031a4b2df0b_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/6c8b05a00b037d54bb823acfb7c62eb67e7a5f6d_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/a9f171c25fc2c4d534cbcd5de8ae10f550aaa970_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/c848727f93b7382b2f4eac5c9a10d97ea11614f7_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/1521a11ec4e95cbf690a8838cbd3e8ed622c997f_public.webp</image:loc>
+      <image:loc>https://buharev.site/agentik/brand/agentik-og.png</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/cases/expedition/</loc>
+    <loc>https://buharev.site/cases/ds-svyaznoy/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/29382ff0be26dab282fd814cbdb4c3c702ec8941_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/7a72b71034a40a7464e545f27a4e2da5ac4ed4bc_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/b11ba1627e0d0503a6892af05c4308f59b520c2e_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/9a7ffc6a55fb2fc2a99d41c7d6a40dfcd7623310_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/e1a417f5e3081b978d2b9dffa140569f353137e4_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/9dd6fa24dc8048c7f55ce9f6c319b5f82fc5f8f9_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/a9f36c66a46c65879c08b43c1ac684f5832ffccd_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/56354971c0d1241b2069821aea2518a9996469d4_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/5843e4b2669212a75392ce42739fb746ef026aab_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/81717a780105e37089ac7a80e8a9408dc7fdab72_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/1d7d3d4015db0471cc7410fd7fa919f6a1c4665b_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/a13ee6f1069750ea177488d31d5f9114a6ee7430_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/a7240687a5d0b8c752ef8cdbcb9bd205c556da9b_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/9ce1808e9a9dd6f719ff8223b010f05ebaf63dda_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/88001a3971ce123132415ec99248f47aaa56dfa2_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/051b1b7c99588772bfdc41fc7ef28dd3669fa5e0_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/0296d6feedd933e85fa1515a482b838c34cbc020_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/e13926bc49a8a8002bf41a2fee019cc4263c0860_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/4d4819814820a327b2e4ee04d769f8b54bc1969f_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/b91e33fc2f8c546d0b4c735b8b9637d0c446777d_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/43cf729344b8531755d5de76670c9021d265a8c1_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/897f2abdd83bbd2d6005f5a60909a80b29936ae3_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/7ad8f35c3f915657f080899b2a1da324f6147e1a_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/0b96016f8fd6a3da8c10e216eeaeea67836d200a_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/fda872cfc69bbf2871a5c768441301f79230fbce_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/f09749b6183bc02497491b26963b417ce2463a7c_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/79bb2065345d70fc448753f424dbc79b18fb9f30_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/6deb4141d8199cd397d85fd4c44c0778d6fd7ebe_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/5d5ab255e3e67a7defdafa971399b13672b3e9b5_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/846080460d4fea943b11af71ecb4b6bcf070091d_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/c9bc943a2c52047d839d74d955f1c3936fe65f6f_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/bf2407d1189107b1cf3907947e16a8e98ebccaf8_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/98896d5c29fd6be620cab5eb902d5e1ca8f9cf59_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/a3123e96d1ca9a309ff8f2b2eb482aff8ad8f000_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/0f6dd320ade063776fea3d57cd896a1f73828cb1_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/689815401a37734798f855e4dcdaed3dab83d2dc_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/03aec262ea95669fedd412e0406741de75348338_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/add96b21fd9601ec3d293011da53c49ae30836e2_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/83ab5733aaf0a842a9164eae5ad349e908529a3f_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/ab87636929d687f26faf311a36b25880f924046e_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/88fc51c69fcc5a94361edd1435e6afad3f2c4e15_public.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://sergeybukharev.github.io/cases/oiia/</loc>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/0d202eb38a28ce7627fca770bfee0fe5b3d36fa3_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/cd0509d0e0bc94f01b7e15dc274c21797e6416b1_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/84e9daad45ecfb34cd406d1bb301bf6bcb5f3919_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/af6bb93b641d3a0740411cbfb119f7863bc3d690_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/009a3152469eb9511eaccf6cae2b5f17affcb3d4_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/6da041b212fe00b89bed36eb0111f08c4698c50d_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/4d53a8f4a5ada2544f7c0baefd5afe5dbebada68_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/b009a940dc2aaa9c557b1101c5a2ed9f1e91dceb_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/fec57e26c4c56d8d50783b10088ab749732fe91e_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/a71bf0268373b69954796c32a026e2a80da6a6b7_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/cfe5d0b9c5ab2fb5c5819ca122d2489c8d5ffd82_h_2034.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/c69e140e52f44383124e48213c2c872a29495669_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/b8479b475db593f87ab2e2c6a33f12117ed0f4f6_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/8ea4a8d5cfd5e3d3feeef614a0dd3789c7e51ffe_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/e316757e7f29234887f53ce078efaf642d1ae927_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/2b4c0e1c83704234a2b6d2621dc776b718b2dadb_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/d156c25a26991d005ae2849e0204975d071e6eda_h_1552.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/a6c1bace03423fce8ef3279dfa01c5fce2e5ad16_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/47fd7d40b2e124b34a2f9e9ce11453be65702ce3_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/edb476fbbe930f36e7def0bfb196cf7bdc25072d_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/39ee09d28e6d342ef74f885f396eacd433f4942c_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/21fdc23965ea57bf5efb22381742f77c3aef3e80_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/6b0e6cd92ed1ba69fe990e698467c4b48230758f_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/d04d45fa7d8a1131740a349451f218de9e4362d0_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/c87a1c9ddb41b809c6b1e22e90c89feb9a3954ce_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/ef8ed0678249fb3804e09587e00d0385f17443da_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/e98434c195b0b1e7861b574f07d041e2ff7384ca_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/9b7724ac7b6fa465156eccbe4881b81c73412789_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/c5ba6aa8214f9d4c9ff99711523eb670cd21ad53_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/6822bb0f87a2d5dbc4275043fd9e8fc62b6fe506_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/1b8e2da322d1479364ca296b3b7b054e96fdb65b_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/b1378feea5c7fafd7e62a7470e0c161f12885c0a_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/ed9dfe9ae50f00ea0428ff82c6b842dc82bf7ee4_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/78e6b4bd979a1246703ae5ade92e25f4f4472e1a_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/a46ea6b02c316261954948a4c3aee0e49a6928ee_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/f2886293a56d3a78644dff6d503d32829132e77d_w_256.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/80d0ce7cdc353caa66dcbbd36ffac7e3a9b818d2_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/3682b91ea642d7307b9d81a45793c07ef27f7fdb_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/2250ccb9b8173d719a4b644c9d6a38d67a9c0a2a_public.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/cases/vsesmart-checkout/</loc>
+    <loc>https://buharev.site/cases/ds-vsesmart/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/db4ddbc94635e76d2ee38479c277cc6006fedf6b_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/33a9f788e71e28a71741cc60c57457861e224fe7_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/f4a8801062e9daf44a1e218c9814716f52694e30_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/35c7ea57b0d8d58fe238411fa63d0aeb13b04c24_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/7fb68ecd7d209413320311f6f75884e4d0a80013_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/b5249a0e2109fb310b90c85c2d37ff98d3b4e9cd_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/c306b4ef0026810e1c63584fba137fd7a51926b5_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/79acd3c7e3590d03fc9fb4477a66e8c37bf2607b_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/687d41a068351126bb71262c90c9b977d491addf_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/3cc1734ee82e4ee8ab4b48ae43076e3a15a4a1f6_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/197692dcb7f135925154a7e060bdd8bf6522e23d_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/0b0d5bc11f1fefbd208a8d3260c17bcc6640599d_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/7ae33a9bba8d2d6fcc8a848df420914c4ad2026d_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/b197f14dd8eeac73b9b1eb02c7ee1e404e0ed1c2_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/a60f08794923e954252d5dd3662cf7b817393dc5_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/8f2f669c546c7013744065645b5bc4467c2948bb_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/77d9849e61f4df3fec33d16a62b0f5720aa45305_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/e3ae32045c354ee12fe7ee0c06ddaefa7fc1c3b5_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/fa91d43dc4137175e8f0ff29bb0ad39d37168f60_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/6ca5d7c9553d9fec76a180a21003ed16e888a994_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/c1d4d40789e67c77bd6839737ed095ca325becbb_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/a971623155dbab1a23f8d0d56bb10328ce419547_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/678885c8814de34817bd135068b4cb56ffbfbbdd_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/922eaf7bd717b68067af0b00080c25c22be8abf9_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/ba2a04f819e1de66e6c3462db0ebc4a750244c63_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/f2998d228bc0653b7a55545224bff2edb6840452_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/c38b251126a264efd17308cddbfe006f1ee3957c_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/88d06b7a90929417368ca17502240c3f952ffb0d_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/43dd7732a2a31f5e73b0cc8bb5751455e544ea3d_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/7ae09a512bcca991c9d6746519000e8a11704ea4_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/6985cbfda25eb52dc94a7dad4521b11c67374a7e_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/a2e69a396a28b571ce73ff9e6c308a9147022378_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/66cc3f6402d2f8df986d44f2a903dfff103e8bd7_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/3cfcb3ca244e2226c7a1e4818b3fc83f70d2c1a0_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/c8550581cf644b14d9e45518afb1750bc6278bb5_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/33a3a6a1e0737133572860c17df4535947633661_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/256a9fef736abc9dbf0f9000147a2cdfb999216a_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/5060c895fb5d6d77790974cc3b4b8031a4b2df0b_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/fe8cb29aa6869473819f4571ecf377958f49dfb5_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/6c8b05a00b037d54bb823acfb7c62eb67e7a5f6d_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/2250ccb9b8173d719a4b644c9d6a38d67a9c0a2a_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/a9f171c25fc2c4d534cbcd5de8ae10f550aaa970_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/3d784ff4624502420289d0babf2770af89a9e655_public.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://sergeybukharev.github.io/cases/vsetak/</loc>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/5c0a6ce5484e944d7629bca83dec46a4178848c8_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/c848727f93b7382b2f4eac5c9a10d97ea11614f7_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/f48dfa8f86bb6639c99d444c9389394fae66b136_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/a1b06739607da694453ef5144953f996c8c6af04_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/d62ce3065c292eab31e7a17b5e9929c4e26f29ca_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/b0c91f02f2e5d2fbf2dca890087c2f83ddf470fd_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/3591459f85e6a04d93f63afe10fdaa89d0eab8e1_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/bfe9a6c23bf7491e32003321f51777039b7f4bd4_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/8f9c980265958b9b1266b09b880bc41976151759_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/bc75cca6ce5ade4faa4a2ba836dad6bd87ccd97b_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/76da873d7e60ae4d2847d2f3a9660f4a477f5fbb_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/330af9d5461b8478dda868c8dfcabbba64e2f427_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/466e0cb10bd68962ebe0b56fff56a5092d136051_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/61b0c4e65b61d88f9be670326a09558405d9c019_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/7920301ded08d816854414f1f76d5bfc3b8c16e4_w_1398.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/3fe52285b461dcbcb78c2b3fba3c04f3eff1a10d_h_924.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/197692dcb7f135925154a7e060bdd8bf6522e23d_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/ff6a9fd79b9b66e0d0d358a9bb9d3c7aee89e6c1_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/107f69d85f11846b2b8b50d2607ca4c35804b8ba_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/c8fc941dba8ea32998f3c84baf2a1e342f751551_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/7841ff9b07c22207f6ee56dca5f65551ea4614e5_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/c5b6ae57f6fc8e56c385ccb960fff457a7dab3fc_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/5f1f266fe99a146a5fde6707041fc7dccd17cee1_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/02586010c6952b09f2cc21296f94a656d5400786_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/1521a11ec4e95cbf690a8838cbd3e8ed622c997f_public.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/lab/</loc>
+    <loc>https://buharev.site/cases/expedition/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/83ab5733aaf0a842a9164eae5ad349e908529a3f_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/29382ff0be26dab282fd814cbdb4c3c702ec8941_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/4d075d092a7641e75975d4af07ca7c97ffcf7329_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/b11ba1627e0d0503a6892af05c4308f59b520c2e_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/84e9daad45ecfb34cd406d1bb301bf6bcb5f3919_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/e1a417f5e3081b978d2b9dffa140569f353137e4_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/167b911889b7fb88da320b75b16728d7e732c297_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/a9f36c66a46c65879c08b43c1ac684f5832ffccd_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/9ba618564d351ef84354ac904bd0294643652509_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/5843e4b2669212a75392ce42739fb746ef026aab_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/a5ad2d2d0adfa193cd97bcd8593f81fc008ed28d_w_1154.webp</image:loc>
+      <image:loc>https://buharev.site/images/1d7d3d4015db0471cc7410fd7fa919f6a1c4665b_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/b8479b475db593f87ab2e2c6a33f12117ed0f4f6_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/a7240687a5d0b8c752ef8cdbcb9bd205c556da9b_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/c0f84b8958f60d9db5e95a595731f0791bf639b9_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/88001a3971ce123132415ec99248f47aaa56dfa2_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/ec2952d23d2b73410ace7d9b4df19c31e9312ff7_h_112.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://sergeybukharev.github.io/links/</loc>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/a606a8c990a9b85f5eaf7889571a2434b4273fa2_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/0296d6feedd933e85fa1515a482b838c34cbc020_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/5bc069cc48b32f85f33ebf17e287bd9d8388ae93_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/4d4819814820a327b2e4ee04d769f8b54bc1969f_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/075693f5046a94889a119df64811829c1265e666_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/43cf729344b8531755d5de76670c9021d265a8c1_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/9557e0ca48b62a9ce4b6d6a8eb716b9f22f9cbf2_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/7ad8f35c3f915657f080899b2a1da324f6147e1a_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/212e6e23f7c3a6e7d596663eb3928712a59c3c7d_h_608.webp</image:loc>
+      <image:loc>https://buharev.site/images/fda872cfc69bbf2871a5c768441301f79230fbce_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/d951cb3418be5be8ffdc3e6829879fe0cb7fdeb4_w_1100.webp</image:loc>
+      <image:loc>https://buharev.site/images/79bb2065345d70fc448753f424dbc79b18fb9f30_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/619060c4d66b0df15f294f9fa472b5be74c69d9e_h_608.webp</image:loc>
+      <image:loc>https://buharev.site/images/5d5ab255e3e67a7defdafa971399b13672b3e9b5_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/ed1531bf010fc66327b3d6cda13e5e4af82cfdfc_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/c9bc943a2c52047d839d74d955f1c3936fe65f6f_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/f6ec8d4fbe6f0f2fb4e4be4bb16947ceaa6b536a_w_1100.webp</image:loc>
+      <image:loc>https://buharev.site/images/98896d5c29fd6be620cab5eb902d5e1ca8f9cf59_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/b428dca79d91491b5c1ad75887ae9f32839e56ab_h_608.webp</image:loc>
+      <image:loc>https://buharev.site/images/0f6dd320ade063776fea3d57cd896a1f73828cb1_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/df4bf49dc8917fc6ee213d13df6ecfcd6d0cc32b_h_608.webp</image:loc>
+      <image:loc>https://buharev.site/images/03aec262ea95669fedd412e0406741de75348338_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/7c018c100a699343bcc8bfa8bb1d9b3d349b29a8_h_608.webp</image:loc>
+      <image:loc>https://buharev.site/images/83ab5733aaf0a842a9164eae5ad349e908529a3f_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/4d202d8a28d4fc82b57c8fda7e6963a516b982aa_h_608.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/2f3e7fbd6fb82bff478ff006e4182a554a8a40ac_w_1100.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/21f2f190e99b77e96f966f63f3b8fee98a40c72b_w_1100.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/7671c81521aa4df77561097e4b1deae4f6bd05ff_w_1100.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/441a9176fe199f840ec47f31584df54b85ee12df_w_1100.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/7d1467dcba5063370655b25d51b382416d5efff5_w_1100.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/0fb7223be4657dd0f372612d8e001d6a69d8221f_w_1100.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/95d8ec4d88e75243cbeead181cea84e4b6feb421_w_1100.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/eb80fc94338da28f606decf182442824f1181cb1_h_608.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/887fe6e002bc65e2a93809b1ebbaeeb9d51046d7_w_1100.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/26f60673843c4531f1e92290f0127ca046088915_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/ebf65f968681d26629cfd39c23d353a769faaace_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/70d33a03c100bb6a5f0bc37dabb37bf257ed597b_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/9612dc076fec4c47e1c9daedddc3649e4f9a3779_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/322663e182e991060eac328d81b52dd32def14ee_h_608.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/6559dee4c09a01ebac5b58e24aee459ddc560c94_h_608.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/12218f730358f4ff8fa8d55471fefdf4087689cd_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/a67f8982b9277b95a22c2741b43ae6e5f09dbedb_h_612.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/917e08b019b0b9b05827616bf911495227008eac_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/8473bcf48fb9a7c851c53151fedd2ebb637b405c_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/d86881391ba858075894af798a9128cb2c2b3d4c_w_1100.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/df66c2b01b3a5c62e170e90957fe33ea8354d65f_h_608.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/666b0902cbe93b369539c9dfbed3d8a3fb0fad9e_w_1100.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/c8dafb522842d2972685b5ecce41d3e47218a6ae_w_1100.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/51291af59664359f95ea89b8effdbb0784cd8aa4_h_608.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/06fc477575dccfe609323d6ce306edf3d8d87dc9_w_1100.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/1b1b5b01c25192a2105288568b4d25cad4ca9180_w_1100.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/3f932c1a66ac3c850b9c807b0f943f83803ddcbc_h_616.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/48a28b238f4ed27ef41503829946bb973bffbc2c_w_1100.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/9387f6e5b97ccbd9c8aee2542f4ccfc48096f4e0_w_1104.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/41c50c8f06922eb24f41dd63a6bed6a53aae7937_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/6aa75ce8450c4e4e130a651ead7fecc88c173647_h_608.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/0b0c031194b6b7e8fac3fc76ac75f95636ff27cd_w_1290.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/076c62747c1c2a311a66883d0a830fa455ec4a5c_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/807071c8fd67aafa78871a5bd5f1b7b672db2864_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/34b16012af85eb3496ecf30defe041dad6670caf_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/11d9fc0c124d565d11990e9ad1ec63759e16fd33_public.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/b1bbe75bf9773e4dfe667660c8945f9056de8a52_h_612.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/39d6508f99920f2de115fa9649f4f9e1641c029e_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/88fc51c69fcc5a94361edd1435e6afad3f2c4e15_public.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/math/</loc>
+    <loc>https://buharev.site/cases/oiia/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/662176fe0a7b9f29320c4fffecdd3dc6eddc24cc_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/0d202eb38a28ce7627fca770bfee0fe5b3d36fa3_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/d7bcfdebfe0f95e887cefd9f99061445e52580f0_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/84e9daad45ecfb34cd406d1bb301bf6bcb5f3919_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/a541fe4d2cdcdd1230b028b8f7b8d4aef92af674_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/009a3152469eb9511eaccf6cae2b5f17affcb3d4_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/f9b897af74a2b3f6d2132cd043eeb64a7fea08ab_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/6da041b212fe00b89bed36eb0111f08c4698c50d_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/45b4c20e80c48480de666105a85ab077be460678_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/4d53a8f4a5ada2544f7c0baefd5afe5dbebada68_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/14c4f844f63802bd8eb19c7dab32f3b9338c7755_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/b009a940dc2aaa9c557b1101c5a2ed9f1e91dceb_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/5d8ec9744122dae132547b4ce74b8af59a821df2_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/fec57e26c4c56d8d50783b10088ab749732fe91e_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/857c481838e678b286f18529288957cabe5dcdc1_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/a71bf0268373b69954796c32a026e2a80da6a6b7_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/43c4388da92129a4b52ed333f6a7c4fc1ceb34d2_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/cfe5d0b9c5ab2fb5c5819ca122d2489c8d5ffd82_h_2034.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/8dba12a9012084119100e79a7125efd09e3e12f2_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/c69e140e52f44383124e48213c2c872a29495669_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/b8479b475db593f87ab2e2c6a33f12117ed0f4f6_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/8ea4a8d5cfd5e3d3feeef614a0dd3789c7e51ffe_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/e316757e7f29234887f53ce078efaf642d1ae927_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/2b4c0e1c83704234a2b6d2621dc776b718b2dadb_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/d156c25a26991d005ae2849e0204975d071e6eda_h_1552.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/a6c1bace03423fce8ef3279dfa01c5fce2e5ad16_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/47fd7d40b2e124b34a2f9e9ce11453be65702ce3_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/edb476fbbe930f36e7def0bfb196cf7bdc25072d_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/39ee09d28e6d342ef74f885f396eacd433f4942c_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/21fdc23965ea57bf5efb22381742f77c3aef3e80_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/6b0e6cd92ed1ba69fe990e698467c4b48230758f_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/d04d45fa7d8a1131740a349451f218de9e4362d0_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/c87a1c9ddb41b809c6b1e22e90c89feb9a3954ce_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/ef8ed0678249fb3804e09587e00d0385f17443da_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/e98434c195b0b1e7861b574f07d041e2ff7384ca_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/9b7724ac7b6fa465156eccbe4881b81c73412789_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/c5ba6aa8214f9d4c9ff99711523eb670cd21ad53_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/6822bb0f87a2d5dbc4275043fd9e8fc62b6fe506_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/1b8e2da322d1479364ca296b3b7b054e96fdb65b_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/b1378feea5c7fafd7e62a7470e0c161f12885c0a_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/ed9dfe9ae50f00ea0428ff82c6b842dc82bf7ee4_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/78e6b4bd979a1246703ae5ade92e25f4f4472e1a_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/a46ea6b02c316261954948a4c3aee0e49a6928ee_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/f2886293a56d3a78644dff6d503d32829132e77d_w_256.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/80d0ce7cdc353caa66dcbbd36ffac7e3a9b818d2_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/3682b91ea642d7307b9d81a45793c07ef27f7fdb_public.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/web/</loc>
+    <loc>https://buharev.site/cases/vsesmart-checkout/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/593013ce04d34b64b3a1d87ed9f434e82403cf41_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/db4ddbc94635e76d2ee38479c277cc6006fedf6b_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/10d85f7c1ed6de20707f67d3c6023ec778846402_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/f4a8801062e9daf44a1e218c9814716f52694e30_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/7be306e3562ded046ac61d5229150e7995811d47_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/7fb68ecd7d209413320311f6f75884e4d0a80013_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/155c91b37809a27b305c90ecd1370db47a9fc1fe_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/c306b4ef0026810e1c63584fba137fd7a51926b5_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/895759a6f07c081a69c741e5fe538352acc6e7c1_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/687d41a068351126bb71262c90c9b977d491addf_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/a0f93951224511493d531e507bc003e6c8a48b11_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/197692dcb7f135925154a7e060bdd8bf6522e23d_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/da587c2ca4ee7654c621ceb816371155dac08fc2_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/7ae33a9bba8d2d6fcc8a848df420914c4ad2026d_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/6b0f0495e40c20e84661831181990654af7f1d1d_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/a60f08794923e954252d5dd3662cf7b817393dc5_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/df983c5956a4e77c222e51f53e44b1ab87349d28_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/77d9849e61f4df3fec33d16a62b0f5720aa45305_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/44b41611d322ce9c9c682f18a54e11d0295cc6ad_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/fa91d43dc4137175e8f0ff29bb0ad39d37168f60_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/eca0fb110393e92a83fcb6758256af5f41574c94_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/c1d4d40789e67c77bd6839737ed095ca325becbb_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/592c02d07dfbd3b54f74a0bdb1b2a374a6312fbb_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/678885c8814de34817bd135068b4cb56ffbfbbdd_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/ee95a96438b48e8c958319df3487017efb5d144d_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/ba2a04f819e1de66e6c3462db0ebc4a750244c63_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/43373f86d7a46ee45c05894b9d5ff083bd596766_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/c38b251126a264efd17308cddbfe006f1ee3957c_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/31c0666ceb971eb590156b97c5ffbd0ec1180c8e_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/43dd7732a2a31f5e73b0cc8bb5751455e544ea3d_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/9c6fb86a52c7ba4010e6fa3e7c5a5b1afe2d97aa_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/6985cbfda25eb52dc94a7dad4521b11c67374a7e_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/3cae60fd87cf676e07144c0999a32525028c7247_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/66cc3f6402d2f8df986d44f2a903dfff103e8bd7_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/61f21d17631a660b8b9cde2c5c7029580e59ed40_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/c8550581cf644b14d9e45518afb1750bc6278bb5_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/922e6c4903b614208c9fda125c0349da7aeb1bd2_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/256a9fef736abc9dbf0f9000147a2cdfb999216a_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/7dbaa0fcc9891d90b8b98b2da940843283708e21_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/fe8cb29aa6869473819f4571ecf377958f49dfb5_public.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/images/0902a2a369a82440038c4ffb8646f273f1cb9eb4_public.webp</image:loc>
+      <image:loc>https://buharev.site/images/2250ccb9b8173d719a4b644c9d6a38d67a9c0a2a_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/3d784ff4624502420289d0babf2770af89a9e655_public.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/GOLOS/</loc>
+    <loc>https://buharev.site/cases/vsetak/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/images/5c0a6ce5484e944d7629bca83dec46a4178848c8_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/f48dfa8f86bb6639c99d444c9389394fae66b136_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/a1b06739607da694453ef5144953f996c8c6af04_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/d62ce3065c292eab31e7a17b5e9929c4e26f29ca_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/b0c91f02f2e5d2fbf2dca890087c2f83ddf470fd_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/3591459f85e6a04d93f63afe10fdaa89d0eab8e1_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/bfe9a6c23bf7491e32003321f51777039b7f4bd4_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/8f9c980265958b9b1266b09b880bc41976151759_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/bc75cca6ce5ade4faa4a2ba836dad6bd87ccd97b_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/76da873d7e60ae4d2847d2f3a9660f4a477f5fbb_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/330af9d5461b8478dda868c8dfcabbba64e2f427_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/466e0cb10bd68962ebe0b56fff56a5092d136051_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/61b0c4e65b61d88f9be670326a09558405d9c019_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/7920301ded08d816854414f1f76d5bfc3b8c16e4_w_1398.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/3fe52285b461dcbcb78c2b3fba3c04f3eff1a10d_h_924.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/197692dcb7f135925154a7e060bdd8bf6522e23d_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/ff6a9fd79b9b66e0d0d358a9bb9d3c7aee89e6c1_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/107f69d85f11846b2b8b50d2607ca4c35804b8ba_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/c8fc941dba8ea32998f3c84baf2a1e342f751551_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/7841ff9b07c22207f6ee56dca5f65551ea4614e5_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/c5b6ae57f6fc8e56c385ccb960fff457a7dab3fc_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/5f1f266fe99a146a5fde6707041fc7dccd17cee1_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/02586010c6952b09f2cc21296f94a656d5400786_public.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://buharev.site/lab/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/images/83ab5733aaf0a842a9164eae5ad349e908529a3f_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/4d075d092a7641e75975d4af07ca7c97ffcf7329_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/84e9daad45ecfb34cd406d1bb301bf6bcb5f3919_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/167b911889b7fb88da320b75b16728d7e732c297_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/9ba618564d351ef84354ac904bd0294643652509_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/a5ad2d2d0adfa193cd97bcd8593f81fc008ed28d_w_1154.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/b8479b475db593f87ab2e2c6a33f12117ed0f4f6_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/c0f84b8958f60d9db5e95a595731f0791bf639b9_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/ec2952d23d2b73410ace7d9b4df19c31e9312ff7_h_112.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://buharev.site/links/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/images/a606a8c990a9b85f5eaf7889571a2434b4273fa2_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/5bc069cc48b32f85f33ebf17e287bd9d8388ae93_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/075693f5046a94889a119df64811829c1265e666_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/9557e0ca48b62a9ce4b6d6a8eb716b9f22f9cbf2_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/212e6e23f7c3a6e7d596663eb3928712a59c3c7d_h_608.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/d951cb3418be5be8ffdc3e6829879fe0cb7fdeb4_w_1100.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/619060c4d66b0df15f294f9fa472b5be74c69d9e_h_608.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/ed1531bf010fc66327b3d6cda13e5e4af82cfdfc_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/f6ec8d4fbe6f0f2fb4e4be4bb16947ceaa6b536a_w_1100.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/b428dca79d91491b5c1ad75887ae9f32839e56ab_h_608.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/df4bf49dc8917fc6ee213d13df6ecfcd6d0cc32b_h_608.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/7c018c100a699343bcc8bfa8bb1d9b3d349b29a8_h_608.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/4d202d8a28d4fc82b57c8fda7e6963a516b982aa_h_608.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/2f3e7fbd6fb82bff478ff006e4182a554a8a40ac_w_1100.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/21f2f190e99b77e96f966f63f3b8fee98a40c72b_w_1100.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/7671c81521aa4df77561097e4b1deae4f6bd05ff_w_1100.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/441a9176fe199f840ec47f31584df54b85ee12df_w_1100.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/7d1467dcba5063370655b25d51b382416d5efff5_w_1100.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/0fb7223be4657dd0f372612d8e001d6a69d8221f_w_1100.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/95d8ec4d88e75243cbeead181cea84e4b6feb421_w_1100.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/eb80fc94338da28f606decf182442824f1181cb1_h_608.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/887fe6e002bc65e2a93809b1ebbaeeb9d51046d7_w_1100.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/26f60673843c4531f1e92290f0127ca046088915_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/ebf65f968681d26629cfd39c23d353a769faaace_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/70d33a03c100bb6a5f0bc37dabb37bf257ed597b_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/9612dc076fec4c47e1c9daedddc3649e4f9a3779_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/322663e182e991060eac328d81b52dd32def14ee_h_608.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/6559dee4c09a01ebac5b58e24aee459ddc560c94_h_608.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/12218f730358f4ff8fa8d55471fefdf4087689cd_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/a67f8982b9277b95a22c2741b43ae6e5f09dbedb_h_612.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/917e08b019b0b9b05827616bf911495227008eac_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/8473bcf48fb9a7c851c53151fedd2ebb637b405c_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/d86881391ba858075894af798a9128cb2c2b3d4c_w_1100.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/df66c2b01b3a5c62e170e90957fe33ea8354d65f_h_608.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/666b0902cbe93b369539c9dfbed3d8a3fb0fad9e_w_1100.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/c8dafb522842d2972685b5ecce41d3e47218a6ae_w_1100.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/51291af59664359f95ea89b8effdbb0784cd8aa4_h_608.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/06fc477575dccfe609323d6ce306edf3d8d87dc9_w_1100.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/1b1b5b01c25192a2105288568b4d25cad4ca9180_w_1100.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/3f932c1a66ac3c850b9c807b0f943f83803ddcbc_h_616.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/48a28b238f4ed27ef41503829946bb973bffbc2c_w_1100.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/9387f6e5b97ccbd9c8aee2542f4ccfc48096f4e0_w_1104.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/41c50c8f06922eb24f41dd63a6bed6a53aae7937_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/6aa75ce8450c4e4e130a651ead7fecc88c173647_h_608.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/0b0c031194b6b7e8fac3fc76ac75f95636ff27cd_w_1290.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/076c62747c1c2a311a66883d0a830fa455ec4a5c_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/807071c8fd67aafa78871a5bd5f1b7b672db2864_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/34b16012af85eb3496ecf30defe041dad6670caf_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/11d9fc0c124d565d11990e9ad1ec63759e16fd33_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/b1bbe75bf9773e4dfe667660c8945f9056de8a52_h_612.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/39d6508f99920f2de115fa9649f4f9e1641c029e_public.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://buharev.site/archive/math/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/images/662176fe0a7b9f29320c4fffecdd3dc6eddc24cc_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/d7bcfdebfe0f95e887cefd9f99061445e52580f0_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/a541fe4d2cdcdd1230b028b8f7b8d4aef92af674_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/f9b897af74a2b3f6d2132cd043eeb64a7fea08ab_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/45b4c20e80c48480de666105a85ab077be460678_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/14c4f844f63802bd8eb19c7dab32f3b9338c7755_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/5d8ec9744122dae132547b4ce74b8af59a821df2_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/857c481838e678b286f18529288957cabe5dcdc1_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/43c4388da92129a4b52ed333f6a7c4fc1ceb34d2_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/8dba12a9012084119100e79a7125efd09e3e12f2_public.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://buharev.site/archive/web/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/images/593013ce04d34b64b3a1d87ed9f434e82403cf41_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/10d85f7c1ed6de20707f67d3c6023ec778846402_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/7be306e3562ded046ac61d5229150e7995811d47_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/155c91b37809a27b305c90ecd1370db47a9fc1fe_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/895759a6f07c081a69c741e5fe538352acc6e7c1_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/a0f93951224511493d531e507bc003e6c8a48b11_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/da587c2ca4ee7654c621ceb816371155dac08fc2_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/6b0f0495e40c20e84661831181990654af7f1d1d_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/df983c5956a4e77c222e51f53e44b1ab87349d28_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/44b41611d322ce9c9c682f18a54e11d0295cc6ad_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/eca0fb110393e92a83fcb6758256af5f41574c94_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/592c02d07dfbd3b54f74a0bdb1b2a374a6312fbb_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/ee95a96438b48e8c958319df3487017efb5d144d_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/43373f86d7a46ee45c05894b9d5ff083bd596766_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/31c0666ceb971eb590156b97c5ffbd0ec1180c8e_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/9c6fb86a52c7ba4010e6fa3e7c5a5b1afe2d97aa_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/3cae60fd87cf676e07144c0999a32525028c7247_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/61f21d17631a660b8b9cde2c5c7029580e59ed40_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/922e6c4903b614208c9fda125c0349da7aeb1bd2_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/7dbaa0fcc9891d90b8b98b2da940843283708e21_public.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/images/0902a2a369a82440038c4ffb8646f273f1cb9eb4_public.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://buharev.site/GOLOS/</loc>
+  </url>
+  <url>
+    <loc>https://buharev.site/test/case-1/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/vs-store.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/test/case-1/speaker.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/test/case-1/plug.webp</image:loc>
+    </image:image>
   </url>
 </urlset>

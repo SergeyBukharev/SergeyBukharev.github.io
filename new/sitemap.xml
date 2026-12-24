@@ -1,229 +1,241 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
-    <loc>https://sergeybukharev.github.io/</loc>
+    <loc>https://buharev.site/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/avatars/01.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/avatars/01.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/cashback.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/cashback.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/svyaznoy.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/svyaznoy.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/tyter.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/tyter.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/checkout.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/checkout.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/system.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/system.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/vsetak.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/vsetak.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/oiia.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/oiia.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/expedition.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/expedition.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/rknsim.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/rknsim.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/math.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/math.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/web.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/web.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/golos.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/golos.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/mojito-photo.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/mojito-photo.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/chakhokhbili.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://sergeybukharev.github.io/new/ds-svyaznoy/</loc>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/svyaznoy.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/sv-palette.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/sv-components.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/sv-guide.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/sv-screens.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/chakhokhbili.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/new/ds-vsesmart/</loc>
+    <loc>https://buharev.site/ds-svyaznoy/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/system.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/svyaznoy.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/ds-tokens.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/sv-palette.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/ds-states.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/sv-components.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/ds-catalog.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/sv-guide.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/ds-mobile.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://sergeybukharev.github.io/new/expedition/</loc>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/exp-sketch.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/exp-play.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/exp-map.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/exp-site.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/sv-screens.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/new/research/</loc>
+    <loc>https://buharev.site/ds-vsesmart/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/research/book.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/system.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/ds-tokens.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/ds-states.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/ds-catalog.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/ds-mobile.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/rknsim/</loc>
+    <loc>https://buharev.site/expedition/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/rknsim/art/rkn-sim-og.png</image:loc>
+      <image:loc>https://buharev.site/new/media/full/exp-sketch.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/exp-play.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/exp-map.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/exp-site.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/new/math/</loc>
+    <loc>https://buharev.site/new/research/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/math-intro.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/math-inventory.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/math-mail.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/math-map.webp</image:loc>
+      <image:loc>https://buharev.site/new/research/book.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/new/oiia/</loc>
+    <loc>https://buharev.site/rknsim/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/oiia-start.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/oiia-room.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/oiia-test.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/oiia-flow.webp</image:loc>
+      <image:loc>https://buharev.site/rknsim/art/rkn-sim-og.png</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/new/tyter/</loc>
+    <loc>https://buharev.site/math/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/tyter.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/math-intro.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/math-inventory.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/math-mail.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/math-map.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/new/vsesmart-cashback/</loc>
+    <loc>https://buharev.site/oiia/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/vs-store.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/oiia-start.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/vs-basket.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/oiia-room.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/vs-old-basket.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/oiia-test.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/vs-total.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/oiia-flow.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://buharev.site/tyter/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/tyter.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://buharev.site/vsesmart-cashback/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/vs-store.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/vs-basket.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/vs-old-basket.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/vs-total.webp</image:loc>
     </image:image>
     <video:video>
-      <video:thumbnail_loc>https://sergeybukharev.github.io/new/media/vs-discount.webp?v=e73f6468</video:thumbnail_loc>
+      <video:thumbnail_loc>https://buharev.site/new/media/vs-discount.webp?v=e73f6468</video:thumbnail_loc>
       <video:title>Как меняется скидка в корзине «Всёсмарт»</video:title>
       <video:description>При добавлении товаров в корзину шкала заполняется, скидка увеличивается с 5 до 10%, а сумма заказа пересчитывается.</video:description>
-      <video:content_loc>https://sergeybukharev.github.io/new/media/vs-discount.mp4?v=feef4781</video:content_loc>
+      <video:content_loc>https://buharev.site/new/media/vs-discount.mp4?v=feef4781</video:content_loc>
       <video:duration>9</video:duration>
     </video:video>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/new/vsesmart-cashback/progressive-discount/</loc>
+    <loc>https://buharev.site/vsesmart-cashback/progressive-discount/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/vsesmart-cashback/progressive-discount/interview.webp</image:loc>
+      <image:loc>https://buharev.site/new/vsesmart-cashback/progressive-discount/interview.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/vsesmart-cashback/progressive-discount/home.webp</image:loc>
+      <image:loc>https://buharev.site/new/vsesmart-cashback/progressive-discount/home.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/vsesmart-cashback/progressive-discount/cart.webp</image:loc>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://sergeybukharev.github.io/new/vsesmart-checkout/</loc>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/checkout-journey.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/checkout-steps.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/checkout-tests.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/checkout-order.webp</image:loc>
+      <image:loc>https://buharev.site/new/vsesmart-cashback/progressive-discount/cart.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/new/vsetak/</loc>
+    <loc>https://buharev.site/vsesmart-checkout/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/vs-sketch.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/checkout-journey.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/vs-screens.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/checkout-steps.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/vs-test.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/checkout-tests.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/vs-widget.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/checkout-order.webp</image:loc>
     </image:image>
   </url>
   <url>
-    <loc>https://sergeybukharev.github.io/new/web/</loc>
+    <loc>https://buharev.site/vsetak/</loc>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/web-audio.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/vs-sketch.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/web-business.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/vs-screens.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/web-config.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/vs-test.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://sergeybukharev.github.io/new/media/full/web-choice.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/full/vs-widget.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://buharev.site/web/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/web-audio.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/web-business.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/web-config.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/full/web-choice.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://buharev.site/test/case-1/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/vs-store.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/test/case-1/speaker.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/test/case-1/plug.webp</image:loc>
     </image:image>
   </url>
 </urlset>
