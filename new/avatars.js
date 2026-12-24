@@ -3,6 +3,8 @@
 
   const buttons = [...document.querySelectorAll('.avatar')];
   if (!buttons.length || document.documentElement.classList.contains('embedded')) return;
+  const favicon = document.querySelector('link[rel="icon"][data-avatar-favicon]');
+  const firstFavicon = favicon?.getAttribute('href');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const path = '/new/media/avatars/';
   const version = '?v=91224d78';
@@ -182,6 +184,7 @@
   const wrap = index => (index + count) % count;
   const frame = index => index === count - 1 && document.documentElement.dataset.theme === 'light'
     ? count : index;
+  const avatarNumber = id => String(id + 1).padStart(2, '0');
   const describe = index => avatars[frame(index)][document.documentElement.lang === 'en' ? 4 : 3];
   const neighbours = new Map();
   const steps = [1, -1, 2, 3];
@@ -201,7 +204,7 @@
     image.fetchPriority = priority;
     image.draggable = false;
     if (id === greenPortrait) image.classList.add('framed');
-    image.src = path + String(id + 1).padStart(2, '0') + '.webp' + version;
+    image.src = path + avatarNumber(id) + '.webp' + version;
     const pending = image.decode().then(() => image, () => {
       neighbours.delete(id);
       return null;
@@ -299,6 +302,11 @@
         image.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 175, easing: 'ease-out' });
       }
       springIn(image, .91, 2);
+    }
+    if (favicon) {
+      const id = frame(shown);
+      const href = id === 0 ? firstFavicon : '/new/media/avatar-favicons/' + avatarNumber(id) + '.png';
+      if (favicon.getAttribute('href') !== href) favicon.href = href;
     }
     warm();
   }
