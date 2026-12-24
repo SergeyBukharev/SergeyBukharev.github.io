@@ -182,7 +182,6 @@ const openDialog = () => dialogs.find(pane => pane.open);
 const ban = $('ban');
 const score = $('score');
 const rates = document.querySelector('.rates');
-const boost = $('shift');
 const cap = ban.querySelector('.cap');
 const badge = $('open-shop').querySelector('.badge');
 const gains = document.querySelector('.gains');
@@ -195,14 +194,11 @@ const mega = keys.filter(key => groupOf(key) === 'mega');
 const megaLevels = mega.reduce((sum, key) => sum + upgrades[key].price.length, 0);
 let activeGroup = 'basic';
 let keyboardShift = false;
-let pinnedShift = false;
-let touchShift = false;
 let lastTotal = game.total;
 let noteTimer;
 let shopTimer;
 let scoreAnim;
 let capAnim;
-const shifted = () => keyboardShift || pinnedShift || touchShift;
 
 function notice(message, award = false) {
   clearTimeout(noteTimer);
@@ -363,7 +359,6 @@ function purchase(key) {
     if (finalPurchase) {
       shop.close();
       selectTab(tabs[0]);
-      pinnedShift = false;
       save();
       $('victory-bonus').textContent = tr('Постоянный доход ×', 'Permanent earnings ×') + game.permanent;
       toggleDialog(victory);
@@ -436,7 +431,7 @@ function updateBoosts() {
   $('open-boosts').classList.toggle('running', active.length > 0);
   $('factor').hidden = !game.protocol;
   $('factor').textContent = game.protocol ? '×' + game.permanent : '';
-  $('power').classList.toggle('boost', shifted() || game.activeMs('dns') > 0);
+  $('power').classList.toggle('boost', keyboardShift || game.activeMs('dns') > 0);
   $('rate').classList.toggle('boost', game.activeMs('runet') > 0);
   if (!effects.open) return;
   for (const [key, config] of Object.entries(boosts)) {
@@ -491,7 +486,6 @@ $('restart-confirm').addEventListener('click', () => {
   if (!game.restart()) return;
   effects.close();
   selectTab(tabs[0]);
-  pinnedShift = false;
   save();
   render();
   notice(tr('Новый протокол KVN · Доход ×', 'New KVN protocol · Earnings ×') + game.permanent);
@@ -535,14 +529,13 @@ function render() {
   score.textContent = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
   score.setAttribute('aria-label', fmt(game.total));
   score.style.setProperty('--score-limit', 90 / digits.length + 'vw');
-  $('power').textContent = '+' + compact(game.power + (shifted() ? 10 : 0));
+  $('power').textContent = '+' + compact(game.power + (keyboardShift ? 10 : 0));
   const radioOnly = !game.autoRate && game.radioInterval > 1000;
   $('rate').textContent = radioOnly ? '1' : compact(game.rate);
   $('rate-unit').textContent = radioOnly
     ? tr('за ', 'per ') + game.effect('squads') + tr(' сек.', 's')
     : tr('в сек.', 'per sec');
   rates.classList.toggle('large', game.power >= 1000 || game.rate >= 1000);
-  boost.setAttribute('aria-pressed', String(shifted()));
   badge.hidden = !keys.some(key => game.canBuy(key));
   meter.hidden = !game.tracksHits;
   if (!meter.hidden) {
@@ -608,35 +601,8 @@ function hit(useShift) {
   render();
 }
 
-// A short tap latches the on-screen Shift key. A two-finger hold works like a keyboard.
-let pressTime = 0;
-let usedShift = false;
-ban.addEventListener('pointerdown', () => {
-  capAnim?.cancel();
-  if (touchShift) usedShift = true;
-});
-ban.addEventListener('click', event => hit(event.shiftKey || shifted()));
-boost.addEventListener('pointerdown', event => {
-  if (event.button !== 0) return;
-  pressTime = performance.now();
-  usedShift = false;
-  touchShift = true;
-  boost.setPointerCapture(event.pointerId);
-  render();
-});
-boost.addEventListener('pointerup', () => {
-  touchShift = false;
-  render();
-});
-boost.addEventListener('pointercancel', () => {
-  touchShift = false;
-  usedShift = true;
-  render();
-});
-boost.addEventListener('click', event => {
-  if (!event.detail || (!usedShift && performance.now() - pressTime < 400)) pinnedShift = !pinnedShift;
-  render();
-});
+ban.addEventListener('pointerdown', () => capAnim?.cancel());
+ban.addEventListener('click', event => hit(event.shiftKey));
 
 function toggleSound() {
   soundOn = !soundOn;
@@ -703,7 +669,6 @@ $('confirm').addEventListener('click', () => {
   announced = viewed = 0;
   selectTab(tabs[0]);
   lastTick = Date.now();
-  pinnedShift = false;
   settings.close();
   save();
   render();
@@ -721,14 +686,14 @@ document.addEventListener('keydown', event => {
   if (openDialog()) return;
   if (event.code === 'KeyR') {
     event.preventDefault();
-    hit(event.shiftKey || shifted());
+    hit(event.shiftKey);
   }
 });
 document.addEventListener('keyup', event => {
   if (event.key === 'Shift') { keyboardShift = event.shiftKey; render(); }
 });
 window.addEventListener('blur', () => {
-  touchShift = keyboardShift = false;
+  keyboardShift = false;
   render();
 });
 
