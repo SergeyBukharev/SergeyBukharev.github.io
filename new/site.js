@@ -331,6 +331,15 @@
 
   function initReturnNavigation() {
     if (self !== top) return;
+    // Standalone games don't opt in to the portfolio's document transition.
+    addEventListener('pageswap', event => {
+      const target = event.activation?.entry?.url;
+      const transition = event.viewTransition;
+      if (!transition || !target || !/^\/(?:kubo|rknsim2?)\//.test(new URL(target).pathname)) return;
+      // An intentional skip rejects ready before a snapshot is taken.
+      transition.ready.catch(() => {});
+      transition.skipTransition();
+    });
     const key = 'portfolio.navigation';
     const back = document.querySelector('.case-controls .back');
     let arrival;
