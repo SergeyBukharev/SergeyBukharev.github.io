@@ -85,6 +85,7 @@ body {
   text-shadow: 0 1px #e8dfff;
 }
 #run-total { font-family: var(--font-heading); }
+#score[title], #run-total[title] { pointer-events: auto; }
 #factor {
   margin: 0;
   color: var(--ink);
@@ -155,15 +156,7 @@ dialog::backdrop { background: #24164176; }
 .purse > div + div { border-left: 1px solid #cec2eb; text-align: right; }
 .purse strong { color: var(--ink); text-align: inherit; }
 #balance { color: #623dae; }
-.long-totals .purse { flex-direction: column; gap: 4px; }
-.long-totals .purse > div {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border: 0;
-  text-align: left;
-}
-.long-totals .purse strong { flex: none; white-space: nowrap; font-size: clamp(12px, 3.8vw, 16px); }
+.purse strong { white-space: nowrap; font-size: clamp(15px, 4.4vw, 18px); }
 .shop-tabs button { color: #493d6c; }
 .shop-tabs button[aria-selected=true] { background: #65509a; color: white; }
 .items li + li, .preferences > div + div { border-color: #e2dbf2; }

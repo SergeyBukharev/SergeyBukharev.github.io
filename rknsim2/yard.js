@@ -63,6 +63,27 @@ function pedestrian(ctx,id,t) {
   ctx.restore();
 }
 
+// Separate loops keep the birds apart as they bank and turn, even on phones.
+function birds(ctx,w,h,horizon,t,shift) {
+  const portrait=w<=h;
+  const rise=Math.min(9,horizon*(portrait ? .024 : .045));
+  ctx.fillStyle='#62538a';
+  function glide(cx,cy,span,phase,flap,depth) {
+    const bx=Math.round(w*(cx+span*Math.sin(phase))-shift*depth);
+    const by=Math.round(horizon*cy+rise*Math.cos(phase)+Math.sin(phase*3)*rise*.32);
+    const wing=Math.round(Math.sin(flap)*2);
+    ctx.fillRect(bx,by,2,1);
+    for (let side=-1;side<=1;side+=2) {
+      ctx.fillRect(bx+side*2,by+Math.sign(wing),2,1);
+      ctx.fillRect(bx+side*4,by+wing,2,1);
+    }
+  }
+  // On phones the counter covers the sky above the dish.
+  glide(portrait ? .15 : .24, portrait ? .83 : .24, .10, t*.22+.38, t*5.1-1, 4);
+  glide(.51, portrait ? .91 : .55, .12, t*.15+3.7, t*4.2+.5, 3);
+  glide(portrait ? .85 : .82, portrait ? .76 : .39, .11, t*.27-.6, t*6.3+2.2, 6);
+}
+
 function layer(w,h) {
   const canvas=document.createElement('canvas');
   canvas.width=w;
@@ -164,18 +185,7 @@ export function createYard(canvas, target) {
     if(dust.length)dust=dust.filter(p=>t-p.start<p.ttl);
     ctx.restore();
     ctx.drawImage(front.canvas,Math.round(-12-shift*8),0);
-    // A flock crosses the far ridge on its own plane.
-    for (let i=0;i<4;i++) {
-      const bx=Math.round(w+40-(t*5+w*.23)%(w+90)+i*10-shift*4);
-      const by=Math.round(horizon*.45+Math.sin(t*.4+i*.7)*3+i*2);
-      const wing=Math.round(Math.sin(t*4+i)*1.5);
-      ctx.fillStyle='#796aa7';
-      ctx.fillRect(bx,by,2,1);
-      for (const side of [-1,1]) {
-        ctx.fillRect(bx+side*2,by+Math.sign(wing),2,1);
-        ctx.fillRect(bx+side*4,by+wing,2,1);
-      }
-    }
+    birds(ctx,w,h,horizon,t,shift);
     ctx.fillStyle='#fff6ff';
     for(const [a,b,s] of flakes) {
       const x=(a*w+t*(2+s*3)+Math.sin(t+b*12)*4+w)%w;
@@ -213,6 +223,8 @@ export function createYard(canvas, target) {
   document.addEventListener('pointerleave',()=>{aim=0;});
   window.addEventListener('resize',()=>{
     clearTimeout(sizeTimer);
+    // Switch flight paths and button geometry immediately on rotation.
+    if (view && (view.w > view.h) !== (innerWidth > innerHeight)) return resize();
     sizeTimer=setTimeout(resize,90);
   });
   document.addEventListener('visibilitychange',resume);

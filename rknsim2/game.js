@@ -1,4 +1,4 @@
-import { createYard } from './yard.js?v=b8208677';
+import { createYard } from './yard.js?v=1b314066';
 import { Game, upgrades, planets, milestone, MEGA_UNLOCK, EMPLOYEE_GOAL, boosts, awardKeys } from './engine.js?v=fb0c8a86';
 
 const $ = id => document.getElementById(id);
@@ -28,7 +28,7 @@ const labels = {
 const awards = {
   first: ['power', 'Первый бан', 'First ban', 'Забанить впервые', 'Make your first ban'],
   auto: ['auto', 'На автопилоте', 'Autopilot', 'Купить автобан', 'Buy auto-ban'],
-  mega: ['turbo', 'Полмиллиона', 'Half a million', 'Набрать 500 000 банов', 'Reach 500,000 bans'],
+  mega: ['turbo', 'Полмиллиона', 'Half a million', 'Набрать 500 K банов', 'Reach 500 K bans'],
   double: ['runet', 'Двойной сбой', 'Double outage', 'Включить оба буста одновременно', 'Run both boosts at once'],
   mars: ['mars', 'Красная планета', 'Red planet', 'Построить базу на Марсе', 'Build a base on Mars'],
   employee: ['trophy', 'Сотрудник месяца', 'Employee of the Month'],
@@ -42,16 +42,45 @@ const translations = [...document.querySelectorAll('[data-en], [data-label]')].m
   return { el, attr, ru: el[attr], en: el.dataset.en || el.dataset.label };
 });
 const tr = (ru, en) => root.lang === 'en' ? en : ru;
-const formats = Object.fromEntries(['ru','en'].map(lang => [lang, {
-  full: new Intl.NumberFormat(lang, {maximumFractionDigits:4}),
-  short: new Intl.NumberFormat(lang, {notation:'compact', maximumFractionDigits:1})
-}]));
-const fmt = n => formats[root.lang].full.format(n);
-const compact = n => n < 100000 ? fmt(n) : formats[root.lang].short.format(n);
+const formats = Object.fromEntries(['ru','en'].map(lang =>
+  [lang, new Intl.NumberFormat(lang, {maximumFractionDigits:4})]));
+const fmt = n => formats[root.lang].format(n);
+const compactFrom = 100_000;
+function compact(n, mode = 'default') {
+  const arcade = mode === 'score';
+  // The arcade font has a period, but no comma or non-breaking space.
+  if (n < compactFrom) return arcade ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : fmt(n);
+  let unit = 1000, suffix = 'K';
+  while (n >= unit * 1000) {
+    unit *= 1000;
+    suffix += 'K';
+  }
+  // Never overstate the available balance or understate the amount still needed.
+  const round = mode === 'shortfall' ? Math.ceil : Math.floor;
+  const amount = round(n / (unit / 100)) / 100;
+  if (amount === 1000) return '1 K' + suffix;
+  return arcade ? amount + ' ' + suffix : fmt(amount) + ' ' + suffix;
+}
+
+function showAmount(el, n) {
+  const label = compact(n, el === score ? 'score' : 'default');
+  if (n >= compactFrom) el.title = fmt(n);
+  else el.removeAttribute('title');
+  if (el.textContent === label) return;
+  el.textContent = label;
+  if (el === score) {
+    // Reserve room for two fractional digits to keep the font size stable between ticks.
+    const [number, unit] = label.split(' ');
+    const places = n < compactFrom ? String(n).length : number.split('.')[0].length + unit.length + 3;
+    score.style.setProperty('--score-limit', 80 / places + 'vw');
+  }
+}
+const shortage = amount => tr('Не хватает ' + amount, 'Need ' + amount + ' more');
 const banForms = {one: 'бан', few: 'бана', many: 'банов'};
 const plural = new Intl.PluralRules('ru');
 function roundLabel(count) {
-  return tr(banForms[plural.select(count)] + ' за раунд', count === 1 ? 'ban this round' : 'bans this round');
+  const noun = count >= compactFrom ? banForms.many : banForms[plural.select(count)];
+  return tr(noun + ' за раунд', count === 1 ? 'ban this round' : 'bans this round');
 }
 
 let storageOK = true;
@@ -146,7 +175,7 @@ function notice(message, award = false) {
 const roundTarget = (count, format = compact) => format(count) + ' ' + roundLabel(count);
 function goal() {
   if (game.total < MEGA_UNLOCK) {
-    return tr('Мегаулучшения · ', 'Mega upgrades · ') + roundTarget(MEGA_UNLOCK, fmt);
+    return tr('Мегаулучшения · ', 'Mega upgrades · ') + roundTarget(MEGA_UNLOCK);
   }
   const next = planets.find(key => !game.unlocked(key));
   if (next) return tr(...labels[next]) + ' · ' + roundTarget(milestone(next));
@@ -239,7 +268,7 @@ function updateScene() {
     const unlocked = game.total >= MEGA_UNLOCK;
     const current = unlocked ? mega.reduce((sum, key) => sum + game.levels[key], 0) : game.total;
     const target = unlocked ? megaLevels : MEGA_UNLOCK;
-    $('mega-status').textContent = (unlocked ? tr('Уровни ', 'Levels ') : '') + fmt(current) + ' / ' + fmt(target);
+    $('mega-status').textContent = (unlocked ? tr('Уровни ', 'Levels ') : '') + compact(current) + ' / ' + compact(target);
     $('mega-progress').max = target;
     $('mega-progress').value = current;
   }
@@ -253,9 +282,8 @@ function updateScene() {
 }
 
 function updateItems() {
-  $('balance').textContent = fmt(game.balance);
-  $('shop-total').textContent = fmt(game.total);
-  shop.classList.toggle('long-totals', game.total >= 1e9);
+  showAmount($('balance'), game.balance);
+  showAmount($('shop-total'), game.total);
   updateScene();
   if (activeGroup === 'mega') {
     $('radio-time').textContent = game.radioInterval > 1000
@@ -289,9 +317,12 @@ function updateItems() {
       amount.textContent = price === null ? tr('Макс.', 'Max') : compact(price);
     }
     rows[key].missing = missing;
-    shortfall.textContent = missing ? tr('Не хватает ' + fmt(missing), 'Need ' + fmt(missing) + ' more') : '';
+    shortfall.textContent = missing ? shortage(compact(missing, 'shortfall')) : '';
     const priceText = price === null ? amount.textContent : tr('Цена ', 'Price ') + fmt(price);
-    const reason = locked ? tr('Для открытия нужно ', 'Unlocks at ') + roundTarget(milestone(key), fmt) : shortfall.textContent;
+    const reason = locked ? tr('Для открытия нужно ', 'Unlocks at ') + roundTarget(milestone(key), fmt) :
+      missing ? shortage(fmt(missing)) : '';
+    if (missing >= compactFrom) button.title = reason;
+    else button.removeAttribute('title');
     button.setAttribute('aria-label', [title.textContent, locked && group !== 'mega' ? '' : detail.textContent,
       priceText, reason].filter(Boolean).join('. '));
   }
@@ -320,8 +351,8 @@ function purchase(key) {
     save();
   } else if (price !== null) {
     shopNote(game.unlocked(key)
-      ? tr('Для покупки не хватает ', 'Still needed to buy · ') + fmt(price - game.balance)
-      : tr('До открытия осталось ', 'Still needed to unlock · ') + fmt(milestone(key) - game.total));
+      ? tr('Для покупки не хватает ', 'Still needed to buy · ') + compact(price - game.balance, 'shortfall')
+      : tr('До открытия осталось ', 'Still needed to unlock · ') + compact(milestone(key) - game.total, 'shortfall'));
   } else {
     shopNote(tr('Достигнут максимальный уровень.', 'Maximum level reached.'));
   }
@@ -335,8 +366,8 @@ function showAwards() {
   $('employee-meter').max = EMPLOYEE_GOAL;
   $('employee-meter').value = earned ? EMPLOYEE_GOAL : game.total;
   $('employee-status').textContent = earned
-    ? tr('Получено · 100 млн банов', 'Earned · 100M bans')
-    : fmt(game.total) + tr(' / 100 млн', ' / 100M');
+    ? tr('Получено · ', 'Earned · ') + compact(EMPLOYEE_GOAL) + tr(' банов', ' bans')
+    : compact(game.total) + ' / ' + compact(EMPLOYEE_GOAL);
   if (viewed !== game.awards.length) {
     viewed = game.awards.length;
     save();
@@ -390,7 +421,7 @@ function updateBoosts() {
     button.classList.toggle('locked', locked);
     button.querySelector('.condition').textContent = remaining ? tr('Действует', 'Active') :
       wait ? tr('Перезарядка', 'Cooldown') :
-      locked ? tr('От ', 'At ') + fmt(config.unlock) + tr(' банов', ' bans') :
+      locked ? tr('От ', 'At ') + compact(config.unlock) + tr(' банов', ' bans') :
       button.disabled ? tr('Нужен автобан', 'Needs auto-bans') : '';
     button.querySelector('.price').textContent = wait ? clock(remaining || wait) : tr('Включить', 'Activate');
   }
@@ -473,10 +504,8 @@ function render() {
     else notice(message);
   }
   lastTotal = game.total;
-  const digits = String(game.balance);
-  score.textContent = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-  score.style.setProperty('--score-limit', 80 / digits.length + 'vw');
-  $('run-total').textContent = fmt(game.total);
+  showAmount(score, game.balance);
+  showAmount($('run-total'), game.total);
   $('run-label').textContent = roundLabel(game.total);
   $('power').textContent = '+' + compact(game.power + (keyboardShift ? 10 : 0));
   const radioOnly = !game.autoRate && game.radioInterval > 1000;
@@ -491,7 +520,7 @@ function render() {
     for (const [i, cell] of [...meter.children].entries()) cell.classList.toggle('lit', i < game.hits);
   }
   if (shop.open) updateItems();
-  if (settings.open) $('lifetime').textContent = fmt(game.pastBans + game.total);
+  if (settings.open) showAmount($('lifetime'), game.pastBans + game.total);
   if (collection.open) showAwards();
   $('award-badge').hidden = viewed >= announced;
   $('award-badge').textContent = announced - viewed;
