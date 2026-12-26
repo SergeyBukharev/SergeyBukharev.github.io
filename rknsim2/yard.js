@@ -1,4 +1,4 @@
-import { drawSky, drawPine } from './sky.js?v=1bb6161f';
+import { drawSky, drawPine } from './sky.js?v=740969e1';
 import { drawHouse } from './houses.js?v=8d709eb8';
 import { ground } from './park.js?v=8ebcf493';
 import { camera, district } from './district.js?v=f9da2123';
@@ -76,6 +76,7 @@ export function createYard(canvas, target) {
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const desktop=matchMedia('(hover:hover) and (pointer:fine) and (min-width:768px)');
   let view, sky, snow, block, front, sizeTimer;
+  let dishStage=0, setDishDamage;
   let aim=0, shift=0, frame=0, elapsed=0, last=0;
   let state= district(0,target), latest=0;
   const flakes=Array.from({length:190},()=>[Math.random(),Math.random(),Math.random()]);
@@ -100,7 +101,7 @@ export function createYard(canvas, target) {
     root.style.setProperty('--case',100*button/w+'vw');
     root.style.setProperty('--machine-y',100*(horizon+center)/h+'%');
     sky=layer(w+24,h);
-    drawSky(sky,w+24,h,horizon);
+    setDishDamage=drawSky(sky,w+24,h,horizon,dishStage);
     snow=layer(440,320);
     snow.translate(220,0);
     ground(snow);
@@ -221,8 +222,14 @@ export function createYard(canvas, target) {
 
   return {
     get population() { return state.people; },
-    setTotal(total) {
-      if(total===latest)return;
+    setTotal(total,builtCount=dishStage) {
+      const stage=Math.min(3,Math.max(0,builtCount));
+      const dishChanged=stage!==dishStage;
+      if(total===latest && !dishChanged)return;
+      if(dishChanged){
+        dishStage=stage;
+        setDishDamage?.(stage);
+      }
       if(total<latest)dust=[];
       latest=total;
       const next=district(total,target);
@@ -235,7 +242,7 @@ export function createYard(canvas, target) {
           if(v && state.damage[i]>prev.damage[i])debris(i,14);
         });
       }
-      if(reduced.matches && (changed.some(Boolean) || state.people!==prev.people))paint();
+      if(reduced.matches && (dishChanged || changed.some(Boolean) || state.people!==prev.people))paint();
     },
     hit(){
       if(!reduced.matches && state.people>0)debris(Math.floor(Math.random()*3),4);

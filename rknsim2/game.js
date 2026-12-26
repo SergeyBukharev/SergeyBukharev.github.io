@@ -1,4 +1,4 @@
-import { createYard } from './yard.js?v=9e835a8c';
+import { createYard } from './yard.js?v=b8208677';
 import { Game, upgrades, planets, milestone, MEGA_UNLOCK, EMPLOYEE_GOAL, boosts, awardKeys } from './engine.js?v=fb0c8a86';
 
 const $ = id => document.getElementById(id);
@@ -126,6 +126,7 @@ const rows = {};
 const tabs = [...shop.querySelectorAll('[role="tab"]')];
 const shelves = shop.querySelector('.shelves');
 const groupOf = key => upgrades[key].group || 'basic';
+const builtBases = () => planets.reduce((count, key) => count + (game.levels[key] > 0), 0);
 const mega = keys.filter(key => groupOf(key) === 'mega');
 const megaLevels = mega.reduce((sum, key) => sum + upgrades[key].price.length, 0);
 let activeGroup = 'basic';
@@ -192,7 +193,7 @@ for (const key of keys) {
   button.className = 'item';
   button.type = 'button';
   button.dataset.upgrade = key;
-  button.innerHTML = '<img width="40" height="40" alt=""><span><b></b><span class="detail"></span></span>' +
+  button.innerHTML = '<img width="40" height="40" alt=""><span><b></b><span class="detail"></span><span class="shortfall"></span></span>' +
     '<span class="price"><svg aria-hidden="true"><use href="#lock"/></svg><span></span></span>';
   button.querySelector('img').src = '/rknsim/art/' + key + '.webp';
   if (key === 'squads') {
@@ -207,6 +208,7 @@ for (const key of keys) {
     button,
     title: button.querySelector('b'),
     detail: button.querySelector('.detail'),
+    shortfall: button.querySelector('.shortfall'),
     padlock: button.querySelector('svg'),
     amount: button.querySelector('.price span')
   };
@@ -242,7 +244,7 @@ function updateScene() {
     $('mega-progress').value = current;
   }
   if (activeGroup === 'bases') {
-    const built = planets.filter(key => game.levels[key]).length;
+    const built = builtBases();
     $('base-count').textContent = built + ' / ' + planets.length;
     $('base-rate').textContent = '+' + compact(game.baseRate) + tr(' в сек.', ' per sec');
     $('base-progress').max = planets.length;
@@ -264,28 +266,34 @@ function updateItems() {
   for (const key of keys) {
     const group = groupOf(key);
     if (group !== activeGroup) continue;
-    const {button,title,detail,padlock,amount} = rows[key];
+    const {button,title,detail,shortfall,padlock,amount} = rows[key];
     const price = game.price(key);
     const locked = !game.unlocked(key);
     const ready = game.canBuy(key);
     const level = game.levels[key];
     const state = [root.lang, level, locked, ready, game.autoMultiplier, game.clickMultiplier].join('/');
-    const priceText = price === null ? tr('Макс.', 'Max') : tr('Цена ', 'Price ') + fmt(price) +
-      (locked ? tr(', для открытия нужно ', ', unlocks at ') + roundTarget(milestone(key), fmt) :
-        ready ? '' : tr(', не хватает ', ', need ') + fmt(price - game.balance));
-    if (rows[key].state === state && rows[key].priceText === priceText) continue;
-    rows[key].state = state;
-    rows[key].priceText = priceText;
-    title.textContent = tr(...labels[key]) + (level && group !== 'basic' ? ' · ' + level + '/' + upgrades[key].price.length : '');
-    detail.textContent = locked && group !== 'mega'
-      ? roundTarget(milestone(key))
-      : describe(key, level);
-    button.classList.toggle('locked', locked);
-    button.classList.toggle('maxed', price === null);
-    button.setAttribute('aria-disabled', String(!ready));
-    padlock.style.display = locked ? '' : 'none';
-    amount.textContent = price === null ? tr('Макс.', 'Max') : compact(price);
-    button.setAttribute('aria-label', [title.textContent, detail.textContent, priceText].join('. '));
+    const missing = !locked && !ready && price !== null ? price - game.balance : 0;
+    if (rows[key].state === state && rows[key].missing === missing) continue;
+    // Passive income can change the shortfall several times a second.
+    if (rows[key].state !== state) {
+      rows[key].state = state;
+      title.textContent = tr(...labels[key]) + (level && group !== 'basic' ? ' · ' + level + '/' + upgrades[key].price.length : '');
+      detail.textContent = locked && group !== 'mega'
+        ? roundTarget(milestone(key))
+        : describe(key, level);
+      button.classList.toggle('locked', locked);
+      button.classList.toggle('maxed', price === null);
+      button.disabled = !ready;
+      button.setAttribute('aria-disabled', String(!ready));
+      padlock.style.display = locked ? '' : 'none';
+      amount.textContent = price === null ? tr('Макс.', 'Max') : compact(price);
+    }
+    rows[key].missing = missing;
+    shortfall.textContent = missing ? tr('Не хватает ' + fmt(missing), 'Need ' + fmt(missing) + ' more') : '';
+    const priceText = price === null ? amount.textContent : tr('Цена ', 'Price ') + fmt(price);
+    const reason = locked ? tr('Для открытия нужно ', 'Unlocks at ') + roundTarget(milestone(key), fmt) : shortfall.textContent;
+    button.setAttribute('aria-label', [title.textContent, locked && group !== 'mega' ? '' : detail.textContent,
+      priceText, reason].filter(Boolean).join('. '));
   }
 }
 
@@ -444,7 +452,7 @@ function updateSettings() {
 }
 
 function render() {
-  yard.setTotal(game.total);
+  yard.setTotal(game.total, builtBases());
   $('population').textContent = tr('Жителей во дворе · ', 'Residents in the yard · ') + yard.population;
   const next = keys.filter(key => lastTotal < milestone(key) && game.unlocked(key)).at(-1);
   const newlyEarned = game.awards.slice(announced);

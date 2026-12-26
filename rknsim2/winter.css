@@ -168,12 +168,33 @@ dialog::backdrop { background: #24164176; }
 .shop-tabs button[aria-selected=true] { background: #65509a; color: white; }
 .items li + li, .preferences > div + div { border-color: #e2dbf2; }
 .detail,.preferences p { color: #544c74; }
-.item:not(.locked,.maxed) .price, .boost-row:not(.locked) .price {
+.item:enabled .price {
   color: #fff;
   background: #674daa;
   border-color: var(--ink);
   box-shadow: inset 0 3px #aa8ce0,inset 0 -5px #523495,0 3px var(--ink);
 }
+#shop .item { padding-block: 4px; }
+#shop .item:disabled { cursor: not-allowed; opacity: 1; }
+#shop .item:disabled:not(.maxed) .price {
+  background: #ede9f5;
+  color: #58516e;
+  border: 2px solid #c9c1db;
+  box-shadow: none;
+  padding-block: 4px;
+  margin-bottom: 0;
+}
+#shop .item:disabled .detail { margin-top: 2px; }
+.shortfall {
+  display: block;
+  color: #963454;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+.shortfall:not(:empty) { margin-top: 2px; }
 .preferences aside {
   display: flex;
   flex-wrap: wrap;

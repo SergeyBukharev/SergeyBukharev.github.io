@@ -10,10 +10,10 @@ function mix(a, b, t) {
   return (channel(a >> 16, b >> 16) << 16) | (channel(a >> 8, b >> 8) << 8) | channel(a,b);
 }
 
-function pen(data, w, h) {
+function pen(data, w, h, left=0, top=0) {
   function dot(x,y,c) {
-    x = Math.round(x);
-    y = Math.round(y);
+    x = Math.round(x)-left;
+    y = Math.round(y)-top;
     if (x < 0 || x >= w || y < 0 || y >= h) return;
     const i = (y*w+x)*4;
     data[i] = c >>> 16;
@@ -176,7 +176,84 @@ function observatory({dot,line}, cx,cy,r,horizon,rng) {
   beam(31,-77,63,-51,mid);
 }
 
-export function drawSky(ctx,w,h,horizon) {
+// Keep the original panels and lattice in the wreckage. Sample backwards through
+// each rotation so even the one-pixel struts stay solid at phone resolutions.
+function wreck(stage, source, patch, ox,oy,scale,ground) {
+  const {width:w,height:h}=patch;
+  const pixels=new Uint32Array(patch.data.buffer);
+  pixels.fill(0);
+  const {dot,line}=pen(patch.data,w,h);
+  const shade=0x675993, steel=0x8172b5, snow=0xcebeff;
+  const teeth=[0,6,-2,3,-6,-3,5,-4];
+  const wire=(color,...points)=>{
+    const at=([x,y])=>[ox+x*scale,oy+y*scale];
+    for(let i=1;i<points.length;i++)line(at(points[i-1]),at(points[i]),color);
+  };
+  const piece=(angle,dx,dy,side)=>{
+    const a=Math.cos(angle), b=Math.sin(angle);
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      const u=(x-ox)/scale-dx, v=(y-oy)/scale-dy;
+      const sx=a*u+b*v, sy=a*v-b*u;
+      const i=Math.round(ox+sx*scale), j=Math.round(oy+sy*scale);
+      if(i<0 || i>=w || j<0 || j>=h || !source[j*w+i])continue;
+      // Stagger the tears along panel joints. First the rim goes, then
+      // the feed snaps off and the reflector splits through the hub.
+      const tooth=teeth[Math.floor(sy/6)&7];
+      const rim=56+.68*(sy+35)+tooth-sx;
+      const spine=sy+26-teeth[Math.floor(sx/9)&7];
+      if(rim<0 || (side && (spine<0 || sy>73)))continue;
+      const split=side*(sx-20+sy*.32+tooth);
+      if(split<0)continue;
+      pixels[y*w+x]=source[j*w+i];
+      const edge=side ? Math.min(rim,split,spine) : rim;
+      if(edge<3)dot(x,y,edge<1 && tooth>0 ? snow : edge<2 ? shade : steel);
+    }
+  };
+  if(stage===1){
+    piece(0,0,0,0);
+    wire(shade,[60,-31],[45,-17],[47,-13],[33,-3],[35,1],[24,7]);
+    wire(steel,[46,-16],[30,-17],[14,-10]);
+    wire(shade,[76,-8],[92,-14],[94,-6],[100,8],[100,22]);
+    wire(steel,[81,2],[92,-14],[86,9],[95,18]);
+    wire(snow,[75,-9],[91,-15]);
+    return;
+  }
+  const broken=stage===3;
+  // In landscape the dish shrinks but the pines keep their logical height.
+  const base=ground-(broken ? Math.max(20,16/scale) : 20);
+  const pivot=base-(broken ? 14 : 46);
+  // Snapped mast, bent braces and a loose cable.
+  for(let j=0;j<7;j++){
+    wire(j===0?snow:steel,[52+j,ground],[42+j,pivot],[56+j,pivot-17+j]);
+  }
+  wire(shade,[23,ground],[45,pivot+4],[77,ground]);
+  wire(shade,[42,pivot],[70,pivot-24],[63,pivot+5],[88,base]);
+  wire(steel,[43,pivot-3],[60,pivot+5],[70,pivot-24]);
+  wire(shade,[69,pivot-19],[75,pivot-3],[82,pivot+4],[93,pivot+9],[105,pivot+10]);
+  piece(.52,39,base-21,1);
+  if(!broken){
+    piece(1.06,23,base-52,-1);
+    wire(steel,[-39,base-37],[-24,base-22],[4,base-27],[25,base-40]);
+    wire(shade,[-29,base-34],[-24,base-22],[-17,base-39],[-8,base-25],[-3,base-44],[4,base-27],[10,base-42]);
+    wire(shade,[-27,base-26],[-26,base-14],[-24,base-5],[-19,base+2]);
+    wire(steel,[-46,base-96],[-17,base-86],[-15,base-82],[-4,base-81],[12,base-63]);
+    wire(shade,[14,base-49],[20,base-68],[39,base-78],[50,base-100]);
+    wire(steel,[19,base-54],[31,base-65],[40,base-76],[51,base-100]);
+    wire(shade,[39,base-78],[52,base-60],[55,base-37]);
+  }else{
+    piece(-.14,-19,base-28,-1);
+    wire(shade,[-103,base],[-88,base-35],[-63,base-27],[-50,base-36],[-27,base-5]);
+    wire(steel,[-87,base-34],[-76,base-10],[-63,base-27],[-59,base-5]);
+    wire(shade,[-54,base-29],[-65,base-51],[-38,base-33],[-36,base-66]);
+    wire(steel,[-65,base-51],[-39,base-65],[-50,base-42],[-44,base-35]);
+    wire(snow,[-66,base-52],[-40,base-66]);
+    wire(shade,[-16,base-50],[-12,base-34],[-22,base-30],[-20,base-22],[-39,base-12]);
+    wire(shade,[-4,base-42],[26,base-23],[48,base-19]);
+    wire(steel,[1,base-38],[5,base-18],[18,base-26],[14,base-13],[26,base-23],[28,base-11]);
+  }
+}
+
+export function drawSky(ctx,w,h,horizon,stage=0) {
   const data=ctx.createImageData(w,h);
   const ink=pen(data.data,w,h), {dot,line}=ink;
   const rng=random(7181);
@@ -228,7 +305,20 @@ export function drawSky(ctx,w,h,horizon) {
     const c=mix(0xb4a4ea,0x8475b1,(y-horizon)/90);
     for(let x=0;x<w;x++) dot(x,y,c);
   }
-  observatory(ink,cx,cy,radius,horizon,rng);
+  // Draw the observatory only once, before the forest consumes the same RNG.
+  // Save the clean sky behind it and leave room for the tree silhouettes.
+  const size=Math.ceil(radius*1.17);
+  const left=Math.round(cx)-size, top=Math.max(0,Math.floor(cy-radius*.8));
+  const pw=size*2, ph=horizon+29-top;
+  const dish=ctx.createImageData(pw,ph);
+  observatory(pen(dish.data,pw,ph,left,top),cx,cy,radius,horizon,rng);
+  const scene=new Uint32Array(data.data.buffer);
+  const sky=new Uint32Array(pw*ph);
+  for(let y=0;y<ph;y++){
+    const i=(top+y)*w+left;
+    sky.set(scene.subarray(i,i+pw),y*pw);
+    scene.fill(0,i,i+pw);
+  }
   const layers=[
     [0x9183bb,0x9c8cd1,0xa99adb,0xb2a4e8,0xc3b5f6],
     [0x8174ac,0x9181c2,0x9c8ecb,0xb5a6e5,0xc5baf8],
@@ -273,4 +363,21 @@ export function drawSky(ctx,w,h,horizon) {
     pole(px+81,py-78);
   }
   ctx.putImageData(data,0,0);
+  // Retain only the small foreground cutout when the full sky buffer is released.
+  const trees=new Uint32Array(pw*ph);
+  for(let y=0;y<ph;y++){
+    const i=(top+y)*w+left;
+    trees.set(scene.subarray(i,i+pw),y*pw);
+  }
+  const original=new Uint32Array(dish.data.buffer);
+  const patch=ctx.createImageData(pw,ph);
+  const pixels=new Uint32Array(patch.data.buffer);
+  function setDamage(level) {
+    if(level)wreck(level,original,patch,cx-left,cy-top,radius/130,(horizon-cy)*130/radius);
+    else pixels.set(original);
+    for(let i=0;i<pixels.length;i++)pixels[i]=trees[i] || pixels[i] || sky[i];
+    ctx.putImageData(patch,left,top);
+  }
+  setDamage(stage);
+  return setDamage;
 }

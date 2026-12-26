@@ -89,7 +89,11 @@ for (const file of files) {
 }
 // The portrait background and upgrade icons are chosen at runtime.
 for (const name of readdirSync('rknsim/art').sort()) {
-  if (name.endsWith('.webp') && name !== 'preview.webp') media.add('/rknsim/art/' + name);
+  if (!name.endsWith('.webp') || name === 'preview.webp') continue;
+  const art = '/rknsim/art/' + name;
+  media.add(art);
+  // Include the shop icons on first install, without the original game's scenery.
+  if (name !== 'sky.webp' && name !== 'mobile.webp') routes['/rknsim2/'].push(art);
 }
 // Keep desktop scenery out of the shared mobile and portfolio precache.
 const parallax = readdirSync('rknsim/art/layers').filter(name => name.endsWith('.webp')).sort()
