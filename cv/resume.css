@@ -98,6 +98,7 @@ nav svg {
 .back svg { width: 24px; height: 24px; }
 nav .download { background: var(--action); color: var(--on-action); font-weight: 600; }
 .name { margin-right: auto; padding-left: 8px; font-weight: 600; }
+.name .short { display: none; }
 #download-hint {
   position: fixed;
   z-index: 5;
@@ -287,7 +288,8 @@ footer::before { content: ""; display: block; border-top: 1px solid var(--rule);
   main { width: calc(100% - 24px); padding-block: calc(var(--inset) + 96px) 40px; }
   nav { width: calc(100% - 24px); }
   nav #print { width: 48px; padding: 0; }
-  #print span { display: none; }
+  #print span, .name .full { display: none; }
+  .name .short { display: inline; }
   .sheet { padding: 32px 20px 20px; }
   .clip { width: 21px; left: 24px; }
   h1 { font-size: clamp(23px, 5vw, 32px); letter-spacing: -1px; }
