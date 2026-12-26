@@ -15,6 +15,7 @@
     root.dataset.pose=state.apart>.5?'apart':state.press>.7?'pressing':state.printed?'printed':'ready';
     root.dataset.surfaces=scene.stats.surfaces;
     lastScene=scene;
+    if(!running)window.pressStudies?.labelPress(scene);
   }
   function animate(target,duration){
     if(Object.entries(target).every(([key,value])=>state[key]===value))return Promise.resolve();
@@ -33,7 +34,10 @@
   }
   async function locked(action){
     if(running)return;running=true;printButton.disabled=true;apartButton.disabled=true;
-    try{await action();}finally{running=false;printButton.disabled=false;apartButton.disabled=false;}
+    try{await action();}finally{
+      running=false;printButton.disabled=false;apartButton.disabled=false;
+      window.pressStudies?.labelPress(lastScene);
+    }
   }
   function apartLabel(){
     const apart=state.apart>.5;apartButton.setAttribute('aria-pressed',String(apart));

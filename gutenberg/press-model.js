@@ -25,6 +25,7 @@
       s.line(foot.front,[[x,158,6],[x+48,158,6]],{color:'#c8c8cd'});
       const pedestal=box('cheek-foot'+x,x+7,-25,15,34,48,12,{bevel:.7});
       groove(pedestal.top,x+10,-22,27,28,42);
+      s.contactShadow(foot.top,[[x+6,-26,15],[x+42,-26,15],[x+42,24,15],[x+6,24,15]]);
     }
     box('cross-sleeper-back',-76,-38,0,152,22,15,{bevel:.7});
     box('cross-sleeper-front',-76,116,0,152,22,15,{bevel:.7});
@@ -32,6 +33,7 @@
       const cheek=box('cheek'+x,x,-18,27,24,38,251+frameLift,{bevel:.7});
       for(const z of [45,102,263+frameLift])peg(cheek.front,x+12,20,z);
       s.line(cheek.front,[[x+3,20,27],[x+3,20,277.3+frameLift]],{color:'#d1d1d4',width:.4});
+      s.line(cheek.right,[[x+24,-14,27],[x+24,-14,277+frameLift]],{color:'#babbb7',width:.45});
       // Lower shoulder on which the bed-support winter is seated.
       const cleat=box('winter-cleat'+x,x,20,96,24,7,13,{bevel:.4});
       peg(cleat.front,x+12,27,103,1.5);
@@ -41,6 +43,9 @@
     // Head beam includes an actual bore. No plate or spindle is painted through
     // a solid beam, and the inner wall occludes the far side of the screw.
     const headBeam=s.boredBeam('head',-121,-22,278,242,95,30,0,26,11.5,{transform:head});
+    const beamFront=s.faces.find(f=>f.name==='head/edge2');
+    for(const x of [-106,106])peg(beamFront,x,73,293,3);
+    for(const z of [282,304])s.line(beamFront,[[-121,73,z],[121,73,z]],{color:'#c5c5c2',width:.45});
     for(const top of headBeam.tops){
       groove(top,-117,-18,308,234,87);
       for(const x of [-110,110])for(const y of [-11,62])s.line(top,ring(x,y,308,1.9,24),{closed:true,color:'#a5a5ad',width:.6});
@@ -76,15 +81,20 @@
       box('chase-'+name,x,y,141,w,d,7,{bevel:.35,material:'iron',transform:form});
     for(const [name,x,y,w,d] of [['left',-56,-32,9,126],['right',47,-32,9,126],['back',-47,-32,94,8],['front',-47,86,94,8]])
       box('furniture-'+name,x,y,141,w,d,4,{bevel:.3,transform:form});
+    // The same line of type appears on the reverse side of the hinge on paper.
+    const printedLines=[];
     for(const col of [-45,3]){
       const types=box('type-column'+col,col,-22,141,42,106,7.5,{bevel:0,material:'iron',transform:form});
       // The rhythm of individual sorts stays subordinate to the platen and frame.
       for(let row=0;row<32;row++){
         const y=-20+row*3.2;
         s.line(types.top,[[col,y,148.5],[col+42,y,148.5]],{color:'#a6a6ad',width:.42});
-        for(let word=0;word<4;word++){
-          const start=col+1+word*10.1,len=7.3-(row+word)%3*.6;
-          s.line(types.top,[[start,y+1,148.5],[start+len,y+1,148.5]],{color:'#77777f',width:.75,free:true});
+        const lineEnd=col+(row%13===0?26:41);
+        for(let x=col+1,word=0;x<lineEnd-1;word++){
+          const length=Math.min(lineEnd-x,5+((row*11+word*7+col+48)%10));
+          s.line(types.top,[[x,y+1,148.5],[x+length,y+1,148.5]],{color:'#55565b',width:.82,free:true});
+          if(state.printed)printedLines.push([[x,224-y-1,paperZ+.45],[x+length,224-y-1,paperZ+.45]]);
+          x+=length+1.6;
         }
       }
     }
@@ -111,12 +121,7 @@
       const hinge=box('hinge-strap'+x,x,106,hingeZ-1,8,10,1,{bevel:.15,material:'iron',transform:carriage});
       s.line(hinge.top,ring(x+4,110,hingeZ,1.4),{closed:true,color:'#97979e'});
     }
-    if(state.printed){
-      for(let col=0;col<2;col++)for(let row=0;row<32;row++)for(let word=0;word<4;word++){
-        const x=-45+col*48+word*10.1,y=130+row*3.5;
-        s.line(sheet.top,[[x,y,paperZ+.45],[x+7-(row+word)%3*.6,y,paperZ+.45]],{color:'#525259',width:.65,free:true});
-      }
-    }
+    for(const line of printedLines)s.line(sheet.top,line,{color:'#42443e',width:.82,free:true});
     // 05. The platen, swivel seat and spindle are one pressure assembly. The
     // cylindrical spindle is continuous, with the helical texture attached to
     // each owner surface so its far half cannot jump in front of the nut.
@@ -124,6 +129,9 @@
     groove(plate.top,-63,-41,188,126,142);
     const saddle=box('saddle',-32,-8,188,64,68,7,{bevel:.8,transform:platen});
     groove(saddle.top,-29,-5,195,58,62);
+    s.contactShadow(plate.top,[[-33,-9,188],[33,-9,188],[33,61,188],[-33,61,188]],{softness:2,opacity:.14});
+    s.contactShadow(saddle.top,ring(0,26,195,18));
+    for(const x of [-24,24])for(const y of [1,51])s.line(saddle.top,ring(x,y,195,1.8),{closed:true,color:'#9d9e9d'});
     s.cylinder('swivel-seat',[0,26,195],[0,0,1],17,6,{material:'iron',transform:platen});
     s.cylinder('swivel-neck',[0,26,201],[0,0,1],9,3,{transform:platen});
     const rotation=state.press*1.35;

@@ -155,10 +155,8 @@ main, .profile, .case > header, .case figure { min-width: 0; }
   -webkit-tap-highlight-color: transparent;
 }
 .case-controls .control { white-space: nowrap; }
-.case-controls .back span:first-child {
-  font: 400 1.65rem/1 var(--font-body);
-  transform: translateY(-2px);
-}
+.case-controls .control.back { width: var(--tap); padding: 0; }
+.case-controls .back svg { width: 1.5rem; height: 1.5rem; }
 .case > header { margin-top: 12px; }
 .discount .case-controls { inset-inline: 0; padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)); }
 .embedded .case-controls { display: none; }
@@ -273,7 +271,7 @@ html:has(dialog[open]) { overflow: hidden; }
     max-width: none;
     padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
   }
-  .case-controls { display: grid; grid-template-columns: 2fr 3fr; gap: 8px; }
+  .case-controls { display: grid; grid-template-columns: var(--tap) minmax(0, 1fr); gap: 8px; }
   .case-controls .control { padding-inline: 8px; width: 100%; }
   #contents {
     --panel-left: max(12px, env(safe-area-inset-left));

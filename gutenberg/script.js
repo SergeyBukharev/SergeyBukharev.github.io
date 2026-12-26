@@ -8,5 +8,16 @@ const steps=[
  {title:'Снять и проверить',short:'Оттиск',copy:'Печатник отпускает винт, поднимает плиту и выкатывает каретку. Открыв оснастку, осторожно снимает лист. На оттиске проверяет чёткость букв, равномерность краски, поля и опечатки. Для следующего листа набор снова покрывают краской.',check:'Свежую краску берегут от соприкосновения с соседним листом.'}
 ];
 let selected=0;const controls=document.querySelector('.step-controls');steps.forEach((step,i)=>{let b=document.createElement('button');b.type='button';b.textContent=`0${i+1}   ${step.short}`;b.addEventListener('click',()=>select(i));controls.append(b);let li=document.createElement('li');let h=document.createElement('h3');h.textContent=step.title;let p=document.createElement('p');p.textContent=step.copy;li.append(h,p);document.querySelector('.print-steps').append(li)});
-function select(i){selected=Math.max(0,Math.min(steps.length-1,i));const s=steps[selected];document.getElementById('step-counter').textContent=`Шаг ${selected+1} из ${steps.length}`;document.getElementById('step-title').textContent=s.title;document.getElementById('step-copy').textContent=s.copy;document.getElementById('step-check').textContent=s.check;[...controls.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===selected)));document.getElementById('prev').disabled=selected===0;document.getElementById('next').disabled=selected===steps.length-1}
-document.getElementById('prev').onclick=()=>select(selected-1);document.getElementById('next').onclick=()=>select(selected+1);select(0);
+function select(i,initial=false){
+  selected=Math.max(0,Math.min(steps.length-1,i));
+  const s=steps[selected];
+  document.getElementById('step-counter').textContent=`Шаг ${selected+1} из ${steps.length}`;
+  document.getElementById('step-title').textContent=s.title;
+  document.getElementById('step-copy').textContent=s.copy;
+  document.getElementById('step-check').textContent=s.check;
+  [...controls.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===selected)));
+  document.getElementById('prev').disabled=selected===0;
+  document.getElementById('next').disabled=selected===steps.length-1;
+  if(!initial)window.pressStudies?.showStep(selected);
+}
+document.getElementById('prev').onclick=()=>select(selected-1);document.getElementById('next').onclick=()=>select(selected+1);select(0,true);

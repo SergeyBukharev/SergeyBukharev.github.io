@@ -145,9 +145,14 @@
       if(f.material==='paper')return '#fffefa';
       if(f.material==='bevel')return '#f5f5f2';
       const n=f.normal;
-      const value=n[2]>.8?255:Math.round(223+18*(.5+.5*dot(n,unit([-.2,-.45,.86]))));
-      const delta=f.material==='iron'?-8:0;
-      return `rgb(${value+delta},${value+delta},${value+delta-2})`;
+      // The light falls from above the left shoulder of the viewer.
+      const level=Math.max(0,dot(n,unit([-.33,.52,.79])));
+      if(f.material==='iron'){
+        const grey=Math.round(161+79*level);
+        return `rgb(${grey},${grey+3},${grey+5})`;
+      }
+      const value=n[2]>.8?255:Math.round(216+34*level);
+      return `rgb(${value},${value-1},${value-6})`;
     }
     solve(){
       const faces=this.faces;let comparisons=0,clipped=0;
@@ -234,10 +239,10 @@
       const at=t=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
       return spans.map(([lo,hi])=>`M${at(lo).map(n=>n.toFixed(3)).join(' ')}L${at(hi).map(n=>n.toFixed(3)).join(' ')}`).join('');
     }
-    render({viewBox='-290 -345 580 570',label='Деревянный винтовой печатный пресс',order=null}={}){
+    render({viewBox='-290 -345 580 570',label='Деревянный винтовой печатный пресс',order=null,prefix=''}={}){
       this.solve();let defs='',body='',surfaceShadows='',shadowId=0;const fills=new Map();
       const shadow=(polygons,softness,opacity)=>{
-        const id='contact-shadow-'+shadowId++,bb=bounds(polygons.flat()),pad=softness*4;
+        const id=prefix+'contact-shadow-'+shadowId++,bb=bounds(polygons.flat()),pad=softness*4;
         // Explicit user-space bounds keep the penumbra intact on narrow feet.
         defs+=`<filter id="${id}" filterUnits="userSpaceOnUse" x="${bb[0]-pad}" y="${bb[1]-pad}" width="${bb[2]-bb[0]+pad*2}" height="${bb[3]-bb[1]+pad*2}" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="${softness}"/></filter>`;
         return `<path d="${polygons.map(path).join('')}" fill="#000" opacity="${opacity}" filter="url(#${id})"/>`;
@@ -260,9 +265,11 @@
         const visible=f.visible.map(path).join('');
         const color=this.color(f);fills.set(color,(fills.get(color)||'')+visible);
         // Shared cut boundaries are not stroked: they are occlusion, not seams.
-        defs+=`<clipPath id="sf${i}" clipPathUnits="userSpaceOnUse"><path d="${visible}"/></clipPath>`;
-        if(f.shadows.length)surfaceShadows+=`<g data-contact-surface="${f.name}" clip-path="url(#sf${i})">${f.shadows.map(s=>shadow([s.p],s.softness,s.opacity)).join('')}</g>`;
-        body+=`<g data-surface="${f.name}" clip-path="url(#sf${i})">`;
+        if(!f.shadows.length&&!f.lines.length)continue;
+        const clipId=prefix+'sf'+i;
+        defs+=`<clipPath id="${clipId}" clipPathUnits="userSpaceOnUse"><path d="${visible}"/></clipPath>`;
+        if(f.shadows.length)surfaceShadows+=`<g data-contact-surface="${f.name}" clip-path="url(#${clipId})">${f.shadows.map(s=>shadow([s.p],s.softness,s.opacity)).join('')}</g>`;
+        body+=`<g data-surface="${f.name}" clip-path="url(#${clipId})">`;
         body+=f.lines.join('')+'</g>';
       }
       const painted=[...fills].map(([fill,d])=>`<path d="${d}" fill="${fill}"/>`).join('');

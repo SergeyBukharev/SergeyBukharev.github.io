@@ -220,6 +220,30 @@
     </image:image>
   </url>
   <url>
+    <loc>https://buharev.site/testus/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/testus/preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/testus/editor.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/testus/script.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/testus/structure.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/testus/cast.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/testus/props.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/testus/history.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://buharev.site/vsesmart-cashback/</loc>
     <image:image>
       <image:loc>https://buharev.site/new/media/vs-store.webp</image:loc>
