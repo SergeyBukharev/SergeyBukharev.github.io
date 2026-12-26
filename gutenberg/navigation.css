@@ -15,3 +15,22 @@
  .header nav .apparatus-switch a{flex:1;justify-content:center;min-height:44px;font-size:12px}
  .header .section-nav{display:none}
 }
+
+.collection-brand { display:flex; align-items:center; gap:16px; flex:none; }
+.portfolio-back {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:48px; height:48px; border:1px solid var(--line); border-radius:12px;
+  background:var(--soft); color:var(--ink); touch-action:manipulation;
+}
+.portfolio-back:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+@media (hover:hover) {
+  .portfolio-back:hover { background:var(--ink); color:var(--paper); }
+}
+.portfolio-back:active { background:var(--ink); color:var(--paper); }
+@media (prefers-reduced-motion:no-preference) {
+  .portfolio-back { transition:background-color .16s, color .16s; }
+}
+@media (min-width:641px) {
+  .header { flex-wrap:wrap; row-gap:4px; padding-block:12px; }
+}
+@media print { .collection-brand .portfolio-back { display:none; } }
