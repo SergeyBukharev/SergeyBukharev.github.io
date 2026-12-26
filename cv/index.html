@@ -27,7 +27,7 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="/new/fonts.css?v=ea81a05f">
-  <link rel="stylesheet" href="/cv/resume.css?v=d8e2a91f">
+  <link rel="stylesheet" href="/cv/resume.css?v=e1c70833">
   <script src="/cv/resume.js?v=72eec6d4" defer></script>
 </head>
 <body>
@@ -40,7 +40,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6zM17 11h1"/></svg>
       <span>Печать</span>
     </button>
-    <a class="download" href="/cv/sergey-bukharev.pdf" download="sergey-bukharev.pdf">
+    <a class="download" href="/cv/sergey-bukharev.pdf?v=27d60212" download="sergey-bukharev.pdf">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
       Скачать PDF
     </a>
@@ -63,7 +63,7 @@
         <div>
           <h1 id="person">Сергей Бухарев</h1>
           <p class="role" lang="en">Senior Product Designer</p>
-          <p class="location">6 лет опыта <span>·</span> Москва, UTC+3</p>
+          <p class="location">Москва, UTC+3</p>
         </div>
         <img class="headshot" src="/cv/portrait.webp" width="640" height="640" alt="Сергей Бухарев" fetchpriority="high">
       </header>
@@ -75,36 +75,51 @@
       </address>
       <p class="intro">Проектирую интернет-магазины и SaaS. Изучаю опыт клиентов, проверяю гипотезы на прототипах и измеряю результат после запуска.</p>
       <section class="work">
-        <h2>Опыт работы</h2>
-        <div class="job">
-          <p class="date">Окт 2022 — фев 2026</p>
-          <div>
-            <h3>МКТ</h3>
-            <p class="position">Senior Product Designer</p>
-            <ul>
-              <li>Перевёл дизайн-систему трёх продуктов на семантические токены. Время вёрстки компонентов сократилось <strong>на 35–50%</strong>. Сообщений об ошибках в интерфейсе стало на 26% меньше.</li>
-              <li>Спроектировал корзину и оформление заказа во «Всёсмарт». После запуска доля завершённых заказов <strong>выросла на 24%</strong>.</li>
-              <li>Собрал сервис с расписанием автобусов и меню столовой. За три месяца вовлечённость сотрудников выросла на 25%.</li>
-              <li>Разработал интерфейс «Академии розницы». Время адаптации новых сотрудников сократилось на 22%.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="job">
-          <p class="date">2022 <span>·</span> проект</p>
-          <div>
-            <h3>Собака Павлова</h3>
-            <p class="position">Продуктовый дизайнер</p>
-            <p>Для математической игры Math продумал путь игрока, собрал в Figma интерактивный прототип, набор компонентов и анимации.</p>
-          </div>
-        </div>
-        <div class="job">
-          <p class="date">Мар 2020 — фев 2022</p>
-          <div>
-            <h3>Связной</h3>
-            <p class="position">Product Designer</p>
-            <p>Развивал дизайн-систему для сайта, приложения и cStore. Ввёл единые шаблоны спецификаций и чек-листы для разработки. Количество согласований <strong>сократилось на 30%</strong>.</p>
-          </div>
-        </div>
+        <h2>Опыт работы <span>· 6 лет</span></h2>
+        <section class="job">
+          <header>
+            <div>
+              <h3>МКТ</h3>
+              <p class="position">Старший продуктовый дизайнер</p>
+            </div>
+            <div class="tenure">
+              <p class="date"><time datetime="2022-10">Октябрь 2022</time> — <time datetime="2026-02">февраль 2026</time></p>
+              <p class="period">3 года 5 месяцев</p>
+            </div>
+          </header>
+          <ul>
+            <li>Спроектировал корзину и оформление заказа для «Всёсмарт». После запуска доля завершённых заказов <strong>выросла на 24%</strong>.</li>
+            <li>Вместе с разработчиками перевёл дизайн-систему трёх продуктов на семантические токены. Время вёрстки компонентов сократилось <strong>на 35–50%</strong>, а число сообщений об ошибках в интерфейсе снизилось на 26%.</li>
+            <li>Собрал «ВсёТак» — сервис с расписанием автобусов и меню столовой. За три месяца вовлечённость сотрудников выросла на 25%.</li>
+            <li>Разработал интерфейс «Академии розницы». Время адаптации новых сотрудников сократилось на 22%.</li>
+          </ul>
+        </section>
+        <section class="job">
+          <header>
+            <div>
+              <h3>Собака Павлова</h3>
+              <p class="position">Продуктовый дизайнер</p>
+            </div>
+            <div class="tenure">
+              <p class="date"><time datetime="2022">2022</time></p>
+              <p class="period">Проект Math</p>
+            </div>
+          </header>
+          <p>Встроил математические задачи в сюжет игры для школьников. Спроектировал путь игрока и собрал в Figma интерактивный прототип, набор компонентов и анимации.</p>
+        </section>
+        <section class="job">
+          <header>
+            <div>
+              <h3>Связной</h3>
+              <p class="position">Продуктовый дизайнер</p>
+            </div>
+            <div class="tenure">
+              <p class="date"><time datetime="2020-03">Март 2020</time> — <time datetime="2022-02">февраль 2022</time></p>
+              <p class="period">2 года</p>
+            </div>
+          </header>
+          <p>Развивал дизайн-систему для сайта, приложения и cStore. Ввёл единые шаблоны спецификаций и чек-листы для разработки. Количество согласований <strong>сократилось на 30%</strong>.</p>
+        </section>
       </section>
       <section class="skills">
         <h2>Навыки и инструменты</h2>

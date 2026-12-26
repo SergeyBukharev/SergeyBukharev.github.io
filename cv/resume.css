@@ -134,9 +134,9 @@ h3 { font-size: 18px; letter-spacing: -.6px; }
 strong, .result { font-weight: 600; }
 .identity { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .role { margin-top: 4px; font-weight: 500; font-size: 23px; color: var(--blue); letter-spacing: -.4px; }
-.location, .date, .position, .running { color: var(--mute); font-size: 14px; }
+.location, .tenure, .position, .running { color: var(--mute); font-size: 14px; }
 .location { margin-top: 10px; }
-.location span, .date span, .running span { margin: 0 4px; }
+.running span { margin: 0 4px; }
 .headshot { width: 120px; height: 120px; border-radius: 12px; }
 address {
   margin-block: 24px;
@@ -151,16 +151,25 @@ address {
 }
 .intro { font-size: 17px; line-height: 1.45; letter-spacing: -.08px; }
 .work, .skills { margin-top: 24px; }
+.work { scroll-margin-top: calc(var(--inset) + 76px); }
+.work h2 span { color: var(--blue); white-space: nowrap; }
 .job {
-  display: grid;
-  grid-template-columns: 156px 1fr;
-  gap: 16px;
-  padding-top: 12px;
-  margin-top: 12px;
+  padding-top: 16px;
+  margin-top: 16px;
   border-top: 1px solid var(--rule);
+  break-inside: avoid;
 }
-.date { padding-top: 1px; font-variant-numeric: tabular-nums; }
-.position { margin: 2px 0 6px; color: var(--blue); font-weight: 500; }
+.job header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.tenure { text-align: right; font-variant-numeric: tabular-nums; }
+.date { color: var(--ink); font-weight: 500; }
+.position, .period { margin-top: 4px; }
+.position { color: var(--blue); font-weight: 500; }
 ul { padding-left: 17px; }
 li { padding-left: 2px; }
 li::marker { color: var(--blue); }
@@ -219,7 +228,6 @@ footer span { float: right; }
 @media screen and (max-width: 840px) {
   .sheet { min-height: 0; padding: 40px 36px 28px; }
   .clip { right: 56px; }
-  .job { grid-template-columns: 140px 1fr; }
   address { font-size: 14px; }
   .example { grid-template-columns: 148px 1fr; gap: 20px; }
 }
@@ -239,7 +247,9 @@ footer span { float: right; }
   address a, .detail, .more div a, footer a { display: inline-flex; align-items: center; min-height: 44px; }
   address a:nth-child(even) { justify-content: end; }
   .intro { font-size: 16px; }
-  .job { grid-template-columns: 1fr; gap: 6px; }
+  .job header { display: block; }
+  .tenure { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 6px; text-align: left; }
+  .period { margin-top: 0; font-size: 13px; }
   .example { display: flex; flex-direction: column; align-items: start; gap: 16px; padding-block: 24px 12px; }
   .example .cover { width: 100%; max-width: 340px; align-self: center; }
   .projects header { margin-bottom: 20px; }

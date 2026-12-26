@@ -47,7 +47,9 @@ for (const file of files) {
   const route = new Set();
   const url = new URL(dir, 'https://portfolio.invalid');
   const html = read(file).replace(/((?:src|href)=")([^"]+\.(?:js|css))\?v=[a-f0-9]{8}"/g,
-    (_,prefix,src) => prefix + src + '?v=' + digest(read(new URL(src,url).pathname.slice(1))) + '"');
+    (_,prefix,src) => prefix + src + '?v=' + digest(read(new URL(src,url).pathname.slice(1))) + '"')
+    .replace(/href="(\/cv\/[\w-]+\.pdf)\?v=[a-f0-9]{8}"/g,
+      (_, src) => 'href="' + src + '?v=' + digest(readFileSync(src.slice(1))) + '"');
   write(file,html);
   if (dir === '/new/') write('index.html',html);
   if (casePaths.has(dir)) publishCase(dir, html);
