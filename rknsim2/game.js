@@ -48,6 +48,11 @@ const formats = Object.fromEntries(['ru','en'].map(lang => [lang, {
 }]));
 const fmt = n => formats[root.lang].full.format(n);
 const compact = n => n < 100000 ? fmt(n) : formats[root.lang].short.format(n);
+const banForms = {one: 'бан', few: 'бана', many: 'банов'};
+const plural = new Intl.PluralRules('ru');
+function roundLabel(count) {
+  return tr(banForms[plural.select(count)] + ' за раунд', count === 1 ? 'ban this round' : 'bans this round');
+}
 
 let storageOK = true;
 let previous;
@@ -137,17 +142,17 @@ function notice(message, award = false) {
   $('notice').textContent = message;
   noteTimer = setTimeout(() => { $('notice').textContent = ''; }, 2200);
 }
+const roundTarget = (count, format = compact) => format(count) + ' ' + roundLabel(count);
 function goal() {
   if (game.total < MEGA_UNLOCK) {
-    return tr('Мегаулучшения при ', 'Mega upgrades at ') + fmt(MEGA_UNLOCK) + tr(' банов', ' bans');
+    return tr('Мегаулучшения · ', 'Mega upgrades · ') + roundTarget(MEGA_UNLOCK, fmt);
   }
   const next = planets.find(key => !game.unlocked(key));
-  if (next) return tr('Следующая база · ', 'Next base · ') + tr(...labels[next]) + ' · ' +
-    compact(milestone(next)) + tr(' банов', ' bans');
+  if (next) return tr(...labels[next]) + ' · ' + roundTarget(milestone(next));
   if (game.remainingLevels === 1) {
     return tr('Последняя покупка · BANMASTER и сброс раунда', 'Last purchase · BANMASTER and a new round');
   }
-  return tr('Покупки не уменьшают общий счёт.', 'Buying upgrades keeps your total score.');
+  return tr('Покупки уменьшают только баланс.', 'Purchases only reduce your balance.');
 }
 
 function shopNote(text) {
@@ -247,6 +252,8 @@ function updateScene() {
 
 function updateItems() {
   $('balance').textContent = fmt(game.balance);
+  $('shop-total').textContent = fmt(game.total);
+  shop.classList.toggle('long-totals', game.total >= 1e9);
   updateScene();
   if (activeGroup === 'mega') {
     $('radio-time').textContent = game.radioInterval > 1000
@@ -264,14 +271,14 @@ function updateItems() {
     const level = game.levels[key];
     const state = [root.lang, level, locked, ready, game.autoMultiplier, game.clickMultiplier].join('/');
     const priceText = price === null ? tr('Макс.', 'Max') : tr('Цена ', 'Price ') + fmt(price) +
-      (locked ? tr(', доступно при ', ', unlocks at ') + fmt(milestone(key)) :
+      (locked ? tr(', для открытия нужно ', ', unlocks at ') + roundTarget(milestone(key), fmt) :
         ready ? '' : tr(', не хватает ', ', need ') + fmt(price - game.balance));
     if (rows[key].state === state && rows[key].priceText === priceText) continue;
     rows[key].state = state;
     rows[key].priceText = priceText;
     title.textContent = tr(...labels[key]) + (level && group !== 'basic' ? ' · ' + level + '/' + upgrades[key].price.length : '');
     detail.textContent = locked && group !== 'mega'
-      ? tr('Откроется при ', 'Unlocks at ') + compact(milestone(key))
+      ? roundTarget(milestone(key))
       : describe(key, level);
     button.classList.toggle('locked', locked);
     button.classList.toggle('maxed', price === null);
@@ -458,10 +465,11 @@ function render() {
     else notice(message);
   }
   lastTotal = game.total;
-  const digits = String(game.total);
+  const digits = String(game.balance);
   score.textContent = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-  score.setAttribute('aria-label', fmt(game.total));
   score.style.setProperty('--score-limit', 80 / digits.length + 'vw');
+  $('run-total').textContent = fmt(game.total);
+  $('run-label').textContent = roundLabel(game.total);
   $('power').textContent = '+' + compact(game.power + (keyboardShift ? 10 : 0));
   const radioOnly = !game.autoRate && game.radioInterval > 1000;
   $('rate').textContent = radioOnly ? '1' : compact(game.rate);

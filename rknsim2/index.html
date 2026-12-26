@@ -28,14 +28,14 @@
   <script src="/new/site.js?v=bb5c1b30"></script>
   <link rel="stylesheet" href="/new/fonts.css?v=ea81a05f">
   <link rel="stylesheet" href="/rknsim/game.css?v=a075b44a">
-  <link rel="stylesheet" href="/rknsim2/winter.css?v=bdd8e8a0">
+  <link rel="stylesheet" href="/rknsim2/winter.css?v=c912767e">
   <link rel="modulepreload" href="/rknsim2/engine.js?v=fb0c8a86">
   <link rel="modulepreload" href="/rknsim2/yard.js?v=9e835a8c">
   <link rel="modulepreload" href="/rknsim2/park.js?v=8ebcf493">
   <link rel="modulepreload" href="/rknsim2/district.js?v=f9da2123">
   <link rel="modulepreload" href="/rknsim2/houses.js?v=8d709eb8">
   <link rel="modulepreload" href="/rknsim2/sky.js?v=1bb6161f">
-  <script type="module" src="/rknsim2/game.js?v=20cf4633"></script>
+  <script type="module" src="/rknsim2/game.js?v=5689b034"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -102,11 +102,13 @@
   <main class="stage">
     <span class="sr" id="population" aria-live="off"></span>
     <section class="counter" aria-labelledby="caption">
-      <output id="score" aria-live="off">0</output>
-      <h2 id="caption"><span data-en="Banned">Забанено</span><span id="factor" hidden></span></h2>
+      <h2 id="caption" data-en="Balance">Баланс</h2>
+      <output id="score" aria-labelledby="caption" aria-live="off">0</output>
+      <p class="run-stat"><strong id="run-total">0</strong> <span id="run-label">банов за раунд</span></p>
       <div class="rates">
         <span><svg><use href="#pointer"/></svg><b id="power">+1</b> <span data-en="per click">за клик</span></span>
         <span><svg><use href="#bolt"/></svg><b id="rate">0</b> <span id="rate-unit">в сек.</span></span>
+        <b id="factor" hidden></b>
       </div>
     </section>
     <div class="machine">
@@ -140,7 +142,10 @@
       <svg><use href="#upgrades"/></svg><h2 id="shop-heading" data-en="Upgrades">Улучшения</h2>
       <button class="key close" type="button" aria-label="Закрыть" data-label="Close" autofocus><svg><use href="#close"/></svg></button>
     </header>
-    <div class="purse"><span data-en="Balance">Баланс</span><strong id="balance">0</strong></div>
+    <div class="purse">
+      <div><span data-en="Balance">Баланс</span><strong id="balance">0</strong></div>
+      <div><span data-en="Bans this round">Банов за раунд</span><strong id="shop-total">0</strong></div>
+    </div>
     <div class="shop-tabs" role="tablist" aria-labelledby="shop-heading">
       <button type="button" role="tab" id="tab-basic" aria-selected="true" aria-controls="basic"><span data-en="Basic">Обычные</span></button>
       <button type="button" role="tab" id="tab-mega" aria-selected="false" aria-controls="mega" tabindex="-1"><span data-en="Mega">Мега</span></button>
@@ -233,7 +238,7 @@
     <div class="preferences">
       <div><span data-en="Language">Язык</span><button type="button" id="lang">Русский</button></div>
       <div><span data-en="Sound">Звук</span><button type="button" id="audio">Вкл.</button></div>
-      <div><span data-en="Banned in total">Всего забанено</span><strong id="lifetime">0</strong></div>
+      <div><span data-en="Bans across all rounds">Банов за все раунды</span><strong id="lifetime">0</strong></div>
       <p data-en="Press R to ban or E for upgrades. Hold Shift for 10 extra bans per click.">R — забанить, E — улучшения. Удерживай Shift, чтобы получить ещё 10 банов за клик.</p>
       <p data-en="As the round goes on, windows go dark, residents leave and buildings crumble. A new protocol restores the courtyard.">С каждым баном гаснут окна, жители уезжают, а дома разрушаются. Новый протокол восстановит двор.</p>
       <p id="save-state"></p>
