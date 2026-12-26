@@ -5,6 +5,7 @@
   Главная               https://buharev.site/
   Про меня              https://buharev.site/#about
   Карьера               https://buharev.site/#career
+  Резюме                https://buharev.site/cv/
   Архив                 https://buharev.site/archive/
   Карта сайта           https://buharev.site/sitemap.xml
 

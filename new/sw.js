@@ -1,20 +1,35 @@
 importScripts('/new/offline.js');
-const cacheName = 'sb-portfolio-' + offline.version;
+const prefix = 'sb-portfolio-';
+const cacheName = prefix + offline.version;
 const warm = new Map();
 const pages = new Set(offline.pages);
-const assets = /^\/(?:new\/(?:media\/|fonts\/|(?:[a-z0-9-]+\/){0,2}[\w-]+\.(?:css|js|webp)$)|rknsim2?\/(?:art\/)?[\w-]+\.(?:css|js|woff|webp)$|(?:mechanisms|gutenberg|testus)\/(?:art\/|plough\/)?[\w-]+\.(?:css|js|svg|webp|png)$|test\/case-1\/[\w-]+\.(?:css|js|webp)$)/;
+const assets = /^\/(?:new\/(?:media\/|fonts\/|(?:[a-z0-9-]+\/){0,2}[\w-]+\.(?:css|js|webp)$)|rknsim2?\/(?:art\/)?[\w-]+\.(?:css|js|woff|webp)$|(?:mechanisms|gutenberg|testus|cv)\/(?:art\/|plough\/)?[\w-]+\.(?:css|js|svg|webp|png)$|test\/case-1\/[\w-]+\.(?:css|js|webp)$)/;
 const parallax = offline.parallax || [];
 
-// Install the HTML, fonts, styles and scripts together. If an update is
-// interrupted, the previous worker can still serve a complete portfolio.
+// The first page load is not yet controlled. Seed just the home page and
+// open documents. The fetch handler caches other resources as they are used.
 self.addEventListener('install', event => event.waitUntil((async () => {
+  const open = new Set(['/']);
+  for (const client of await self.clients.matchAll({ type: 'window', includeUncontrolled: true })) {
+    const path = new URL(client.url).pathname;
+    if (pages.has(path)) open.add(path);
+  }
+  const files = new Set(open);
+  for (const path of open) {
+    for (const url of offline.routes?.[path] || []) {
+      const asset = new URL(url, self.location.origin);
+      if (asset.origin === self.location.origin && /\.(css|js|woff2?|svg|webp|png)$/.test(asset.pathname) &&
+          asset.pathname !== '/new/media/avatars/preview.webp') files.add(asset.href);
+    }
+  }
   const cache = await caches.open(cacheName);
-  const files = [...offline.pages, ...offline.core];
-  await cache.addAll(files.map(url => new Request(url, { cache: 'no-cache', priority: 'low' })));
+  await cache.addAll([...files].map(url => new Request(url, {
+    cache: open.has(url) ? 'no-cache' : 'default', priority: 'low'
+  })));
   await self.skipWaiting();
 })()));
 
-async function saveMedia(cache, files = offline.media) {
+async function saveMedia(cache, files) {
   if (self.navigator.connection?.saveData) return;
   const queue = [...files];
   async function next() {
@@ -28,13 +43,19 @@ async function saveMedia(cache, files = offline.media) {
   await Promise.all([next(), next(), next()]);
 }
 
+// Keep one previous release as an offline fallback without re-downloading it.
+async function olderCaches() {
+  return (await caches.keys()).filter(name => name.startsWith(prefix) && name !== cacheName);
+}
+
+async function fallback(request) {
+  const previous = (await olderCaches()).pop();
+  if (previous) return caches.match(request, { cacheName: previous });
+}
+
 self.addEventListener('activate', event => event.waitUntil((async () => {
   await self.clients.claim();
-  const cache = await caches.open(cacheName);
-  await saveMedia(cache);
-  for (const name of await caches.keys()) {
-    if (name.startsWith('sb-portfolio-') && name !== cacheName) await caches.delete(name);
-  }
+  for (const name of (await olderCaches()).slice(0, -1)) await caches.delete(name);
 })()));
 
 function store(cache, request, response) {
@@ -93,11 +114,12 @@ async function serve(event, page) {
     const options = page ? { cache: 'no-cache' } : {};
     if (page && cached && AbortSignal.timeout) options.signal = AbortSignal.timeout(4000);
     const response = await fetch(request, options);
-    if (response.status >= 500 && cached) return cached;
+    if (response.status >= 500) return cached || await fallback(key) || response;
     event.waitUntil(store(cache, key, response));
     return response;
   } catch (error) {
-    if (cached) return cached;
+    const saved = cached || await fallback(key);
+    if (saved) return saved;
     throw error;
   }
 }
@@ -107,7 +129,7 @@ async function partial(request) {
   const range = /^bytes=(\d+)-(\d*)$/.exec(request.headers.get('Range'));
   if (!range) return fetch(request);
   const cache = await caches.open(cacheName);
-  const cached = await cache.match(request.url);
+  const cached = await cache.match(request.url) || await fallback(request.url);
   if (!cached) return fetch(request);
   const blob = await cached.blob();
   const start = Number(range[1]);
@@ -135,9 +157,10 @@ self.addEventListener('fetch', event => {
     return;
   }
   const page = request.mode === 'navigate' && pages.has(url.pathname);
-  const asset = (assets.test(url.pathname) || parallax.includes(url.pathname)) &&
-    ['image','style','script','font','audio','video'].includes(request.destination);
-  if (request.headers.has('Range') && offline.media.includes(url.pathname + url.search)) {
+  const pdf = url.pathname === '/cv/sergey-bukharev.pdf';
+  const asset = pdf || ((assets.test(url.pathname) || parallax.includes(url.pathname)) &&
+    ['image','style','script','font','audio','video'].includes(request.destination));
+  if (request.headers.has('Range') && (pdf || offline.media.includes(url.pathname + url.search))) {
     event.respondWith(partial(request));
     return;
   }

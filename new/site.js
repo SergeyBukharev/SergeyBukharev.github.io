@@ -695,13 +695,16 @@
     let sw;
     try { sw = navigator.serviceWorker; } catch { /* Use native prefetch hints. */ }
     if (sw && self === top) {
-      sw.register('/sw.js', { scope: '/', updateViaCache: 'none' }).then(async registration => {
+      // First paint and visible media take priority over offline installation.
+      const register = () => sw.register('/sw.js', { scope: '/', updateViaCache: 'none' }).then(async registration => {
         // Retire the previous, narrower scope only once the new one is active.
         if (!registration.active) return;
         const previous = await sw.getRegistration('/new/');
         if (previous?.scope === location.origin + '/new/' &&
             previous.active?.scriptURL === location.origin + '/new/sw.js') await previous.unregister();
       }).catch(() => {});
+      if (document.readyState === 'complete') register();
+      else addEventListener('load', register, { once: true });
     }
     const links = [...document.querySelectorAll('a.featured, .other a, a.next, #discount-link')];
     if (!links.length) return;
@@ -734,7 +737,7 @@
       link.addEventListener('pointercancel', () => clearTimeout(hover));
     }
     // Warm at most one visible destination without an explicit user gesture.
-    if (!visibility) return;
+    if (!visibility || /[23]g/.test(navigator.connection?.effectiveType)) return;
     addEventListener('load', () => {
       const observer = new IntersectionObserver(entries => {
         const first = entries.find(entry => entry.isIntersecting);

@@ -216,10 +216,14 @@
   }
 
   function warm(engaged = false) {
-    if (!engaged && conserveData()) return;
-    if (!preview) for (const sound of sounds) sound.preload = 'auto';
+    // Warm one tap ahead. The atlas is only useful once someone interacts.
+    if (!engaged && !preview) {
+      if (navigator.onLine && !conserveData()) prepare(wrap(requested + 1));
+      return;
+    }
     for (const step of steps) prepare(wrap(requested + step));
     if (preview) return;
+    for (const sound of sounds) sound.preload = 'auto';
     preview = new Image();
     preview.fetchPriority = engaged ? 'auto' : 'low';
     preview.src = path + 'preview.webp' + version;
@@ -231,6 +235,10 @@
     const near = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;
       near.disconnect();
+      if (document.readyState !== 'complete') {
+        window.addEventListener('load', () => warm(), { once: true });
+        return;
+      }
       const idle = () => warm();
       if (window.requestIdleCallback) requestIdleCallback(idle, { timeout: 1400 });
       else setTimeout(idle, 350);
