@@ -209,6 +209,8 @@ address {
   font-style: normal;
   white-space: nowrap;
 }
+address a { display: inline-flex; align-items: center; gap: .375em; }
+address svg { flex: none; width: 1em; height: 1em; fill: var(--blue); }
 .intro { font-size: 17px; line-height: 1.45; letter-spacing: -.08px; }
 .work, .skills { margin-top: 24px; }
 .work { scroll-margin-top: calc(var(--inset) + 76px); }
@@ -314,7 +316,8 @@ footer span { float: right; }
   .location { font-size: 13px; margin-top: 6px; }
   .headshot { width: clamp(76px, 21vw, 110px); height: auto; flex: none; }
   address { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; row-gap: 0; margin-block: 20px; padding-block: 4px; }
-  address a, .detail, .more div a, footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .detail, .more div a, footer a { display: inline-flex; align-items: center; }
+  address a, .detail, .more div a, footer a { min-height: 44px; }
   address a:nth-child(even) { justify-content: end; }
   .intro { font-size: 16px; }
   .job header { display: block; }
