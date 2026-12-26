@@ -1,13 +1,17 @@
-import { createYard } from './yard.js?v=1b314066';
-import { Game, upgrades, planets, milestone, MEGA_UNLOCK, EMPLOYEE_GOAL, boosts, awardKeys } from './engine.js?v=fb0c8a86';
+import { createYard } from './yard.js?v=e4a5d39f';
+import { Game, upgrades, planets, milestone, MEGA_UNLOCK, EMPLOYEE_GOAL, boosts, awardKeys } from './engine.js?v=72784da3';
 
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
 const keys = Object.keys(upgrades);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-const yard = createYard($('yard'), keys.reduce((sum, key) =>
-  sum + upgrades[key].price.reduce((a,b) => a+b, 0), 0));
+const lunarKeys = keys.filter(key => upgrades[key].group === 'lunar');
+const lunarLevels = lunarKeys.reduce((n,key) => n + upgrades[key].price.length, 0);
+const winterTarget = keys.filter(key => upgrades[key].group !== 'lunar').reduce((sum, key) =>
+  sum + upgrades[key].price.reduce((a,b) => a+b, 0), 0);
+const art = key => lunarKeys.includes(key) || key === 'moon' || key === 'lunar-medal'
+  ? '/rknsim2/' + key + '.svg' : '/rknsim/art/' + key + '.webp';
 
 const saveKey = 'rknsim.v2';
 const maxAway = 4 * 60 * 60 * 1000;
@@ -23,7 +27,11 @@ const labels = {
   pulse: ['Импульс', 'Pulse'],
   mars: ['Марс', 'Mars'],
   saturn: ['Сатурн', 'Saturn'],
-  neptune: ['Нептун', 'Neptune']
+  neptune: ['Нептун', 'Neptune'],
+  automod: ['Автомод', 'AutoMod'],
+  timeout: ['Тайм-аут', 'Timeout'],
+  raid: ['Антирейд', 'Raid shield'],
+  registry: ['Реестр банов', 'Shared ban list']
 };
 const awards = {
   first: ['power', 'Первый бан', 'First ban', 'Забанить впервые', 'Make your first ban'],
@@ -34,7 +42,12 @@ const awards = {
   employee: ['trophy', 'Сотрудник месяца', 'Employee of the Month'],
   solar: ['saturn', 'Межпланетная сеть', 'Planetary network', 'Построить все три базы', 'Build all three bases'],
   protocol: ['protocol', 'Второе дыхание', 'Second wind', 'Начать заново с бонусом ×2', 'Restart with a ×2 bonus'],
-  banmaster: ['banmaster', 'BANMASTER', 'BANMASTER', 'Прокачать все улучшения и базы до максимума', 'Max out all upgrades and bases']
+  banmaster: ['banmaster', 'BANMASTER', 'BANMASTER', 'Прокачать всё во дворе и открыть Луну', 'Max out the yard to unlock the Moon'],
+  landing: ['moon', 'Высадка', 'Touchdown', 'Открыть лунную базу', 'Reach the Moon base'],
+  intercept: ['raid', 'Отбой тревоги', 'All clear', 'Активировать «Антирейд» пятым кликом', 'Trigger the raid shield on the fifth click'],
+  nightshift: ['automod', 'Ночная смена', 'Night shift', 'Прокачать «Автомод» до конца', 'Max out AutoMod'],
+  sync: ['registry', 'Общий список', 'In sync', 'Связать реестром все три планеты', 'Connect all three planets to the ban list'],
+  lunarMaster: ['lunar-medal', 'Лунный маршал', 'Lunar marshal', 'На Луне прокачать всё до максимума', 'Max out every upgrade on the Moon']
 };
 const awardTitle = key => tr(awards[key][1], awards[key][2]);
 const translations = [...document.querySelectorAll('[data-en], [data-label]')].map(el => {
@@ -87,6 +100,7 @@ let storageOK = true;
 let previous;
 try { previous = JSON.parse(localStorage.getItem(saveKey)); } catch { /* Fresh session. */ }
 let game = new Game(previous?.game);
+let yard;
 let announced = game.awards.length;
 let viewed = Number.isInteger(previous?.viewed) ? Math.max(0, Math.min(announced, previous.viewed)) : 0;
 let soundOn = previous?.sound !== false;
@@ -155,7 +169,6 @@ const rows = {};
 const tabs = [...shop.querySelectorAll('[role="tab"]')];
 const shelves = shop.querySelector('.shelves');
 const groupOf = key => upgrades[key].group || 'basic';
-const builtBases = () => planets.reduce((count, key) => count + (game.levels[key] > 0), 0);
 const mega = keys.filter(key => groupOf(key) === 'mega');
 const megaLevels = mega.reduce((sum, key) => sum + upgrades[key].price.length, 0);
 let activeGroup = 'basic';
@@ -174,14 +187,20 @@ function notice(message, award = false) {
 }
 const roundTarget = (count, format = compact) => format(count) + ' ' + roundLabel(count);
 function goal() {
+  if (game.remainingLevels === 1) {
+    return game.lunar
+      ? tr('Последняя покупка · Лунный маршал и новый раунд', 'Last purchase · Lunar marshal and a new round')
+      : tr('Последняя покупка · BANMASTER и полёт на Луну', 'Last purchase · BANMASTER and launch to the Moon');
+  }
+  if (game.lunar && activeGroup === 'lunar') {
+    return tr('До звания «Лунный маршал» · ', 'Levels to Lunar marshal · ') + game.remainingLevels;
+  }
   if (game.total < MEGA_UNLOCK) {
     return tr('Мегаулучшения · ', 'Mega upgrades · ') + roundTarget(MEGA_UNLOCK);
   }
   const next = planets.find(key => !game.unlocked(key));
   if (next) return tr(...labels[next]) + ' · ' + roundTarget(milestone(next));
-  if (game.remainingLevels === 1) {
-    return tr('Последняя покупка · BANMASTER и сброс раунда', 'Last purchase · BANMASTER and a new round');
-  }
+  if (!game.lunar) return tr('До полёта на Луну · ', 'Levels to the Moon · ') + game.remainingLevels;
   return tr('Покупки уменьшают только баланс.', 'Purchases only reduce your balance.');
 }
 
@@ -204,13 +223,15 @@ function selectTab(tab) {
   updateItems();
 }
 
-for (const [i, tab] of tabs.entries()) {
+for (const tab of tabs) {
   tab.addEventListener('click', () => selectTab(tab));
   tab.addEventListener('keydown', event => {
-    const next = {ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1}[event.key];
+    const visible = tabs.filter(item => !item.hidden);
+    const i = visible.indexOf(tab);
+    const next = {ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: visible.length - 1}[event.key];
     if (next === undefined) return;
     event.preventDefault();
-    const target = tabs[(next + tabs.length) % tabs.length];
+    const target = visible[(next + visible.length) % visible.length];
     selectTab(target);
     target.focus({preventScroll:true});
   });
@@ -224,7 +245,7 @@ for (const key of keys) {
   button.dataset.upgrade = key;
   button.innerHTML = '<img width="40" height="40" alt=""><span><b></b><span class="detail"></span><span class="shortfall"></span></span>' +
     '<span class="price"><svg aria-hidden="true"><use href="#lock"/></svg><span></span></span>';
-  button.querySelector('img').src = '/rknsim/art/' + key + '.webp';
+  button.querySelector('img').src = art(key);
   if (key === 'squads') {
     const timer = document.createElement('span');
     timer.id = 'radio-time';
@@ -259,7 +280,19 @@ function describe(key, level) {
   if (key === 'network') return tr('Автобан и базы ', 'Auto + bases ') + change(1, '×');
   if (key === 'pulse') return tr('Каждый 5-й клик +', 'Every 5th click adds ') +
     (next ?? current) + tr(' сек. автобана', 's of auto-bans');
-  if (groupOf(key) === 'bases' && !level) return '+' + compact(next * game.autoMultiplier) + tr(' в сек.', ' per sec');
+  if (key === 'raid') return tr('Каждый 5-й клик ещё ×', 'Every 5th click gets another ×') + (next ?? current);
+  if (key === 'timeout') return tr('5-й клик · перезарядка бустов −', '5th click · cooldown −') +
+    (next ?? current) + tr(' сек.', 's');
+  if (key === 'registry') {
+    const factor = n => '×' + (1 + n * game.baseCount);
+    return tr('Доход баз ', 'Base income ') + factor(current) + (next ? ' → ' + factor(next) : '');
+  }
+  if (groupOf(key) === 'bases') {
+    if (!level) {
+      return '+' + compact(game.newBaseGain(key)) + tr(' в сек.', ' per sec');
+    }
+    return change(game.baseMultiplier) + tr(' в сек.', ' per sec');
+  }
   return change(game.autoMultiplier) + tr(' в сек.', ' per sec');
 }
 
@@ -273,11 +306,17 @@ function updateScene() {
     $('mega-progress').value = current;
   }
   if (activeGroup === 'bases') {
-    const built = builtBases();
+    const built = game.baseCount;
     $('base-count').textContent = built + ' / ' + planets.length;
     $('base-rate').textContent = '+' + compact(game.baseRate) + tr(' в сек.', ' per sec');
     $('base-progress').max = planets.length;
     $('base-progress').value = built;
+  }
+  if (activeGroup === 'lunar') {
+    const levels = lunarKeys.reduce((sum,key) => sum + game.levels[key], 0);
+    $('lunar-status').textContent = tr('Уровни ', 'Levels ') + levels + ' / ' + lunarLevels;
+    $('lunar-progress').max = lunarLevels;
+    $('lunar-progress').value = levels;
   }
 }
 
@@ -299,14 +338,16 @@ function updateItems() {
     const locked = !game.unlocked(key);
     const ready = game.canBuy(key);
     const level = game.levels[key];
-    const state = [root.lang, level, locked, ready, game.autoMultiplier, game.clickMultiplier].join('/');
+    const needsBase = key === 'registry' && !game.baseCount && game.total >= milestone(key);
+    const state = [root.lang, level, locked, ready, game.autoMultiplier, game.clickMultiplier,
+      game.baseCount, game.levels.registry, game.baseRate].join('/');
     const missing = !locked && !ready && price !== null ? price - game.balance : 0;
     if (rows[key].state === state && rows[key].missing === missing) continue;
     // Passive income can change the shortfall several times a second.
     if (rows[key].state !== state) {
       rows[key].state = state;
       title.textContent = tr(...labels[key]) + (level && group !== 'basic' ? ' · ' + level + '/' + upgrades[key].price.length : '');
-      detail.textContent = locked && group !== 'mega'
+      detail.textContent = needsBase ? tr('Постройте базу на любой планете', 'Build a base on any planet') : locked && group !== 'mega'
         ? roundTarget(milestone(key))
         : describe(key, level);
       button.classList.toggle('locked', locked);
@@ -319,7 +360,7 @@ function updateItems() {
     rows[key].missing = missing;
     shortfall.textContent = missing ? shortage(compact(missing, 'shortfall')) : '';
     const priceText = price === null ? amount.textContent : tr('Цена ', 'Price ') + fmt(price);
-    const reason = locked ? tr('Для открытия нужно ', 'Unlocks at ') + roundTarget(milestone(key), fmt) :
+    const reason = needsBase ? detail.textContent : locked ? tr('Для открытия нужно ', 'Unlocks at ') + roundTarget(milestone(key), fmt) :
       missing ? shortage(fmt(missing)) : '';
     if (missing >= compactFrom) button.title = reason;
     else button.removeAttribute('title');
@@ -332,11 +373,21 @@ function purchase(key) {
   advance();
   const price = game.price(key);
   const finalPurchase = game.remainingLevels === 1;
+  const fromMoon = game.lunar;
   if (game.buy(key)) {
     if (finalPurchase) {
       shop.close();
-      selectTab(tabs[0]);
+      updateLocation();
+      selectTab($('tab-lunar'));
       save();
+      $('victory-heading').textContent = fromMoon ? awardTitle('lunarMaster') : 'BANMASTER';
+      victory.querySelector('img').src = art(fromMoon ? 'lunar-medal' : 'banmaster');
+      $('victory-story').textContent = fromMoon
+        ? tr('Лунная база укомплектована. Новый протокол KVN запускает следующую смену на Луне.',
+             'Moon base complete. A new KVN protocol starts your next shift on the Moon.')
+        : tr('Лунная база открыта! Во вкладке «Луна» четыре новых модуля. Доставка улучшений с Земли увеличивает их цену в 4 раза.',
+             'Moon base unlocked! Find four new modules in the Moon tab. Shipping upgrades from Earth quadruples their price.');
+      victory.querySelector('.close').textContent = fromMoon ? tr('Продолжить','Continue') : tr('На Луну','To the Moon');
       $('victory-bonus').textContent = tr('Постоянный доход ×', 'Permanent earnings ×') + game.permanent;
       toggleDialog(victory);
       return;
@@ -388,7 +439,7 @@ function showAwards() {
     row.className = has ? 'item earned' : 'item locked';
     row.innerHTML = '<img width="40" height="40" alt=""><span><b></b><span class="detail"></span></span>' +
       '<span class="medal" role="img">' + (has ? '✓' : '<svg aria-hidden="true"><use href="#lock"/></svg>') + '</span>';
-    row.querySelector('img').src = '/rknsim/art/' + icon + '.webp';
+    row.querySelector('img').src = art(icon);
     row.querySelector('b').textContent = awardTitle(key);
     row.querySelector('.detail').textContent = tr(ru, en);
     row.querySelector('.medal').setAttribute('aria-label', has ? tr('Получено', 'Earned') : tr('Закрыто', 'Locked'));
@@ -468,7 +519,19 @@ $('restart-confirm').addEventListener('click', () => {
   notice(tr('Новый протокол KVN · Доход ×', 'New KVN protocol · Earnings ×') + game.permanent);
 });
 
+function updateLocation() {
+  root.classList.toggle('on-moon',game.lunar);
+  $('location').hidden = $('tab-lunar').hidden = !game.lunar;
+  document.querySelector('meta[name=theme-color]').content = game.lunar ? '#15183e' : '#afa0ea';
+  $('level-help').textContent = game.lunar
+    ? tr('Модули во вкладке «Луна» расширяют экипаж. Земные улучшения стоят в 4 раза дороже из-за доставки. Каждая база усиливает общий реестр банов.',
+         'Moon modules expand the crew. Shipping makes Earth upgrades cost four times as much. Each base boosts the shared ban list.')
+    : tr('Баны опустошают двор, а базы разрушают антенну. Прокачай всё в одном раунде, чтобы получить BANMASTER и открыть Луну.',
+         'Bans empty the yard and bases damage the dish. Max out everything in one round to earn BANMASTER and reach the Moon.');
+}
+
 function updateSettings() {
+  updateLocation();
   const label = soundOn ? tr('Выключить звук', 'Mute') : tr('Включить звук', 'Unmute');
   $('sound').setAttribute('aria-label', label);
   $('sound').title = label;
@@ -483,8 +546,6 @@ function updateSettings() {
 }
 
 function render() {
-  yard.setTotal(game.total, builtBases());
-  $('population').textContent = tr('Жителей во дворе · ', 'Residents in the yard · ') + yard.population;
   const next = keys.filter(key => lastTotal < milestone(key) && game.unlocked(key)).at(-1);
   const newlyEarned = game.awards.slice(announced);
   announced = game.awards.length;
@@ -514,6 +575,12 @@ function render() {
     ? tr('за ', 'per ') + game.effect('squads') + tr(' сек.', 's')
     : tr('в сек.', 'per sec');
   rates.classList.toggle('large', game.power >= 1000 || game.rate >= 1000);
+  // Position Earth relative to this round's actual counter, not the previous one.
+  yard ??= createYard($('yard'), winterTarget, game.lunar);
+  const activeModules = game.lunar ? lunarKeys.filter(key => game.levels[key]).length : 0;
+  yard.setTotal(game.total, game.baseCount, game.lunar, activeModules);
+  $('population').textContent = (game.lunar ? tr('Экипаж базы · ', 'Station crew · ') :
+    tr('Жителей во дворе · ', 'Residents in the yard · ')) + yard.population;
   badge.hidden = !keys.some(key => game.canBuy(key));
   meter.hidden = !game.tracksHits;
   if (!meter.hidden) {
@@ -646,6 +713,7 @@ $('cancel').addEventListener('click', () => {
 $('confirm').addEventListener('click', () => {
   game = new Game();
   announced = viewed = 0;
+  updateLocation();
   selectTab(tabs[0]);
   lastTick = Date.now();
   settings.close();
@@ -690,10 +758,10 @@ window.addEventListener('pagehide', pause);
 window.addEventListener('pageshow', refresh);
 setInterval(() => { if (!document.hidden) refresh(); }, 200);
 
-document.querySelector('meta[name=theme-color]').content = '#afa0ea';
 document.querySelector('meta[name=color-scheme]').content = 'only light';
 const idle = advance();
 save();
 updateSettings();
+if (game.lunar && !lunarKeys.some(key => game.levels[key])) selectTab($('tab-lunar'));
 if (idle) notice(tr('Пока тебя не было ', 'While away ') + '+' + compact(idle));
 render();

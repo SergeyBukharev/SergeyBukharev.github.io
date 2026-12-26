@@ -5,7 +5,7 @@ import * as classic from '../rknsim/engine.js';
 import * as winter from '../rknsim2/engine.js';
 
 test('winter keeps the original start, boost timing, unlocks and previous upgrade effects', () => {
-  assert.deepEqual(winter.awardKeys, classic.awardKeys);
+  assert.deepEqual(winter.awardKeys.slice(0, classic.awardKeys.length), classic.awardKeys);
   assert.deepEqual(winter.boosts, classic.boosts);
   assert.deepEqual(winter.upgrades.squads, classic.upgrades.squads);
   for (const [key, original] of Object.entries(classic.upgrades)) {
@@ -62,6 +62,7 @@ function play({Game, upgrades, MEGA_UNLOCK}, {clicks, shift, boosts}) {
     if (game.protocol) {
       assert.ok(game.awards.includes('banmaster'));
       assert.equal(game.permanent, 2);
+      if (Game === winter.Game) assert.equal(game.lunar, true);
       assert.equal(game.total, 0);
       assert.equal(game.balance, 0);
       assert.ok(Object.values(game.levels).every(n => !n));

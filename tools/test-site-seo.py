@@ -14,7 +14,7 @@ from xml.etree import ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://buharev.site"
 # GitHub Pages serves these from other repositories under the same domain.
-EXTERNAL = {"/GOLOS/", "/other/skill-tests/telegraph/"}
+EXTERNAL = {"/GOLOS/", "/kubo/", "/other/skill-tests/telegraph/"}
 PRIVATE = {"/404/", "/loading/", "/tests/", "/Fplus-dock-crm/"}
 AGENTS = ("*", "Googlebot", "Bingbot", "YandexBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot")
 SM = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
@@ -87,7 +87,7 @@ def asset(page, url):
         return
     crawlable(url)
     address = unquote(urlsplit(url).path)
-    if address.startswith(("/GOLOS/", "/other/skill-tests/")):
+    if address.startswith(("/GOLOS/", "/kubo/", "/other/skill-tests/")):
         return
     path = (ROOT / address[1:]).resolve()
     if not (path.is_relative_to(ROOT) and path.is_file() and path.stat().st_size):

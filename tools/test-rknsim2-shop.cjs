@@ -106,8 +106,43 @@ async function test() {
     await page.click('#restart');
     await page.click('#restart-confirm');
     assert.ok(await sky() === stages[0], 'antenna not restored after restart');
+    assert.ok(await page.locator('#tab-lunar').isHidden(), 'early protocol should not unlock the Moon');
+
+    // Buy the last level in the yard and check that both the scene and shop
+    // switch in place. No save migration or page reload should be required.
+    const {upgrades} = await import('../rknsim2/engine.js');
+    const levels = Object.fromEntries(Object.entries(upgrades)
+      .filter(([,item]) => item.group !== 'lunar')
+      .map(([key,item]) => [key, item.price.length]));
+    levels.neptune--;
+    await load({total:3e12, balance:1e12, levels});
+    await page.click('#tab-bases');
+    await row('neptune').click();
+    await page.waitForSelector('#victory[open]');
+    assert.equal(await value('victory-heading'), 'BANMASTER');
+    assert.ok(await page.locator('html.on-moon').count());
+    await page.click('#victory .close');
+    assert.ok(await sky() !== stages[0]);
+    assert.equal(await value('score'),'0');
+    await page.press('body','Shift+r');
+    assert.equal(await value('score'),'12');
+    for(let n=0; n<10; n++) await page.click('#ban');
+    await page.click('#open-shop');
+    await row('automod').click();
+    assert.equal(await value('population'),'Экипаж базы · 7');
+    await page.reload();
+    await page.waitForSelector('html.on-moon', {state:'attached'});
+    await page.click('#open-achievements');
+    assert.equal(await page.locator('[data-award="landing"].earned').count(),1);
+    await page.click('#achievements .close');
+    await page.click('#options');
+    await page.click('#reset');
+    await page.click('#confirm');
+    assert.equal(await page.locator('html.on-moon').count(),0);
+    assert.ok(await page.locator('#tab-lunar').isHidden());
+    assert.equal(await value('score'),'0');
     assert.deepEqual(errors, []);
-    console.log('RKN SIM 2 shop and antenna OK');
+    console.log('RKN SIM 2 shop, antenna, Moon landing and full reset OK');
   } finally {
     await browser.close();
   }

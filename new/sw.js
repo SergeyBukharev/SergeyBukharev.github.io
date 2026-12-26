@@ -3,7 +3,7 @@ const prefix = 'sb-portfolio-';
 const cacheName = prefix + offline.version;
 const warm = new Map();
 const pages = new Set(offline.pages);
-const assets = /^\/(?:new\/(?:media\/|fonts\/|(?:[a-z0-9-]+\/){0,2}[\w-]+\.(?:css|js|webp)$)|rknsim2?\/(?:art\/)?[\w-]+\.(?:css|js|woff|webp)$|(?:mechanisms|gutenberg|testus|cv)\/(?:art\/|plough\/)?[\w-]+\.(?:css|js|svg|webp|png)$|test\/case-1\/[\w-]+\.(?:css|js|webp)$)/;
+const assets = /^\/(?:new\/(?:media\/|fonts\/|(?:[a-z0-9-]+\/){0,2}[\w-]+\.(?:css|js|webp)$)|rknsim2?\/(?:art\/)?[\w-]+\.(?:css|js|woff|svg|webp)$|(?:mechanisms|gutenberg|testus|cv)\/(?:art\/|plough\/)?[\w-]+\.(?:css|js|svg|webp|png)$|test\/case-1\/[\w-]+\.(?:css|js|webp)$)/;
 const parallax = offline.parallax || [];
 
 // The first page load is not yet controlled. Seed just the home page and

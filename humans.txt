@@ -35,6 +35,7 @@
   OiiA                  https://buharev.site/oiia/
   РКН SIM               https://buharev.site/rknsim/
   РКН SIM 2             https://buharev.site/rknsim2/
+  KUBO Sky Run          https://buharev.site/kubo/
   Экспедиция            https://buharev.site/expedition/
   Математическая игра   https://buharev.site/math/
   Лаборатория           https://buharev.site/lab/

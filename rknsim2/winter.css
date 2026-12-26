@@ -259,3 +259,36 @@ dialog::backdrop { background: #24164176; }
   .rates.large, .rates { font-size: 12px; }
   .counter { gap:4px; }
 }
+
+/* Keep the winter HUD geometry on the darker second stage. */
+.on-moon #caption, .on-moon .run-stat, .on-moon #factor {
+  color: #faf5ff;
+  text-shadow: 0 2px #232045, 1px 0 #292455, -1px 0 #292455;
+}
+#location { color: #8bf9ff; }
+.on-moon .rates {
+  background: #191b4bea;
+  box-shadow: inset 0 0 0 1px #939fff66;
+}
+.on-moon .rates svg { color: #c2ccff; }
+.on-moon .shop-tabs { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.on-moon .shop-tabs button { padding-inline: 0; }
+#victory-heading { text-transform: uppercase; text-wrap: balance; }
+#lunar .scene {
+  height: max(88px,var(--row));
+  background: #232154 url(moon.svg) right 18px center / 64px 64px no-repeat;
+  gap: 4px;
+  --progress: #69f5ff;
+}
+#lunar .scene progress { height: 9px; }
+@media (max-width: 420px) {
+  .on-moon .shop-tabs { gap: 2px; }
+  .on-moon .shop-tabs button { font-size: 13px; }
+  #lunar .scene { background-size: 52px; }
+}
+@media (max-width: 355px) {
+  .on-moon .shop-tabs { grid-template-columns: 1.3fr repeat(3,1fr); }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 560px) {
+  #location { display: block; font-size: .82em; }
+}

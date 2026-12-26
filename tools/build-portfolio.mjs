@@ -97,6 +97,12 @@ for (const name of readdirSync('rknsim/art').sort()) {
   // Include the shop icons on first install, without the original game's scenery.
   if (name !== 'sky.webp' && name !== 'mobile.webp') routes['/rknsim2/'].push(art);
 }
+// The lunar shop and awards share a small set of pixel icons.
+for (const file of readdirSync('rknsim2').filter(name => name.endsWith('.svg')).sort()) {
+  const icon = '/rknsim2/' + file;
+  media.add(icon);
+  routes['/rknsim2/'].push(icon);
+}
 // Keep desktop scenery out of the shared mobile and portfolio precache.
 const parallax = readdirSync('rknsim/art/layers').filter(name => name.endsWith('.webp')).sort()
   .map(name => '/rknsim/art/layers/' + name);

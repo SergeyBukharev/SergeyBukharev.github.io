@@ -6,12 +6,12 @@
   <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#afa0ea">
   <title>RKN SIM 2</title>
-  <meta name="description" content="Пиксельный кликер в зимнем дворе. С каждым баном гаснут окна, уходят жители и разрушаются дома. Прокачайте автобан и откройте базы на трёх планетах.">
+  <meta name="description" content="Пиксельный кликер с двумя уровнями. Прокачайте все улучшения в зимнем дворе, получите BANMASTER и откройте лунную базу с новыми модулями и достижениями.">
   <meta name="author" content="Сергей Бухарев">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://buharev.site/rknsim2/">
   <meta property="og:title" content="RKN SIM 2">
-  <meta property="og:description" content="Зимний двор, 69 улучшений и новая гонка за BANMASTER.">
+  <meta property="og:description" content="От зимнего двора до лунной базы. Получите BANMASTER и откройте второй уровень.">
   <meta property="og:url" content="https://buharev.site/rknsim2/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://buharev.site/rknsim2/preview.webp?v=2">
@@ -30,14 +30,16 @@
   <script src="/new/site.js?v=07e3819d"></script>
   <link rel="stylesheet" href="/new/fonts.css?v=ea81a05f">
   <link rel="stylesheet" href="/rknsim/game.css?v=a075b44a">
-  <link rel="stylesheet" href="/rknsim2/winter.css?v=c2a0ccdd">
-  <link rel="modulepreload" href="/rknsim2/engine.js?v=fb0c8a86">
-  <link rel="modulepreload" href="/rknsim2/yard.js?v=1b314066">
+  <link rel="stylesheet" href="/rknsim2/winter.css?v=cf26c300">
+  <link rel="modulepreload" href="/rknsim2/engine.js?v=72784da3">
+  <link rel="modulepreload" href="/rknsim2/yard.js?v=e4a5d39f">
   <link rel="modulepreload" href="/rknsim2/park.js?v=8ebcf493">
   <link rel="modulepreload" href="/rknsim2/district.js?v=f9da2123">
   <link rel="modulepreload" href="/rknsim2/houses.js?v=8d709eb8">
   <link rel="modulepreload" href="/rknsim2/sky.js?v=740969e1">
-  <script type="module" src="/rknsim2/game.js?v=9b210bf2"></script>
+  <link rel="modulepreload" href="/rknsim2/lunar-sky.js?v=4a0ed37f">
+  <link rel="modulepreload" href="/rknsim2/lunar.js?v=e075aab3">
+  <script type="module" src="/rknsim2/game.js?v=51b11f63"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,7 +47,7 @@
     "isPartOf": { "@id": "https://buharev.site/#website" },
     "@id": "https://buharev.site/rknsim2/#game",
     "name": "RKN SIM 2",
-    "description": "Инкрементальная браузерная игра с мегаулучшениями и базами на Марсе, Сатурне и Нептуне.",
+    "description": "Браузерная игра с зимним двором и лунной станцией. Полная прокачка первого уровня открывает второй цикл с четырьмя модулями и пятью достижениями.",
     "url": "https://buharev.site/rknsim2/",
     "image": "https://buharev.site/rknsim2/preview.webp?v=2",
     "gamePlatform": "Web browser",
@@ -105,7 +107,7 @@
   <main class="stage">
     <span class="sr" id="population" aria-live="off"></span>
     <section class="counter" aria-labelledby="caption">
-      <h2 id="caption" data-en="Balance">Баланс</h2>
+      <h2 id="caption"><span data-en="Balance">Баланс</span><span id="location" hidden data-en=" · Moon base"> · Лунная база</span></h2>
       <output id="score" aria-labelledby="caption" aria-live="off">0</output>
       <p class="run-stat"><strong id="run-total">0</strong> <span id="run-label">банов за раунд</span></p>
       <div class="rates">
@@ -153,6 +155,7 @@
       <button type="button" role="tab" id="tab-basic" aria-selected="true" aria-controls="basic"><span data-en="Basic">Обычные</span></button>
       <button type="button" role="tab" id="tab-mega" aria-selected="false" aria-controls="mega" tabindex="-1"><span data-en="Mega">Мега</span></button>
       <button type="button" role="tab" id="tab-bases" aria-selected="false" aria-controls="bases" tabindex="-1"><span data-en="Bases">Базы</span></button>
+      <button type="button" role="tab" id="tab-lunar" aria-selected="false" aria-controls="lunar" tabindex="-1" hidden><span data-en="Moon">Луна</span></button>
     </div>
     <div class="shelves">
       <section id="basic" role="tabpanel" aria-labelledby="tab-basic">
@@ -174,6 +177,14 @@
         </div>
         <ul class="items"></ul>
       </section>
+      <section id="lunar" role="tabpanel" aria-labelledby="tab-lunar" hidden>
+        <div class="scene">
+          <h3 data-en="Moon base">Лунная база</h3>
+          <p id="lunar-status"></p>
+          <progress id="lunar-progress" aria-labelledby="lunar-status"></progress>
+        </div>
+        <ul class="items"></ul>
+      </section>
     </div>
     <p id="shop-note" role="status"></p>
   </dialog>
@@ -183,9 +194,9 @@
       <h2 id="victory-heading">BANMASTER</h2>
       <p data-en="All upgrades maxed out">Все улучшения на максимуме</p>
     </div>
-    <p data-en="A new KVN protocol has started the next round. Your achievements are safe.">Новый протокол KVN запустил следующий раунд. Достижения сохранены.</p>
+    <p id="victory-story"></p>
     <strong id="victory-bonus"></strong>
-    <button class="shop-button close" type="button" autofocus data-en="Continue">Продолжить</button>
+    <button class="shop-button close" type="button" autofocus>На Луну</button>
   </dialog>
   <dialog id="achievements" aria-labelledby="awards-heading">
     <header class="window-header">
@@ -243,7 +254,7 @@
       <div><span data-en="Sound">Звук</span><button type="button" id="audio">Вкл.</button></div>
       <div><span data-en="Bans across all rounds">Банов за все раунды</span><strong id="lifetime">0</strong></div>
       <p data-en="Press R to ban or E for upgrades. Hold Shift for 10 extra bans per click.">R — забанить, E — улучшения. Удерживай Shift, чтобы получить ещё 10 банов за клик.</p>
-      <p data-en="Bans empty the courtyard and damage the buildings. Each new base breaks part of the antenna. A new protocol restores everything.">С каждым баном двор пустеет, а дома разрушаются. Каждая новая база разрушает часть антенны. Новый протокол восстановит двор и антенну.</p>
+      <p id="level-help"></p>
       <p id="save-state"></p>
       <button type="button" id="reset" data-en="Reset progress">Сбросить прогресс</button>
       <div id="confirmation" hidden>
@@ -255,7 +266,7 @@
         <a href="https://t.me/ultraproduct" target="_blank" rel="noopener">@ultraproduct</a>
         <span aria-hidden="true">·</span>
         <a href="https://rknsim.figweb.site/" target="_blank" rel="noopener" data-en="Original by Yulik">Автор оригинала — Юлик</a>
-        <a href="https://t.me/sixveeceear" target="_blank" rel="noopener" data-en="Background art by @sixveeceear">Арт фона — @sixveeceear</a>
+        <a href="https://t.me/sixveeceear" target="_blank" rel="noopener" data-en="Winter courtyard art by @sixveeceear">Арт зимнего двора — @sixveeceear</a>
       </aside>
     </div>
   </dialog>

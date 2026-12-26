@@ -63,11 +63,32 @@ export const upgrades = {
     group: 'bases', unlock: 20_000_000_000,
     price: [15_000_000_000, 65_000_000_000, 220_000_000_000, 440_000_000_000, 810_000_000_000],
     effect: [0, 3_000_000, 7_000_000, 14_000_000, 25_000_000, 35_000_000]
+  },
+  automod: {
+    group: 'lunar',
+    price: [30, 1_200, 80_000, 6_000_000, 4_000_000_000],
+    effect: [0, 2, 55, 2_500, 120_000, 1_800_000]
+  },
+  timeout: {
+    group: 'lunar',
+    price: [1_000, 500_000, 350_000_000, 85_000_000_000],
+    effect: [0, 1, 2, 4, 8]
+  },
+  raid: {
+    group: 'lunar',
+    price: [10_000, 10_000_000, 12_000_000_000, 1_000_000_000_000],
+    effect: [1, 2, 5, 10, 25]
+  },
+  registry: {
+    group: 'lunar', unlock: 10_000_000,
+    price: [10_000_000, 3_000_000_000, 900_000_000_000, 32_000_000_000_000],
+    effect: [0, 1, 2, 3, 4]
   }
 };
 
 const upgradeKeys = Object.keys(upgrades);
 export const planets = upgradeKeys.filter(key => upgrades[key].group === 'bases');
+const winterKeys = upgradeKeys.filter(key => upgrades[key].group !== 'lunar');
 export const milestone = key => upgrades[key].unlock ?? upgrades[key].price[0];
 
 const achievements = {
@@ -79,7 +100,12 @@ const achievements = {
   employee: g => g.total >= EMPLOYEE_GOAL,
   solar: g => planets.every(key => g.levels[key] > 0),
   protocol: g => g.protocol > 0,
-  banmaster: g => g.remainingLevels === 0
+  banmaster: g => !g.lunar && g.remainingLevels === 0,
+  landing: g => g.lunar,
+  intercept: (g, raid) => g.lunar && raid,
+  nightshift: g => g.lunar && g.levels.automod === upgrades.automod.price.length,
+  sync: g => g.lunar && g.levels.registry > 0 && g.baseCount === planets.length,
+  lunarMaster: g => g.lunar && g.remainingLevels === 0
 };
 export const awardKeys = Object.keys(achievements);
 
@@ -90,6 +116,11 @@ export class Game {
   constructor(saved = {}) {
     this.total = integer(saved?.total);
     this.balance = integer(saved?.balance, this.total);
+    // A protocol can also be bought early. Only BANMASTER proves the yard
+    // is complete, including on saves created before the lunar update.
+    this.awards = Array.isArray(saved?.awards)
+      ? [...new Set(saved.awards.filter(key => awardKeys.includes(key)))] : [];
+    this.lunar = this.awards.includes('banmaster');
     this.levels = {};
     for (const [key, item] of Object.entries(upgrades)) {
       this.levels[key] = this.unlocked(key) ? integer(saved?.levels?.[key], item.price.length) : 0;
@@ -104,15 +135,13 @@ export class Game {
     for (const [key, boost] of Object.entries(boosts)) {
       this.timers[key] = integer(saved?.timers?.[key], boost.duration + boost.cooldown);
     }
-    this.awards = Array.isArray(saved?.awards)
-      ? [...new Set(saved.awards.filter(key => awardKeys.includes(key)))] : [];
     this.collect();
     if (!this.remainingLevels) this.restart();
   }
 
-  collect() {
+  collect(raid = false) {
     for (const key of awardKeys) {
-      if (!this.awards.includes(key) && achievements[key](this)) this.awards.push(key);
+      if (!this.awards.includes(key) && achievements[key](this, raid)) this.awards.push(key);
     }
   }
 
@@ -121,7 +150,8 @@ export class Game {
   }
 
   get remainingLevels() {
-    return upgradeKeys.reduce((sum, key) => sum + upgrades[key].price.length - this.levels[key], 0);
+    return (this.lunar ? upgradeKeys : winterKeys).reduce((sum, key) =>
+      sum + upgrades[key].price.length - this.levels[key], 0);
   }
 
   get nextProtocol() {
@@ -173,12 +203,26 @@ export class Game {
     return this.effect('satellite') * this.effect('network') * this.permanent * factor;
   }
 
+  get baseCount() {
+    return planets.filter(key => this.levels[key] > 0).length;
+  }
+
+  get baseMultiplier() {
+    return this.autoMultiplier * (1 + this.baseCount * this.effect('registry'));
+  }
+
   get baseRate() {
-    return planets.reduce((sum, key) => sum + this.effect(key), 0) * this.autoMultiplier;
+    return planets.reduce((sum, key) => sum + this.effect(key), 0) * this.baseMultiplier;
+  }
+
+  // The first level also links the other bases to one more copy of the registry.
+  newBaseGain(key) {
+    const production = planets.reduce((sum, k) => sum + this.effect(k), upgrades[key].effect[1]);
+    return production * (1 + (this.baseCount + 1) * this.effect('registry')) * this.autoMultiplier - this.baseRate;
   }
 
   get autoRate() {
-    return (this.effect('auto') + this.effect('server')) * this.autoMultiplier + this.baseRate;
+    return (this.effect('auto') + this.effect('server') + this.effect('automod')) * this.autoMultiplier + this.baseRate;
   }
 
   get radioInterval() {
@@ -190,15 +234,21 @@ export class Game {
   }
 
   get tracksHits() {
-    return this.levels.combo > 0 || this.levels.pulse > 0;
+    return this.levels.combo > 0 || this.levels.pulse > 0 || this.levels.raid > 0 || this.levels.timeout > 0;
   }
 
   unlocked(key) {
-    return Object.hasOwn(upgrades, key) && this.total >= milestone(key);
+    if (!Object.hasOwn(upgrades, key) || this.total < milestone(key)) return false;
+    if (upgrades[key].group === 'lunar' && !this.lunar) return false;
+    return key !== 'registry' || this.baseCount > 0;
   }
 
   price(key) {
-    return upgrades[key].price[this.levels[key]] ?? null;
+    const price = upgrades[key].price[this.levels[key]];
+    if (price === undefined) return null;
+    // Lunar modules use local prices. Shipping existing equipment balances
+    // the permanent bonus and the extra production from the shared registry.
+    return this.lunar && upgrades[key].group !== 'lunar' ? price * 4 : price;
   }
 
   canBuy(key) {
@@ -220,20 +270,25 @@ export class Game {
     return true;
   }
 
-  earn(amount) {
+  earn(amount, raid = false) {
     const gained = Math.min(amount, Number.MAX_SAFE_INTEGER - this.total);
     this.total += gained;
     this.balance += gained;
-    if (gained) this.collect();
+    if (gained || raid) this.collect(raid);
     return gained;
   }
 
   ban(shift = false) {
     if (this.tracksHits) this.hits = (this.hits + 1) % 5;
     const fifth = this.tracksHits && this.hits === 0;
-    const manual = this.power * (fifth ? this.effect('combo') : 1);
+    if (fifth && this.levels.timeout) {
+      for (const key of Object.keys(boosts)) {
+        if (!this.activeMs(key)) this.timers[key] = Math.max(0, this.timers[key] - this.effect('timeout') * 1000);
+      }
+    }
+    const manual = this.power * (fifth ? this.effect('combo') * this.effect('raid') : 1);
     const pulse = fifth ? this.autoRate * this.effect('pulse') : 0;
-    return this.earn(manual + pulse + (shift ? 10 : 0));
+    return this.earn(manual + pulse + (shift ? 10 : 0), fifth && this.levels.raid > 0);
   }
 
   tick(ms) {
