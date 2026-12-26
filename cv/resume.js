@@ -1,6 +1,42 @@
 const sheets = document.querySelectorAll('.sheet');
 const counter = document.getElementById('current');
 const printButton = document.getElementById('print');
+const download = document.querySelector('a[download]');
+const hint = document.getElementById('download-hint');
+const dismiss = hint.querySelector('button');
+let hideTimer;
+
+function hideHint() {
+  clearTimeout(hideTimer);
+  hint.classList.remove('visible');
+  if (document.activeElement === dismiss) download.focus({ preventScroll: true });
+}
+
+function scheduleHide() {
+  clearTimeout(hideTimer);
+  if (hint.classList.contains('visible') && document.activeElement !== dismiss) {
+    hideTimer = setTimeout(hideHint, 8000);
+  }
+}
+
+download.addEventListener('click', event => {
+  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  // Keep the browser's native download. Its destination and completion aren't exposed.
+  hint.classList.add('visible');
+  hint.querySelector('strong').textContent = download.download;
+  scheduleHide();
+});
+dismiss.addEventListener('click', hideHint);
+dismiss.addEventListener('focus', () => clearTimeout(hideTimer));
+dismiss.addEventListener('blur', scheduleHide);
+hint.addEventListener('pointerenter', event => {
+  if (event.pointerType === 'mouse') clearTimeout(hideTimer);
+});
+hint.addEventListener('pointerleave', scheduleHide);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && hint.classList.contains('visible')) hideHint();
+});
+addEventListener('pagehide', hideHint);
 
 printButton.addEventListener('click', async () => {
   if (printButton.disabled) return;
