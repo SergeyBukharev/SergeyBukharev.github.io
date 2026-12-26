@@ -20,7 +20,7 @@ async function build() {
       if (url.origin !== origin) return route.abort();
       const file = path.resolve(root, '.' + (url.pathname === '/cv/' ? '/cv/index.html' : url.pathname));
       if (!file.startsWith(root + path.sep)) return route.abort();
-      if (file.endsWith('.webp') && !file.endsWith('tyter.webp')) {
+      if (file.endsWith('.webp')) {
         const body = await sharp(file).flatten({ background: '#fff' }).jpeg({ quality: 94, mozjpeg: true }).toBuffer();
         return route.fulfill({ contentType: 'image/jpeg', body });
       }
@@ -35,7 +35,7 @@ async function build() {
         margin: sheet.getBoundingClientRect().bottom - sheet.querySelector('footer').getBoundingClientRect().bottom
       }));
     });
-    assert.equal(boxes.length, 2);
+    assert.equal(boxes.length, 1, 'The CV should fit on one A4 page');
     assert(boxes.every(box => !box.extraHeight && !box.extraWidth && box.margin >= 28),
       'Check A4 print layout ' + JSON.stringify(boxes));
     const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true, outline: true });

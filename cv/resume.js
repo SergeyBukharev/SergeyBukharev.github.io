@@ -1,5 +1,4 @@
-const sheets = document.querySelectorAll('.sheet');
-const counter = document.getElementById('current');
+const sheet = document.querySelector('.sheet');
 const printButton = document.getElementById('print');
 const download = document.querySelector('a[download]');
 const hint = document.getElementById('download-hint');
@@ -51,12 +50,9 @@ printButton.addEventListener('click', async () => {
 
 // Settle the paper while reading. Nothing moves when printing or selecting text.
 function update() {
-  sheets[0].classList.toggle('reading', window.scrollY > 24);
-  const number = sheets[1].getBoundingClientRect().top < innerHeight * .5 ? '2' : '1';
-  if (counter.textContent !== number) counter.textContent = number;
+  sheet.classList.toggle('reading', window.scrollY > 24);
 }
 addEventListener('scroll', update, { passive: true });
-addEventListener('resize', update);
 update();
 
 if ('serviceWorker' in navigator && self === top) {
