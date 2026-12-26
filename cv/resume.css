@@ -99,11 +99,11 @@ nav svg {
 nav .download { background: var(--action); color: var(--on-action); font-weight: 600; }
 .name { margin-right: auto; padding-left: 8px; font-weight: 600; }
 #download-hint {
-  --hint-top: max(32px, env(safe-area-inset-top));
   position: fixed;
   z-index: 5;
-  top: var(--hint-top);
-  right: clamp(92px, 50vw - 720px, 256px);
+  top: calc(var(--inset) + 72px);
+  /* Aim above the hint, leaving the fixed CV controls clear on smaller screens. */
+  right: clamp(12px, 50% - 500px, 144px);
   width: min(300px, calc(100% - 24px));
   display: flex;
   align-items: center;
@@ -126,13 +126,13 @@ nav .download { background: var(--action); color: var(--on-action); font-weight:
 .hint-icon { width: 24px; flex: none; }
 .hint-arrow {
   position: absolute;
-  left: calc(100% + 8px);
-  bottom: 50%;
-  width: 72px;
-  height: calc(50% + var(--hint-top) - 4px);
+  right: 12px;
+  top: -86px;
+  width: 80px;
+  height: 80px;
   pointer-events: none;
 }
-.hint-arrow path { stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.hint-arrow path { stroke-width: 2.5; }
 #download-hint button {
   display: grid;
   place-items: center;
@@ -147,9 +147,6 @@ nav .download { background: var(--action); color: var(--on-action); font-weight:
 }
 #download-hint button svg { width: 18px; }
 #download-hint button:hover { background: var(--wash); color: var(--chrome); }
-@media screen and (max-width: 1600px) {
-  #download-hint { --hint-top: calc(var(--inset) + 72px); }
-}
 @media screen and (max-width: 1023px), (pointer: coarse) {
   #download-hint {
     inset: auto 0 calc(16px + env(safe-area-inset-bottom));
@@ -255,10 +252,17 @@ footer::before { content: ""; display: block; border-top: 1px solid var(--rule);
     transition: opacity .18s, transform .22s ease-out, visibility 0s .22s;
   }
   #download-hint.visible { transform: none; transition-delay: 0s; }
-  #download-hint.visible .hint-arrow path { animation: draw-arrow .42s .12s ease-out both; }
+  #download-hint.visible .hint-arrow path {
+    stroke-dasharray: 1 1.1;
+    animation: draw-arrow .4s .12s cubic-bezier(.45,0,.22,1) both;
+  }
+  #download-hint.visible .hint-arrow path:last-child {
+    animation-duration: .16s;
+    animation-delay: .48s;
+  }
   @keyframes draw-arrow {
-    from { stroke-dasharray: 1; stroke-dashoffset: 1; }
-    to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+    from { stroke-dashoffset: 1.04; }
+    to { stroke-dashoffset: 0; }
   }
   ::view-transition-old(root) { animation-duration: 130ms; }
   ::view-transition-new(root) { animation-duration: 175ms; }

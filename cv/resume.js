@@ -2,6 +2,7 @@ const sheet = document.querySelector('.sheet');
 const printButton = document.getElementById('print');
 const download = document.querySelector('a[download]');
 const hint = document.getElementById('download-hint');
+const arrow = hint.querySelector('.hint-arrow');
 const dismiss = hint.querySelector('button');
 let hideTimer;
 
@@ -21,6 +22,8 @@ function scheduleHide() {
 download.addEventListener('click', event => {
   if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   // Keep the browser's native download. Its destination and completion aren't exposed.
+  // Replay both strokes if the hint is still open from the previous download.
+  for (const animation of arrow.getAnimations?.({ subtree: true }) ?? []) animation.currentTime = 0;
   hint.classList.add('visible');
   hint.querySelector('strong').textContent = download.download;
   scheduleHide();
