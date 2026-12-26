@@ -106,6 +106,12 @@
     </image:image>
   </url>
   <url>
+    <loc>https://buharev.site/rknsim2/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/rknsim2/preview.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://buharev.site/rknsim/</loc>
     <image:image>
       <image:loc>https://buharev.site/rknsim/art/rkn-sim-og.png</image:loc>

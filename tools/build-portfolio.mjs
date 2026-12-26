@@ -11,6 +11,12 @@ const core = new Set(), media = new Set();
 const snapshot = createHash('sha256');
 const engine = digest(read('rknsim/engine.js'));
 write('rknsim/game.js', read('rknsim/game.js').replace(/\.\/engine\.js\?v=[a-f0-9]{8}/, './engine.js?v=' + engine));
+// Hash the courtyard dependencies before hashing their importers.
+for (const module of ['yard','game']) {
+  const name = 'rknsim2/' + module + '.js';
+  write(name, read(name).replace(/\.\/([\w-]+\.js)\?v=[a-f0-9]{8}/g,
+    (_, file) => './' + file + '?v=' + digest(read('rknsim2/' + file))));
+}
 const files = readdirSync('new', { recursive: true }).filter(f => f.endsWith('index.html')).sort()
   .map(f => 'new/' + f.replaceAll('\\', '/'));
 // The original case files remain available at bookmarked /new/ URLs.
@@ -33,7 +39,7 @@ function publishCase(dir, html) {
   pages.push('/' + publicDir);
   snapshot.update(page);
 }
-files.push('rknsim/index.html', 'test/case-1/index.html', 'mechanisms/index.html',
+files.push('rknsim/index.html', 'rknsim2/index.html', 'test/case-1/index.html', 'mechanisms/index.html',
   'mechanisms/plough/index.html', 'gutenberg/index.html', 'testus/index.html');
 for (const file of files) {
   const dir = '/' + file.slice(0,-10);
@@ -47,7 +53,7 @@ for (const file of files) {
   snapshot.update(html);
   for (const [,reference] of html.matchAll(/\b(?:src|poster|href)="([^"]+)"/g)) {
     const resource = new URL(reference,url);
-    if (resource.origin !== url.origin || !/^\/(?:new|rknsim|mechanisms|gutenberg|testus|test\/case-1)\//.test(resource.pathname)) continue;
+    if (resource.origin !== url.origin || !/^\/(?:new|rknsim2?|mechanisms|gutenberg|testus|test\/case-1)\//.test(resource.pathname)) continue;
     const key = resource.pathname + resource.search;
     if (/\.(css|js|woff2?)$/.test(resource.pathname)) core.add(key);
     // Full resolution originals are fetched on demand. The gallery can use its inline preview offline.

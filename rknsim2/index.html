@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#afa0ea">
+  <title data-en="RKN SIM 2 · Winter Courtyard">РКН SIM 2 · Зимний двор</title>
+  <meta name="description" content="Пиксельный кликер в зимнем дворе. С каждым баном гаснут окна, уходят жители и разрушаются дома. Прокачайте автобан и откройте базы на трёх планетах.">
+  <meta name="author" content="Сергей Бухарев">
+  <link rel="canonical" href="https://buharev.site/rknsim2/">
+  <meta property="og:title" content="РКН SIM 2 · Зимний двор">
+  <meta property="og:description" content="Зимний двор, 69 улучшений и новая гонка за BANMASTER.">
+  <meta property="og:url" content="https://buharev.site/rknsim2/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://buharev.site/rknsim2/preview.webp">
+  <meta property="og:image:secure_url" content="https://buharev.site/rknsim2/preview.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Лососевая кнопка бана в заснеженном дворе с панельными домами">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://buharev.site/rknsim2/preview.webp">
+  <meta name="twitter:image:alt" content="Лососевая кнопка бана в заснеженном дворе с панельными домами">
+  <link rel="icon" type="image/webp" href="/rknsim2/icon.webp">
+  <link rel="apple-touch-icon" href="/rknsim2/icon.webp">
+  <link rel="preload" href="/rknsim/art/arcade.woff" as="font" type="font/woff" crossorigin>
+  <script src="/new/site.js?v=1fc5525c"></script>
+  <link rel="stylesheet" href="/new/fonts.css?v=ea81a05f">
+  <link rel="stylesheet" href="/rknsim/game.css?v=a075b44a">
+  <link rel="stylesheet" href="/rknsim2/winter.css?v=bdd8e8a0">
+  <link rel="modulepreload" href="/rknsim2/engine.js?v=fb0c8a86">
+  <link rel="modulepreload" href="/rknsim2/yard.js?v=9e835a8c">
+  <link rel="modulepreload" href="/rknsim2/park.js?v=8ebcf493">
+  <link rel="modulepreload" href="/rknsim2/district.js?v=f9da2123">
+  <link rel="modulepreload" href="/rknsim2/houses.js?v=8d709eb8">
+  <link rel="modulepreload" href="/rknsim2/sky.js?v=1bb6161f">
+  <script type="module" src="/rknsim2/game.js?v=20cf4633"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "@id": "https://buharev.site/rknsim2/#game",
+    "name": "РКН SIM 2 · Зимний двор",
+    "description": "Инкрементальная браузерная игра с мегаулучшениями и базами на Марсе, Сатурне и Нептуне.",
+    "url": "https://buharev.site/rknsim2/",
+    "image": "https://buharev.site/rknsim2/preview.webp",
+    "gamePlatform": "Web browser",
+    "genre": "Incremental game",
+    "inLanguage": ["ru", "en"],
+    "isAccessibleForFree": true,
+    "author": { "@type": "Person", "name": "Сергей Бухарев", "url": "https://buharev.site/" },
+    "isBasedOn": "https://buharev.site/rknsim/"
+  }
+  </script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="back" viewBox="0 0 16 16">
+      <path d="M7 2h2v2H7v2H5v1h10v2H5v1h2v2h2v2H7v-2H5v-2H3V9H1V7h2V6h2V4h2z"/>
+    </symbol>
+    <symbol id="volume" viewBox="0 0 16 16">
+      <path d="M1 6h3V5h1V4h1V3h2v10H6v-1H5v-1H4v-1H1zM10 6h2v4h-2zM12 3h2v2h-2zM14 5h2v6h-2zM12 11h2v2h-2z"/>
+    </symbol>
+    <symbol id="mute" viewBox="0 0 16 16">
+      <path d="M1 6h3V5h1V4h1V3h2v10H6v-1H5v-1H4v-1H1zM10 5h2v2h-2zM14 5h2v2h-2zM12 7h2v2h-2zM10 9h2v2h-2zM14 9h2v2h-2z"/>
+    </symbol>
+    <symbol id="gear" viewBox="0 0 16 16">
+      <path fill-rule="evenodd" d="M6 1h4v2h2V2h1v1h1v1h-1v2h2v4h-2v2h1v1h-1v1h-1v-1h-2v2H6v-2H4v1H3v-1H2v-1h1v-2H1V6h2V4H2V3h1V2h1v1h2zM6 5v1H5v4h1v1h4v-1h1V6h-1V5z"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 16 16">
+      <path d="M3 2h2v2h2v2h2V4h2V2h2v1h1v2h-2v2h-2v2h2v2h2v2h-1v1h-2v-2H9v-2H7v2H5v2H3v-1H2v-2h2V9h2V7H4V5H2V3h1z"/>
+    </symbol>
+    <symbol id="pointer" viewBox="0 0 16 16">
+      <path d="M2 1h2v1h2v2h2v1h2v2h2v1h2v2h-4v1h1v2h1v1H9v1H8v-2H7v-2H6v1H5v1H4v1H2z"/>
+      <path fill="white" d="M3 3h2v1h1v1h2v1h1v1h2v2H8v2h1v2h1v1H9v-1H8v-2H7V9H6v1H5v1H4v1H3z"/>
+    </symbol>
+    <symbol id="bolt" viewBox="0 0 16 16">
+      <path d="M8 0h6v2h-1v2h-1v2h3v2h-2v2h-2v2H9v2H7v2H4v-2h1v-2h1v-2H2V8h1V7h1V5h1V4h1V2h2z"/>
+      <path fill="#ffbb21" d="M9 1h4v1h-1v2h-1v2h-1v1h3v1h-1v1h-1v1H9v2H7v2H6v-2h1V9H4V8h1V6h1V4h1V3h2z"/>
+      <path fill="#fff58c" d="M9 1h3v1h-2v2H8v2H7V4h1V3h1zM4 8h2V7h3v1z"/>
+    </symbol>
+    <symbol id="upgrades" viewBox="0 0 16 16">
+      <path d="M6 0h4v2h2v2h2v2h2v3h-4V8h-2V6H6v2H4v1H0V6h2V4h2V2h2zM6 8h4v2h2v2h2v3h-4v-1H9v-2H7v2H6v1H2v-3h2v-2h2z"/>
+      <path fill="#ffc241" d="M6 2h4v2h2v2h2v1h-2V6h-2V4H6v2H4v1H2V6h2V4h2zM6 10h4v1h2v2h-2v-1H9v-1H7v1H6v1H4v-2h2z"/>
+      <path fill="#fff3a0" d="M6 1h4v2H6zM4 3h2v2H4zM6 9h4v1H6zM4 10h2v1H4z"/>
+    </symbol>
+    <symbol id="lock" viewBox="0 0 16 16">
+      <path fill-rule="evenodd" d="M5 1h6v2h2v4h1v8H2V7h1V3h2zm1 2v2H5v2h6V5h-1V3zm1 6v3h2V9z"/>
+    </symbol>
+    <filter id="salmon" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1 0 0 0 0  .25 .75 0 0 0  .26 0 .74 0 0  0 0 0 1 0"/>
+    </filter>
+  </svg>
+  <canvas id="yard" aria-hidden="true"></canvas>
+  <header class="bar case-controls">
+    <a class="key back" href="/#rknsim2" aria-label="Назад к проектам" data-label="Back to projects"><svg><use href="#back"/></svg></a>
+    <h1 class="brand" aria-label="РКН SIM 2" data-label="RKN SIM 2"><span data-en="RKN">РКН</span><span>SIM</span><span>2</span></h1>
+    <button type="button" class="key" id="sound" aria-label="Выключить звук"><svg><use href="#volume"/></svg></button>
+    <button type="button" class="key" id="options" aria-label="Настройки" data-label="Settings" aria-haspopup="dialog"><svg><use href="#gear"/></svg></button>
+  </header>
+  <main class="stage">
+    <span class="sr" id="population" aria-live="off"></span>
+    <section class="counter" aria-labelledby="caption">
+      <output id="score" aria-live="off">0</output>
+      <h2 id="caption"><span data-en="Banned">Забанено</span><span id="factor" hidden></span></h2>
+      <div class="rates">
+        <span><svg><use href="#pointer"/></svg><b id="power">+1</b> <span data-en="per click">за клик</span></span>
+        <span><svg><use href="#bolt"/></svg><b id="rate">0</b> <span id="rate-unit">в сек.</span></span>
+      </div>
+    </section>
+    <div class="machine">
+      <div class="gains" aria-hidden="true"></div>
+      <button type="button" class="ban" id="ban" aria-keyshortcuts="R Shift+R">
+        <img class="base" src="/rknsim/art/base.webp" width="136" height="96" alt="" draggable="false">
+        <img class="cap" src="/rknsim/art/cap.webp" width="136" height="96" alt="" draggable="false">
+        <span class="plate"><span data-en="Ban">Забанить</span><kbd aria-hidden="true">R</kbd></span>
+      </button>
+      <span class="combo-meter" id="combo-meter" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div class="actions">
+      <button type="button" id="open-shop" class="shop-button" aria-haspopup="dialog" aria-keyshortcuts="E">
+        <svg><use href="#upgrades"/></svg><span data-en="Upgrades">Улучшения</span><kbd aria-hidden="true">E</kbd>
+        <span class="badge" hidden aria-hidden="true">!</span>
+      </button>
+    </div>
+    <p id="notice" role="status"></p>
+    <noscript>Для игры включите JavaScript.</noscript>
+  </main>
+  <button class="corner key" type="button" id="open-boosts" aria-haspopup="dialog" aria-controls="boosts" aria-label="Бусты" data-label="Boosts">
+    <svg aria-hidden="true"><use href="#bolt"/></svg><span data-en="Boosts">Бусты</span>
+    <span id="boost-timer" hidden></span>
+  </button>
+  <button class="corner key" type="button" id="open-achievements" aria-haspopup="dialog" aria-controls="achievements" aria-label="Достижения" data-label="Achievements">
+    <img src="/rknsim/art/trophy.webp" width="32" height="32" alt=""><span data-en="Achievements">Достижения</span>
+    <span class="badge" id="award-badge" hidden aria-hidden="true"></span>
+  </button>
+  <dialog id="shop" aria-labelledby="shop-heading">
+    <header class="window-header">
+      <svg><use href="#upgrades"/></svg><h2 id="shop-heading" data-en="Upgrades">Улучшения</h2>
+      <button class="key close" type="button" aria-label="Закрыть" data-label="Close" autofocus><svg><use href="#close"/></svg></button>
+    </header>
+    <div class="purse"><span data-en="Balance">Баланс</span><strong id="balance">0</strong></div>
+    <div class="shop-tabs" role="tablist" aria-labelledby="shop-heading">
+      <button type="button" role="tab" id="tab-basic" aria-selected="true" aria-controls="basic"><span data-en="Basic">Обычные</span></button>
+      <button type="button" role="tab" id="tab-mega" aria-selected="false" aria-controls="mega" tabindex="-1"><span data-en="Mega">Мега</span></button>
+      <button type="button" role="tab" id="tab-bases" aria-selected="false" aria-controls="bases" tabindex="-1"><span data-en="Bases">Базы</span></button>
+    </div>
+    <div class="shelves">
+      <section id="basic" role="tabpanel" aria-labelledby="tab-basic">
+        <ul class="items" id="items"></ul>
+      </section>
+      <section id="mega" role="tabpanel" aria-labelledby="tab-mega" hidden>
+        <div class="scene">
+          <h3 data-en="Mega upgrades">Мегаулучшения</h3>
+          <p id="mega-status"></p>
+          <progress id="mega-progress" aria-labelledby="mega-status"></progress>
+        </div>
+        <ul class="items"></ul>
+      </section>
+      <section id="bases" role="tabpanel" aria-labelledby="tab-bases" hidden>
+        <div class="scene">
+          <h3><span data-en="Bases">Базы</span> <span id="base-count"></span></h3>
+          <p id="base-rate"></p>
+          <progress id="base-progress" aria-labelledby="base-count"></progress>
+        </div>
+        <ul class="items"></ul>
+      </section>
+    </div>
+    <p id="shop-note" role="status"></p>
+  </dialog>
+  <dialog id="victory" aria-labelledby="victory-heading">
+    <div class="victory-art">
+      <img src="/rknsim/art/banmaster.webp" width="96" height="80" alt="">
+      <h2 id="victory-heading">BANMASTER</h2>
+      <p data-en="All upgrades maxed out">Все улучшения на максимуме</p>
+    </div>
+    <p data-en="A new KVN protocol has started the next round. Your achievements are safe.">Новый протокол KVN запустил следующий раунд. Достижения сохранены.</p>
+    <strong id="victory-bonus"></strong>
+    <button class="shop-button close" type="button" autofocus data-en="Continue">Продолжить</button>
+  </dialog>
+  <dialog id="achievements" aria-labelledby="awards-heading">
+    <header class="window-header">
+      <img src="/rknsim/art/trophy.webp" width="32" height="32" alt="">
+      <h2 id="awards-heading" data-en="Achievements">Достижения</h2>
+      <span id="award-count"></span>
+      <button class="key close" type="button" aria-label="Закрыть" data-label="Close" autofocus><svg><use href="#close"/></svg></button>
+    </header>
+    <div class="collection">
+      <div class="scene" data-award="employee">
+        <h3 data-en="Employee of the Month">Сотрудник месяца</h3>
+        <p id="employee-status"></p>
+        <progress id="employee-meter" aria-labelledby="employee-status"></progress>
+      </div>
+      <ul class="items" id="award-list"></ul>
+    </div>
+  </dialog>
+  <dialog id="boosts" aria-labelledby="boosts-heading">
+    <header class="window-header">
+      <svg><use href="#bolt"/></svg><h2 id="boosts-heading" data-en="Boosts">Бусты</h2>
+      <button class="key close" type="button" aria-label="Закрыть" data-label="Close" autofocus><svg><use href="#close"/></svg></button>
+    </header>
+    <div class="effects">
+      <button class="item" id="dns" type="button">
+        <img src="/rknsim/art/dns.webp" width="40" height="40" alt="">
+        <span><b data-en="Break DNS">Сломать DNS</b><span class="detail" data-en="Clicks ×5 for 30 sec">Клики ×5 на 30 сек.</span><span class="condition"></span></span>
+        <span class="price"></span>
+      </button>
+      <button class="item" id="runet" type="button">
+        <img src="/rknsim/art/runet.webp" width="40" height="40" alt="">
+        <span><b data-en="Runet blackout">Уронить Рунет</b><span class="detail" data-en="Auto-bans ×3 for 5 min">Автобан ×3 на 5 мин.</span><span class="condition"></span></span>
+        <span class="price"></span>
+      </button>
+      <section class="protocol">
+        <h3><img src="/rknsim/art/protocol.webp" width="32" height="32" alt=""><span data-en="New KVN protocol">Новый протокол KVN</span></h3>
+        <p id="protocol-description"></p>
+        <button class="key" type="button" id="restart"></button>
+        <div id="restart-check" hidden>
+          <p data-en="Your score, upgrades, bases and boosts will reset. Achievements and the permanent bonus stay.">Счёт, улучшения, базы и бусты обнулятся. Достижения и постоянный бонус останутся.</p>
+          <div>
+            <button class="key" id="restart-cancel" type="button" data-en="Cancel">Отмена</button>
+            <button class="key" id="restart-confirm" type="button" data-en="Restart">Начать заново</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </dialog>
+  <dialog id="settings" aria-labelledby="settings-heading">
+    <header class="window-header">
+      <svg><use href="#gear"/></svg><h2 id="settings-heading" data-en="Settings">Настройки</h2>
+      <button class="key close" type="button" aria-label="Закрыть" data-label="Close" autofocus><svg><use href="#close"/></svg></button>
+    </header>
+    <div class="preferences">
+      <div><span data-en="Language">Язык</span><button type="button" id="lang">Русский</button></div>
+      <div><span data-en="Sound">Звук</span><button type="button" id="audio">Вкл.</button></div>
+      <div><span data-en="Banned in total">Всего забанено</span><strong id="lifetime">0</strong></div>
+      <p data-en="Press R to ban or E for upgrades. Hold Shift for 10 extra bans per click.">R — забанить, E — улучшения. Удерживай Shift, чтобы получить ещё 10 банов за клик.</p>
+      <p data-en="As the round goes on, windows go dark, residents leave and buildings crumble. A new protocol restores the courtyard.">С каждым баном гаснут окна, жители уезжают, а дома разрушаются. Новый протокол восстановит двор.</p>
+      <p id="save-state"></p>
+      <button type="button" id="reset" data-en="Reset progress">Сбросить прогресс</button>
+      <div id="confirmation" hidden>
+        <p data-en="Delete all progress, including achievements and permanent bonuses?">Удалить весь прогресс, включая достижения и постоянные бонусы?</p>
+        <button type="button" id="cancel" data-en="Cancel">Отмена</button>
+        <button type="button" id="confirm" data-en="Reset">Сбросить</button>
+      </div>
+      <aside>
+        <a href="https://t.me/ultraproduct" target="_blank" rel="noopener">@ultraproduct</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://rknsim.figweb.site/" target="_blank" rel="noopener" data-en="Original by Yulik">Автор оригинала — Юлик</a>
+      </aside>
+    </div>
+  </dialog>
+</body>
+</html>
