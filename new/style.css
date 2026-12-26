@@ -126,10 +126,26 @@ main > * + *, [role="tabpanel"] > * + * { margin-block-start: var(--section-gap)
   min-height: calc(100dvh / var(--page-scale) - var(--page-end) - var(--section-gap));
   scroll-margin-block-start: calc(var(--tab-height) + 2 * var(--tab-padding) + var(--section-gap));
 }
-.featured, .visual { display: block; }
-.featured .visual { margin-top: 16px; }
+/* The work feed keeps the portfolio frame's rhythm at every viewport width. */
+#work {
+  --case-gap: 60px;
+  margin-block-start: var(--case-gap);
+  scroll-margin-block-start: calc(var(--tab-height) + 2 * var(--tab-padding) + var(--case-gap));
+}
+#work > article + * { margin-block-start: var(--case-gap); }
+#work > article > p { font-size: 16px; line-height: 24px; letter-spacing: -.5px; }
+.featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  border-radius: 12px;
+}
+/* Keep each mockup at its own intrinsic ratio, including before it loads. */
+.featured .cover { display: block; aspect-ratio: auto; }
+.featured .cover > img { position: static; height: auto; }
 article > p, .case section > * + * { margin-top: 8px; }
 .visual {
+  display: block;
   position: relative;
   overflow: hidden;
   border-radius: 12px;
@@ -146,16 +162,6 @@ article > p, .case section > * + * { margin-top: 8px; }
   background: #15161b;
 }
 .cover > img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
-/* Match the position of the phone and the floating percentage indicator. */
-.cashback > img { width: 152.34%; height: auto; }
-.reward {
-  position: absolute;
-  top: 74.83%;
-  left: 60.17%;
-  width: 7.33%;
-  filter: drop-shadow(0 0 5px rgb(0 0 0 / 10%));
-}
-.reward img { width: 100%; height: auto; }
 .svyaznoy > img { top: -.16%; left: -47.83%; width: 190%; height: auto; }
 .tyter > img { width: 40%; height: auto; }
 .chevron {
@@ -278,7 +284,7 @@ dialog {
 html:has(dialog[open]) { overflow: hidden; }
 dialog::backdrop { background: rgb(0 0 0 / 64%); }
 @media (hover: hover) {
-  .control:hover, .featured:hover .chevron, .other a:hover .chevron, .next:hover .chevron, figure a:hover .chevron { background: #dedee1; }
+  .control:hover, .other a:hover .chevron, .next:hover .chevron, figure a:hover .chevron { background: #dedee1; }
   .contacts a:hover, #contents a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
   a:hover .chevron img { transform: translateX(2px); }
 }
@@ -288,12 +294,6 @@ dialog::backdrop { background: rgb(0 0 0 / 64%); }
        ((any-pointer: coarse) or (max-device-width: 540px) or
         ((max-device-width: 980px) and (min-resolution: 2dppx))) {
   [role="tab"] { line-height: 1.0667; }
-  .featured .chevron { display: none; }
-
-  /* Figma mobile crop, relative to the 343px-wide cover. */
-  .cashback { aspect-ratio: 343 / 342.43; }
-  .cashback > img { width: 164.14%; height: 123.53%; top: -12.27%; }
-  .reward { left: 30.03%; top: 55.78%; width: 12.83%; }
 
   .other a { gap: 12px; }
   .other .cover { width: 52px; flex-basis: 52px; }
@@ -307,6 +307,10 @@ dialog::backdrop { background: rgb(0 0 0 / 64%); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .settings::before, .settings button, .chevron img { transition: transform .19s ease-out; }
+  @media (hover: hover) and (pointer: fine) {
+    .featured .cover > img { transition: transform .38s cubic-bezier(.22,.78,.24,1); }
+    .featured:hover .cover > img { transform: scale(1.018); }
+  }
   #up { transition: opacity .16s ease-out, transform .19s ease-out, visibility 0s; }
   #up:disabled { transition: opacity .13s ease-out, transform .16s ease-out, visibility 0s .16s; }
 }
