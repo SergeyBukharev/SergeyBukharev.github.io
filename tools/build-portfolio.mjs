@@ -33,7 +33,8 @@ function publishCase(dir, html) {
   pages.push('/' + publicDir);
   snapshot.update(page);
 }
-files.push('rknsim/index.html', 'test/case-1/index.html');
+files.push('rknsim/index.html', 'test/case-1/index.html', 'mechanisms/index.html',
+  'mechanisms/plough/index.html', 'gutenberg/index.html');
 for (const file of files) {
   const dir = '/' + file.slice(0,-10);
   const url = new URL(dir, 'https://portfolio.invalid');
@@ -46,7 +47,7 @@ for (const file of files) {
   snapshot.update(html);
   for (const [,reference] of html.matchAll(/\b(?:src|poster|href)="([^"]+)"/g)) {
     const resource = new URL(reference,url);
-    if (resource.origin !== url.origin || !/^\/(?:new|rknsim|test\/case-1)\//.test(resource.pathname)) continue;
+    if (resource.origin !== url.origin || !/^\/(?:new|rknsim|mechanisms|gutenberg|test\/case-1)\//.test(resource.pathname)) continue;
     const key = resource.pathname + resource.search;
     if (/\.(css|js|woff2?)$/.test(resource.pathname)) core.add(key);
     // Full resolution originals are fetched on demand. The gallery can use its inline preview offline.

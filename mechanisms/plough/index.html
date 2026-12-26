@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+      ::view-transition-old(root) { animation-duration: 130ms; }
+      ::view-transition-new(root) { animation-duration: 175ms; }
+    }
+  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как менялся плуг · Анатомия механизмов</title>
+  <meta name="description" content="От деревянного рала до оборотного плуга. Сравните четыре конструкции и посмотрите в разрезе, как лемех подрезает землю, а отвал поворачивает пласт.">
+  <meta name="theme-color" content="#fafaf8">
+  <link rel="canonical" href="https://buharev.site/mechanisms/plough/">
+  <link rel="icon" href="/favicon.ico">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Анатомия механизмов">
+  <meta property="og:title" content="Как менялся плуг · Анатомия механизмов">
+  <meta property="og:description" content="От деревянного рала до оборотного плуга. Сравните четыре конструкции и посмотрите в разрезе, как лемех подрезает землю, а отвал поворачивает пласт.">
+  <meta property="og:url" content="https://buharev.site/mechanisms/plough/">
+  <meta property="og:image" content="https://buharev.site/mechanisms/art/og-plough.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Как менялся плуг · Анатомия механизмов">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Как менялся плуг · Анатомия механизмов">
+  <meta name="twitter:description" content="От деревянного рала до оборотного плуга. Сравните четыре конструкции и посмотрите в разрезе, как лемех подрезает землю, а отвал поворачивает пласт.">
+  <meta name="twitter:image" content="https://buharev.site/mechanisms/art/og-plough.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@id": "https://buharev.site/mechanisms/plough/",
+    "name": "Как менялся плуг · Анатомия механизмов",
+    "description": "От деревянного рала до оборотного плуга. Сравните четыре конструкции и посмотрите в разрезе, как лемех подрезает землю, а отвал поворачивает пласт.",
+    "inLanguage": "ru",
+    "url": "https://buharev.site/mechanisms/plough/",
+    "image": "https://buharev.site/mechanisms/art/og-plough.png",
+    "author": {
+      "@id": "https://buharev.site/#person"
+    },
+    "@type": "Article",
+    "isPartOf": {
+      "@id": "https://buharev.site/mechanisms/"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="/gutenberg/style.css?v=bed927e1">
+  <link rel="stylesheet" href="/mechanisms/collection.css?v=f396ed9c">
+  <script defer src="plough.js?v=3e401ed9"></script>
+  <script defer src="/mechanisms/offline.js?v=4df22157"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#history">К истории плуга</a>
+  <header class="mast wrap">
+    <a class="wordmark" href="/mechanisms/"><span class="mark" aria-hidden="true">М.</span> Анатомия механизмов</a>
+    <nav aria-label="Механизмы">
+      <a href="#top" aria-current="page">Плуг</a>
+      <a href="/gutenberg/">Станок</a>
+      <a href="https://buharev.site/other/skill-tests/telegraph/">Телеграф</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <header class="title">
+      <h1>Как менялся <em>плуг</em></h1>
+      <a href="#slice">Заглянуть под землю <span aria-hidden="true">↓</span></a>
+    </header>
+    <section id="history" aria-label="Четыре конструкции плуга">
+      <div class="eras" role="group" aria-label="Выберите конструкцию" hidden>
+        <button type="button" aria-pressed="true" aria-controls="ard"><span>Древность</span>Рало</button>
+        <button type="button" aria-pressed="false" aria-controls="wheeled"><span>XVII век</span>Колёсный</button>
+        <button type="button" aria-pressed="false" aria-controls="steel"><span>1837 год</span>Стальной</button>
+        <button type="button" aria-pressed="false" aria-controls="reversible"><span>Сегодня</span>Оборотный</button>
+      </div>
+      <div class="evolution" aria-live="polite">
+        <article id="ard">
+          <img src="../art/ard.svg" alt="Рало с длинным дышлом, одной рукоятью и заострённым наконечником" width="820" height="440">
+          <div><span class="plate">01 / Древность</span><h2>Прорезать борозду</h2>
+            <p>Заострённое рало рыхлило землю и раздвигало её в стороны. Верхний слой оставался сверху. Чтобы лучше разбить комья, поле иногда проходили ещё раз поперёк первых борозд.</p></div>
+        </article>
+        <article id="wheeled">
+          <img src="../art/wheeled.svg" alt="Деревянный плуг с колёсами, вертикальным ножом и отвалом" width="820" height="440">
+          <div><span class="plate">02 / Англия · XVII век</span><h2>Повернуть пласт</h2>
+            <p>У этого плуга впереди два колеса. На них опирается длинный брус. Нож режет землю сбоку, лемех подрезает снизу, а деревянный отвал укладывает пласт в соседнюю борозду.</p></div>
+        </article>
+        <article id="steel">
+          <img src="../art/steel.svg" alt="Лёгкий плуг с парой рукоятей и гладкой изогнутой металлической поверхностью" width="820" height="440">
+          <div><span class="plate">03 / Иллинойс · 1837 год</span><h2>Справиться с липкой почвой</h2>
+            <p>Земля прерий налипала на плуг. Пахарю приходилось останавливаться и счищать её. Кузнец Джон Дир отполировал стальную поверхность, и почва стала легче с неё соскальзывать.</p></div>
+        </article>
+        <article id="reversible">
+          <img src="../art/reversible.svg" alt="Навесной оборотный плуг с тремя парами противоположно направленных корпусов" width="820" height="440">
+          <div><span class="plate">04 / Современная модель</span><h2>Идти туда и&nbsp;обратно</h2>
+            <p>В конце ряда трактор поднимает плуг. Гидроцилиндр поворачивает раму на 180°, и в землю входит второй ряд корпусов. Трактор едет обратно, а пласты ложатся в ту же сторону поля.</p></div>
+        </article>
+      </div>
+      <div class="pager" hidden>
+        <span>Четыре примера из истории плуга. У разных народов эти конструкции долго сосуществовали.</span>
+        <div><button type="button" aria-label="Предыдущая конструкция">←</button><output id="position">01 / 04</output><button type="button" aria-label="Следующая конструкция">→</button></div>
+      </div>
+    </section>
+    <section id="slice" class="cut">
+      <div class="cut-intro">
+        <span class="plate">Разрез / Вид сзади</span>
+        <h2>Что происходит <em>под землёй</em></h2>
+        <p>Проследите за зелёной кромкой дёрна. Так видно, куда уходит трава, когда отвал переворачивает пласт.</p>
+      </div>
+      <figure class="cross">
+        <svg viewBox="0 0 600 307" role="img" aria-label="Земля в разрезе. Отрезанный пласт поворачивается вправо и ложится травой вниз в открытую борозду.">
+          <defs>
+            <pattern id="grain" width="34" height="31" patternUnits="userSpaceOnUse">
+              <path d="M3 9l4 -2m12 11 3 1M15 27l2 -2M28 4l2 1" stroke="#9a8163" stroke-width="1.7" opacity=".6"/>
+              <circle cx="9" cy="19" r="1.5" fill="#f6eee0"/>
+            </pattern>
+            <linearGradient id="dirt" x2="0" y2="1">
+              <stop stop-color="#b79b79"/><stop offset="1" stop-color="#e4d8c5"/>
+            </linearGradient>
+            <path id="bank" d="M28 140H153V225H447V140H572V287H28Z"/>
+            <path id="sod" d="M0 0h147v85H0Z"/>
+          </defs>
+          <use href="#bank" fill="url(#dirt)"/><use href="#bank" fill="url(#grain)"/>
+          <path d="M28 145H153M447 145H572" stroke="#717d54" stroke-width="10"/>
+          <g fill="none" stroke="#7e895d" stroke-width="2" stroke-linecap="round">
+            <path d="M48 140l-5-10m5 10 2-15m0 15 6-7M91 140l-3-14m4 14 5-9M465 140l-4-9m5 9 2-15M534 140l-3-11m4 11 6-7"/>
+          </g>
+          <g id="turf" transform="translate(153 140)">
+            <use href="#sod" fill="#bea280"/><use href="#sod" fill="url(#grain)"/>
+            <path d="M0 6H147" stroke="#526941" stroke-width="12"/>
+            <path d="M16 2l-3-15m4 15 4-8M74 1l-4-17m6 17 4-9M131 1l-4-11m6 11 6-9" fill="none" stroke="#526941" stroke-width="3"/>
+          </g>
+          <path id="knife" d="M153 116V223" stroke="#343e41" stroke-width="5"/>
+          <path id="share" d="M153 225H300" stroke="#343e41" stroke-width="4" stroke-dasharray="147" stroke-dashoffset="147"/>
+          <path id="turn" d="M232 98C263 31 341 29 376 90m-18-8 19 11 4-22" stroke="#58614a" fill="none" stroke-width="2"/>
+        </svg>
+        <div class="playback" hidden>
+          <button id="play" type="button">Запустить</button>
+          <input id="progress" aria-label="Положение пласта" type="range" min="0" max="100" value="0">
+        </div>
+        <figcaption id="caption">Нож отделяет пласт от края поля.</figcaption>
+      </figure>
+    </section>
+    <section class="notes">
+      <div><h2>Источники</h2><p>Даты относятся к примерам на рисунках. Размеры деталей и движение почвы показаны условно.</p></div>
+      <ol class="source-list">
+        <li><a href="https://www.cambridge.org/core/journals/european-journal-of-archaeology/article/burial-mounds-ard-marks-and-memory-a-case-study-from-the-early-iron-age-at-bamble-telemark-norway/37DC6C2E477DA82CFEBFDF2586EF4BAF">Следы рала в Норвегии · European Journal of Archaeology <span>↗</span></a></li>
+        <li><a href="https://merl.reading.ac.uk/wp-content/uploads/sites/10/2021/12/Object_35_-_Model_Plough_-_The_MERL-51_Voices.pdf#page=5">Плуг из Хартфордшира · Музей английской сельской жизни <span>↗</span></a></li>
+        <li><a href="https://www.deere.com/assets/pdfs/common/publications/plowshare_issue26.pdf">Мастерская Джона Дира · The Plowshare <span>↗</span></a></li>
+        <li><a href="https://flippingbook.kverneland.com/view/1052136235/19/">Поворот рамы навесного плуга · Kverneland <span>↗</span></a></li>
+      </ol>
+    </section>
+  </main>
+  <footer class="colophon wrap"><a href="/mechanisms/">← Все механизмы</a><a href="/gutenberg/">Станок Гутенберга →</a></footer>
+</body>
+</html>

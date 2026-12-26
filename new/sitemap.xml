@@ -238,4 +238,22 @@
       <image:loc>https://buharev.site/test/case-1/plug.webp</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://buharev.site/mechanisms/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/mechanisms/art/og-mechanisms.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://buharev.site/mechanisms/plough/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/mechanisms/art/og-plough.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://buharev.site/gutenberg/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/gutenberg/assets/og-gutenberg.png</image:loc>
+    </image:image>
+  </url>
 </urlset>

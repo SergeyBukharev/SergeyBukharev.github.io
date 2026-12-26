@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" fill="#fcfcfa" stroke="#676e6d" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#e1dfd3"/></linearGradient>
+ <linearGradient id="steel" x1=".18" x2=".88" y2=".85"><stop stop-color="#bbc3c5"/><stop offset=".28" stop-color="#ffffff"/><stop offset=".45" stop-color="#f7f8f7"/><stop offset=".83" stop-color="#c6ced1"/><stop offset="1" stop-color="#f5f6f4"/></linearGradient>
+ <linearGradient id="iron" x2=".2" y2="1"><stop stop-color="#7d8689"/><stop offset=".54" stop-color="#515d60"/><stop offset="1" stop-color="#343e41"/></linearGradient>
+ <linearGradient id="side" x2="1" y2=".2"><stop stop-color="#c4c7c3"/><stop offset="1" stop-color="#eaebe8"/></linearGradient>
+ <filter id="soft" x="-30%" y="-130%" width="160%" height="360%"><feGaussianBlur stdDeviation="7"/></filter>
+ <g id="bolt"><circle cy="1.2" r="5.7" fill="#b9bcba"/><circle r="5.4" fill="#f9f9f8"/><path d="M-2.6 1.6L2.6-1.6"/></g>
+</defs>
+<ellipse cx="376" cy="361" rx="135" ry="11" filter="url(#soft)" opacity=".17" fill="#39443d" stroke="none"/><ellipse cx="376" cy="361" rx="99.9" ry="4.95" fill="#212921" opacity=".12" stroke="none"/><ellipse cx="622" cy="376" rx="67" ry="10" filter="url(#soft)" opacity=".17" fill="#39443d" stroke="none"/><ellipse cx="622" cy="376" rx="49.58" ry="4.5" fill="#212921" opacity=".12" stroke="none"/><ellipse cx="559" cy="318" rx="61" ry="8" filter="url(#soft)" opacity=".17" fill="#39443d" stroke="none"/><ellipse cx="559" cy="318" rx="45.14" ry="3.6" fill="#212921" opacity=".12" stroke="none"/><g transform="translate(550 228) scale(0.910)">
+ <g transform="translate(13 -5) scale(.83 1)">
+ <circle r="93" fill="none" stroke-width="16"/><circle r="93" stroke="#a3a9a7" fill="none" stroke-width="13"/>
+ <path d="M0-101A101 101 0 0 1 11 100L-3 106 0-95" fill="url(#side)"/></g>
+ <g transform="scale(.83 1)"><circle r="92" fill="none" stroke-width="18"/><circle r="92" fill="none" stroke="#e9e9e3" stroke-width="14"/>
+ <circle r="98" fill="none"/><g transform="rotate(0)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(30)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(60)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(90)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(120)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(150)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(180)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(210)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(240)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(270)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(300)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(330)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g>
+ <ellipse rx="23" ry="21" fill="url(#wood)"/><path d="M0-21h-11a21 21 0 0 0 0 42H0" fill="url(#side)"/><circle cx="-11" r="21" fill="url(#wood)"/>
+ <circle cx="-11" r="14" fill="url(#steel)"/><use href="#bolt" x="-11"/></g></g><path d="M544 203l30-19 52 74-17 25-70-48Z" fill="url(#side)"/>
+<path d="M554 229L632 269 620 292 545 246Z" fill="url(#wood)"/><path d="M73 66l41 3 217 212-28 1L101 87 66 80Z" fill="url(#wood)"/>
+<path d="M73 66l11-6 39 4 217 210-9 7L114 69Z"/>
+<path d="M102 87l14 1 196 191-9 3Z" fill="url(#side)"/>
+<path d="M334 305L263 157 278 149 357 302Z" fill="url(#side)"/>
+<path d="M87 133L147 81 165 95 104 146Z" fill="url(#wood)"/>
+<path d="M95 142l62-54 8 7-61 51Z" fill="#c4c6bd"/>
+<path d="M253 310l-45-160 26-9 50 166Z" fill="url(#wood)"/>
+<path d="M207 150l14 1 49 157-17 2Z" fill="#d1d4cc"/>
+<path d="M165 299L390 340 487 343 464 353 176 320Z" fill="url(#side)"/>
+<path d="M158 136L214 143 732 201 749 214 695 220 135 159Z" fill="#fffefa"/>
+<path d="M135 159L695 220 749 214 747 240 694 248 142 186Z" fill="url(#wood)"/>
+<path d="M694 220l55-6-2 26-53 8Z" fill="#b8bcb7"/>
+<path d="M201 175L450 201M371 197l129 14M248 161l115 13" stroke="#cbcac1" stroke-width="1"/>
+<path d="M192 141l-29 21 6 28 21 2-5-28 28-21Z M293 152l-24 21 6 28 19 2-5-28 24-21Z M681 195l-35 20v28l19 2v-28l33-20Z" fill="url(#steel)"/>
+<path d="M743 220q37-4 28 11l-22 8v-7l15-6-21 2Z" fill="url(#iron)"/>
+<path d="M30 114L72 115 277 297 255 311 62 139 24 132 20 123Z" fill="url(#wood)"/>
+<path d="M30 114l12-6 40 2 203 176-8 11L72 115Z"/>
+<path d="M24 132l36-1 207 173-12 7-193-172Z" fill="#d0d0c7"/>
+<path d="M105 145l8-6 22 19-8 7-12 21-20-17Z" fill="url(#steel)"/><path d="M163 233L197 218 417 306 442 332 411 340 171 293Z" fill="#d0d3ce"/>
+<path d="M163 233L317 245 424 300 445 338 315 318 167 287Z" fill="url(#wood)"/>
+<path d="M163 233l10-7 151 12 101 54-1 8-107-55Z"/>
+<path d="M175 258l131 19 91 36M309 245l6 73M212 247l83 9m-100 21 85 16" stroke="#babbb3"/>
+<path d="M294 243l16 1 10 76-16-3Z M185 235l12 2 3 58-13-4Z" fill="url(#steel)"/>
+<path d="M352 321L427 309 492 352 413 355 285 327Z" fill="url(#iron)"/>
+<path d="M286 327l127 28 79-3-10 7-72 3-131-30Z" fill="#c5caca"/>
+<path d="M473 130l14 4-18 72-33 98-17 17 30-142Z" fill="url(#steel)"/>
+<path d="M469 206l-33 98-10 12 32-111Z" fill="#576063"/>
+<path d="M437 191l35 4-6 25-35-4Z" fill="url(#side)"/><use href="#bolt" x="196" y="174"/><use href="#bolt" x="282" y="186"/><use href="#bolt" x="114" y="164"/><use href="#bolt" x="192" y="249"/><use href="#bolt" x="195" y="281"/><use href="#bolt" x="304" y="258"/><use href="#bolt" x="309" y="302"/><use href="#bolt" x="377" y="302"/><use href="#bolt" x="449" y="204"/><use href="#bolt" x="654" y="230"/><use href="#bolt" x="381" y="331"/><use href="#bolt" x="405" y="334"/><g transform="translate(610 276) scale(1.000)">
+ <g transform="translate(13 -5) scale(.83 1)">
+ <circle r="93" fill="none" stroke-width="16"/><circle r="93" stroke="#a3a9a7" fill="none" stroke-width="13"/>
+ <path d="M0-101A101 101 0 0 1 11 100L-3 106 0-95" fill="url(#side)"/></g>
+ <g transform="scale(.83 1)"><circle r="92" fill="none" stroke-width="18"/><circle r="92" fill="none" stroke="#e9e9e3" stroke-width="14"/>
+ <circle r="98" fill="none"/><g transform="rotate(0)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(30)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(60)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(90)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(120)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(150)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(180)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(210)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(240)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(270)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(300)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g><g transform="rotate(330)"><path d="M-5-18L-4-87H5L6-18" fill="url(#wood)"/><path d="M3-23L2-83" stroke="#cdcdc4"/></g>
+ <ellipse rx="23" ry="21" fill="url(#wood)"/><path d="M0-21h-11a21 21 0 0 0 0 42H0" fill="url(#side)"/><circle cx="-11" r="21" fill="url(#wood)"/>
+ <circle cx="-11" r="14" fill="url(#steel)"/><use href="#bolt" x="-11"/></g></g>
+</svg>

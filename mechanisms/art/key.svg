@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" fill="#fcfcfa" stroke="#676e6d" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#e1dfd3"/></linearGradient>
+ <linearGradient id="steel" x1=".18" x2=".88" y2=".85"><stop stop-color="#bbc3c5"/><stop offset=".28" stop-color="#ffffff"/><stop offset=".45" stop-color="#f7f8f7"/><stop offset=".83" stop-color="#c6ced1"/><stop offset="1" stop-color="#f5f6f4"/></linearGradient>
+ <linearGradient id="iron" x2=".2" y2="1"><stop stop-color="#7d8689"/><stop offset=".54" stop-color="#515d60"/><stop offset="1" stop-color="#343e41"/></linearGradient>
+ <linearGradient id="side" x2="1" y2=".2"><stop stop-color="#c4c7c3"/><stop offset="1" stop-color="#eaebe8"/></linearGradient>
+ <filter id="soft" x="-30%" y="-130%" width="160%" height="360%"><feGaussianBlur stdDeviation="7"/></filter>
+ <g id="bolt"><circle cy="1.2" r="5.7" fill="#b9bcba"/><circle r="5.4" fill="#f9f9f8"/><path d="M-2.6 1.6L2.6-1.6"/></g>
+</defs>
+<ellipse cx="395" cy="327" rx="298" ry="42" filter="url(#soft)" opacity=".17" fill="#39443d" stroke="none"/><ellipse cx="395" cy="327" rx="220.52" ry="18.900000000000002" fill="#212921" opacity=".12" stroke="none"/><path d="M76 255L340 135 741 243V289L486 402 76 301Z" fill="url(#side)"/>
+<path d="M76 255L486 358V402L76 301Z" fill="url(#wood)"/>
+<path d="M76 255L340 135 741 243 486 358Z"/>
+<path d="M76 266L486 369 741 254M76 291L486 392 741 279" fill="none" stroke="#bcbdb7"/>
+<path d="M169 239L304 178 629 258 485 316Z" fill="#e8eae8"/>
+<path d="M169 231L304 170 629 250 485 308 169 231V241L485 318 629 260V250" fill="url(#steel)"/>
+<path d="M243 155L258 199Q246 216 188 233" fill="none" stroke="#58605d" stroke-width="6"/>
+<g transform="translate(253 158)"><path d="M-19 0h38v28c0 13-38 13-38 0Z" fill="url(#steel)"/><ellipse rx="19" ry="9"/><path d="M-10 0v-20h20V0C10 7-10 7-10 0Z" fill="url(#side)"/><ellipse rx="10" ry="5" cy="-20"/><path d="M-14-12h28v8c0 7-28 7-28 0Z" fill="url(#iron)"/><ellipse cy="-12" rx="14" ry="6" fill="url(#steel)"/></g><g transform="translate(321 134)"><path d="M-19 0h38v28c0 13-38 13-38 0Z" fill="url(#steel)"/><ellipse rx="19" ry="9"/><path d="M-10 0v-20h20V0C10 7-10 7-10 0Z" fill="url(#side)"/><ellipse rx="10" ry="5" cy="-20"/><path d="M-14-12h28v8c0 7-28 7-28 0Z" fill="url(#iron)"/><ellipse cy="-12" rx="14" ry="6" fill="url(#steel)"/></g><g transform="translate(595 209)"><path d="M-19 0h38v28c0 13-38 13-38 0Z" fill="url(#steel)"/><ellipse rx="19" ry="9"/><path d="M-10 0v-20h20V0C10 7-10 7-10 0Z" fill="url(#side)"/><ellipse rx="10" ry="5" cy="-20"/><path d="M-14-12h28v8c0 7-28 7-28 0Z" fill="url(#iron)"/><ellipse cy="-12" rx="14" ry="6" fill="url(#steel)"/></g>
+<path d="M343 214V137Q365 107 383 144V216Z" fill="url(#side)"/>
+<ellipse cx="510" cy="270" rx="34" ry="14" fill="url(#steel)"/>
+<path d="M493 247h34v22q-17 13-34 0Z" fill="url(#iron)"/>
+<ellipse cx="510" cy="247" rx="17" ry="8"/>
+<path d="M195 151L252 126 596 175 540 201Z"/>
+<path d="M195 151L540 201V220L195 170Z" fill="url(#steel)"/>
+<path d="M540 201L596 175V195L540 220Z" fill="url(#side)"/>
+<path d="M343 144L301 165M322 150L296 255" stroke-width="11" stroke="#9a9f9c"/>
+<path d="M285 245V167Q301 120 326 160L345 257Z" fill="url(#wood)"/>
+<path d="M326 160l14-7 21 95-16 9Z" fill="url(#side)"/>
+<ellipse cx="305" cy="171" rx="16" ry="18" fill="url(#steel)"/>
+<path d="M476 121h85v52c-6 26-80 25-85 0Z" fill="url(#steel)"/>
+<path d="M422 83H616L600 138C586 183 451 183 437 138Z" fill="url(#iron)"/>
+<ellipse cx="519" cy="83" rx="97" ry="45" fill="#596364"/>
+<ellipse cx="519" cy="83" rx="85" ry="36" fill="none" stroke="#a1aaab"/>
+<ellipse cx="519" cy="83" rx="24" ry="11" fill="url(#steel)"/>
+<path d="M504 80l28 6M231 159v-58" stroke-width="5"/><g transform="translate(231 112)"><path d="M-19 0h38v28c0 13-38 13-38 0Z" fill="url(#steel)"/><ellipse rx="19" ry="9"/><path d="M-10 0v-20h20V0C10 7-10 7-10 0Z" fill="url(#side)"/><ellipse rx="10" ry="5" cy="-20"/><path d="M-14-12h28v8c0 7-28 7-28 0Z" fill="url(#iron)"/><ellipse cy="-12" rx="14" ry="6" fill="url(#steel)"/></g><use href="#bolt" x="307" y="171"/><use href="#bolt" x="214" y="230"/><use href="#bolt" x="575" y="255"/><use href="#bolt" x="144" y="253"/><use href="#bolt" x="477" y="335"/><use href="#bolt" x="690" y="248"/>
+</svg>
