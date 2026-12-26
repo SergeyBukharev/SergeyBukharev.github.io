@@ -248,7 +248,8 @@ article > p, .case section > * + * { margin-top: 8px; }
   transform: scaleX(.676);
   border-radius: 24px / 16px;
 }
-.settings button { pointer-events: auto; }
+/* Only the visible background and buttons should block links underneath. */
+.settings::before, .settings button { pointer-events: auto; }
 #theme { transform: translateX(calc((var(--tap) + 8px) / 2)); }
 #language { transform: translateX(calc((var(--tap) + 8px) / -2)); }
 #up:disabled {

@@ -69,6 +69,16 @@
     const theme = byId('theme');
     const settings = theme.parentElement;
     const up = byId('up');
+
+    // Touch browsers can redirect a tap in a gap to a nearby button or link.
+    settings.addEventListener('touchend', event => {
+      if (!event.cancelable) return;
+      const { clientX, clientY } = event.changedTouches[0];
+      if (event.target === settings || document.elementFromPoint(clientX, clientY) === settings) {
+        event.preventDefault();
+      }
+    }, { passive: false });
+
     const translations = [];
     for (const [key, property] of [['en', 'textContent'], ['alt', 'alt'], ['label', 'ariaLabel']]) {
       document.querySelectorAll('[data-' + key + ']').forEach(element => {
