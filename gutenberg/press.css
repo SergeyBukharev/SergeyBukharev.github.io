@@ -1,6 +1,7 @@
 :root{--paper:#fafaf8;--soft:#f0f1ec;--line:#e0e2da;--accent:#5a6550}
 .press-figure{background:#f7f8f4;border:0}
 #press-art{padding:0 30px;overflow:hidden}
+#press-art .press-preview{display:block;width:100%;height:auto;aspect-ratio:570/620;max-height:650px;object-fit:contain;mix-blend-mode:multiply;opacity:.65}
 #press-art svg{width:100%;height:auto;max-height:650px;min-height:0;overflow:visible}
 .press-controls{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:8px 25px 18px}
 .press-actions{display:flex;gap:12px;flex-wrap:wrap}

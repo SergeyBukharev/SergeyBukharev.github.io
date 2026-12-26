@@ -64,4 +64,7 @@
     state:()=>({...state})
   };
   draw();
+  readout.textContent='Пресс готов к работе';
+  printButton.disabled=false;
+  apartButton.disabled=false;
 })();

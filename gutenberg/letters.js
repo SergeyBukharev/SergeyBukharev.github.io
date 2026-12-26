@@ -47,4 +47,5 @@
       }
     });
   }
+  root.querySelector('.sort-options').removeAttribute('inert');
 })();
