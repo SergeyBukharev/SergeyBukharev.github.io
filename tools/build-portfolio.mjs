@@ -71,6 +71,8 @@ for (const file of files) {
   }
   // Bootstrap the open documents. Cache other pages and media as they are used.
   if (dir === '/new/') {
+    // The winter artwork is requested only when Santa is selected.
+    for (const name of ['frost', 'flakes', 'snowcap']) media.add('/new/media/' + name + '.svg');
     for (const [, src] of html.matchAll(/(\/new\/media\/cards\/[\w-]+\.webp) \d+w/g)) {
       media.add(src);
       route.add(src);

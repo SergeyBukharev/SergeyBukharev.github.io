@@ -182,8 +182,14 @@
   const greenPortrait = 47; // 48.webp is the only full-bleed photograph.
   const count = avatars.length - 1;
   const wrap = index => (index + count) % count;
-  const frame = index => index === count - 1 && document.documentElement.dataset.theme === 'light'
-    ? count : index;
+  // Change the browsing order without renumbering the atlas, favicons or greetings.
+  const santa = 75; // 76.webp
+  const home = document.body.classList.contains('home');
+  function frame(index) {
+    if (index === 1) return santa;
+    if (index > 1 && index <= santa) return index - 1;
+    return index === count - 1 && document.documentElement.dataset.theme === 'light' ? count : index;
+  }
   const avatarNumber = id => String(id + 1).padStart(2, '0');
   const describe = index => avatars[frame(index)][document.documentElement.lang === 'en' ? 4 : 3];
   const neighbours = new Map();
@@ -316,6 +322,7 @@
       return;
     }
     shown = index;
+    if (home) document.body.classList.toggle('snowing', frame(index) === santa);
     for (const button of buttons) {
       const previous = button.querySelector('img:last-of-type');
       const motion = animate && !reducedMotion.matches && !distant.has(button);

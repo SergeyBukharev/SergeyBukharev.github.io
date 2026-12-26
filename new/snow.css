@@ -1,0 +1,106 @@
+/* Only the settled Santa portrait turns these layers on. All artwork is decorative. */
+.winter { display: none; }
+@media screen {
+  .snowing .winter {
+    --ice: 182 218 255;
+    --rim: clamp(16px, 3vw, 48px);
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+    box-shadow: inset 0 0 var(--rim) rgb(var(--ice) / .16);
+  }
+  [data-theme="light"] .winter { --ice: 110 171 230; }
+  .winter i {
+    position: absolute;
+    inset: 0 0 50%;
+  }
+  .winter i + i { inset: 50% 0 0; transform: rotate(180deg); }
+  .winter i::before, .winter i::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: clamp(112px, 21vw, 320px);
+    aspect-ratio: 5/4;
+    background: url(media/frost.svg) center/contain no-repeat;
+    transform-origin: top left;
+    animation: crystallize 18s ease-out both;
+  }
+  .winter i::after {
+    left: auto;
+    right: 0;
+    transform-origin: top right;
+    transform: translateX(-100%) scaleX(-1);
+    width: clamp(96px, 16vw, 240px);
+  }
+  @media (max-width: 760px) {
+    .winter i::before, .winter i::after { opacity: .52; }
+  }
+
+  /* Slide two seamless tiles. No per-flake timers or repainting background-position. */
+  .winter::before, .winter::after {
+    --fall: 320px;
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--fall)) -24px 0;
+    background: url(media/flakes.svg) 0 0 / auto var(--fall);
+    opacity: .48;
+    animation: flurry 12s linear infinite, settle 1.6s both;
+  }
+  .winter::after {
+    --fall: 240px;
+    background-position: 122px 106px;
+    opacity: .3;
+    animation-duration: 17s, 2.4s;
+    animation-delay: -7s, 0s;
+  }
+  [data-theme="light"] .winter::before { opacity: .92; }
+  [data-theme="light"] .winter::after { opacity: .68; }
+
+  .snowing .featured .visual, .snowing .other .cover { overflow: visible; }
+  .snowing .featured .visual { background: transparent; }
+  .snowing .featured .cover, .snowing .other .cover > img { border-radius: inherit; }
+  .snowing :is(.featured .visual, .other .cover, [role="tablist"], .settings)::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    inset: auto 2px calc(100% - 6px);
+    height: clamp(12px, 2.6vw, 18px);
+    background: url(media/snowcap.svg) center/100% 100% no-repeat;
+    transform-origin: bottom;
+    animation: accumulate 9s ease-out both;
+  }
+  .snowing article:nth-child(even) .visual::after { transform: scaleX(-1); }
+  .snowing .other .cover::after { height: 9px; bottom: calc(100% - 4px); }
+  .snowing [role="tablist"]::after { transform: scaleX(-1); height: 12px; bottom: calc(100% - 6px); inset-inline: 6px; }
+  .snowing .settings::after {
+    transform: scaleX(.676);
+    height: 10px;
+    bottom: calc(100% - 6px);
+    inset-inline: 8px;
+    transition: transform .19s ease-out;
+  }
+  .snowing .settings.scrolled::after { transform: none; }
+}
+@keyframes settle { from { opacity: 0; } }
+@keyframes flurry {
+  0% { transform: translate3d(0, 0, 0); }
+  28% { transform: translate3d(18px, calc(var(--fall) * .28), 0); }
+  70% { transform: translate3d(-12px, calc(var(--fall) * .7), 0); }
+  100% { transform: translate3d(0, var(--fall), 0); }
+}
+@keyframes crystallize { from { scale: .46; opacity: 0; } to { scale: 1; } }
+@keyframes accumulate { from { scale: 1 .05; opacity: 0; } to { scale: 1 1; opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .winter::before, .winter::after { content: none; animation: none; }
+  .winter i, .winter i::before, .winter i::after,
+  .snowing :is(.featured .visual, .other .cover, [role="tablist"], .settings)::after {
+    animation: none;
+    transition: none;
+  }
+}

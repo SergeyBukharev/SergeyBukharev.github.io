@@ -6,50 +6,62 @@
       <image:loc>https://buharev.site/new/media/avatars/01.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://buharev.site/new/media/cashback.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/cards/cashback-960.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://buharev.site/new/media/svyaznoy.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/cards/svyaznoy-1280.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://buharev.site/new/media/tyter.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://buharev.site/new/media/checkout.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/cards/checkout.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://buharev.site/new/media/system.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/cards/system.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://buharev.site/new/media/vsetak.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/cards/vsetak.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://buharev.site/new/media/oiia.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/cards/oiia.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://buharev.site/new/media/expedition.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/cards/expedition.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/rknsim2/icon.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://buharev.site/new/media/rknsim.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://buharev.site/new/media/math.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/cards/math.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://buharev.site/new/media/web.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/cards/web.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://buharev.site/new/media/golos.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/cards/golos.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://buharev.site/new/media/mojito-photo.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/research.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://buharev.site/new/media/chakhokhbili.webp</image:loc>
+      <image:loc>https://buharev.site/new/media/cards/mechanisms.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/cards/mojito-photo.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/cards/chakhokhbili.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://buharev.site/cv/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/cv/portrait.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://buharev.site/archive/</loc>
@@ -1092,6 +1104,9 @@
   </url>
   <url>
     <loc>https://buharev.site/GOLOS/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/golos.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://buharev.site/test/case-1/</loc>
@@ -1121,6 +1136,12 @@
     <loc>https://buharev.site/gutenberg/</loc>
     <image:image>
       <image:loc>https://buharev.site/gutenberg/assets/og-gutenberg.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://buharev.site/other/skill-tests/telegraph/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/other/skill-tests/assets/og-telegraph.png</image:loc>
     </image:image>
   </url>
 </urlset>

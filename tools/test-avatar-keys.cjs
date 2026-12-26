@@ -41,8 +41,10 @@ async function test() {
     });
     await page.keyboard.down('Control');
     await page.keyboard.press('ArrowRight');
-    await page.waitForSelector('#avatar img[src*="/02.webp"]');
-    // 80 keydowns, changing direction three times, ending on 08.
+    await page.waitForSelector('#avatar img[src*="/76.webp"]', {timeout: 3500});
+    assert.equal(await page.locator('body.snowing .winter').isVisible(), true);
+    assert.match(await page.locator('[data-avatar-favicon]').getAttribute('href'), /76\.png$/);
+    // 80 keydowns, changing direction three times, ending on 07.
     for (const [key, count] of [['ArrowRight', 24], ['ArrowLeft', 18], ['ArrowRight', 19], ['ArrowLeft', 19]]) {
       for (let i = 0; i < count; i++) {
         await page.keyboard.down(key);
@@ -51,8 +53,9 @@ async function test() {
       await page.keyboard.up(key);
     }
     await page.keyboard.up('Control');
-    await page.waitForFunction(() => document.querySelectorAll('.avatar img[src*="/08.webp"]').length === 2 &&
-      document.querySelector('[data-avatar-favicon]').href.endsWith('/08.png') && !document.querySelector('.avatar canvas'));
+    await page.waitForFunction(() => document.querySelectorAll('.avatar img[src*="/07.webp"]').length === 2 &&
+      document.querySelector('[data-avatar-favicon]').href.endsWith('/07.png') && !document.querySelector('.avatar canvas'));
+    assert.equal(await page.locator('.winter').isVisible(), false);
     await page.waitForTimeout(500);
     assert.equal(await page.locator('.avatar img').count(), 2);
     const stats = await page.evaluate(() => window.stats);
