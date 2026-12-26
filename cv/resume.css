@@ -100,11 +100,13 @@ nav .download { background: var(--action); color: var(--on-action); font-weight:
 .name { margin-right: auto; padding-left: 8px; font-weight: 600; }
 .name .short { display: none; }
 #download-hint {
+  --arrow-size: 64px;
+  --arrow-gap: 12px;
   position: fixed;
   z-index: 5;
   top: calc(var(--inset) + 72px);
-  /* Aim above the hint, leaving the fixed CV controls clear on smaller screens. */
-  right: clamp(12px, 50% - 500px, 144px);
+  /* Reserve the entire arrow lane, including the right safe area. */
+  right: max(calc(var(--arrow-size) + var(--arrow-gap) + 16px + env(safe-area-inset-right)), min(50% - 500px, 144px));
   width: min(300px, calc(100% - 24px));
   display: flex;
   align-items: center;
@@ -127,10 +129,11 @@ nav .download { background: var(--action); color: var(--on-action); font-weight:
 .hint-icon { width: 24px; flex: none; }
 .hint-arrow {
   position: absolute;
-  right: 12px;
-  top: -86px;
-  width: 80px;
-  height: 80px;
+  left: calc(100% + var(--arrow-gap));
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--arrow-size);
+  height: var(--arrow-size);
   pointer-events: none;
 }
 .hint-arrow path { stroke-width: 2.5; }
@@ -148,7 +151,7 @@ nav .download { background: var(--action); color: var(--on-action); font-weight:
 }
 #download-hint button svg { width: 18px; }
 #download-hint button:hover { background: var(--wash); color: var(--chrome); }
-@media screen and (max-width: 1023px), (pointer: coarse) {
+@media screen and (max-width: 599px), screen and (max-height: 479px) and (pointer: coarse) {
   #download-hint {
     inset: auto 0 calc(16px + env(safe-area-inset-bottom));
     margin-inline: auto;
@@ -249,7 +252,7 @@ footer::before { content: ""; display: block; border-top: 1px solid var(--rule);
 }
 @media screen and (prefers-reduced-motion:no-preference) {
   #download-hint {
-    transform: translateY(6px) scale(.98);
+    transform: translateY(6px);
     transition: opacity .18s, transform .22s ease-out, visibility 0s .22s;
   }
   #download-hint.visible { transform: none; transition-delay: 0s; }
