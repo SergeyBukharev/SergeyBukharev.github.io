@@ -187,7 +187,12 @@
   const avatarNumber = id => String(id + 1).padStart(2, '0');
   const describe = index => avatars[frame(index)][document.documentElement.lang === 'en' ? 4 : 3];
   const neighbours = new Map();
-  const steps = [1, -1, 2, 3];
+  // Each 292 × 502 decode costs about 0.56 MiB. Never retain the full set.
+  const smallCache = navigator.deviceMemory <= 2 || !matchMedia('(any-pointer: fine)').matches;
+  const cacheLimit = smallCache ? 10 : 32;
+  const steps = [1, -1, 2, -2];
+  const distant = new WeakSet();
+  let direction = 1;
   let shown = 0;
   let requested = 0;
   let revision = 0;
@@ -198,7 +203,13 @@
 
   function prepare(index, priority = 'low') {
     const id = frame(index);
-    if (neighbours.has(id)) return neighbours.get(id);
+    const cached = neighbours.get(id);
+    if (cached) {
+      // Keep frequently revisited portraits when reversing direction.
+      neighbours.delete(id);
+      neighbours.set(id, cached);
+      return cached;
+    }
     const image = new Image(292, 502);
     image.decoding = 'async';
     image.fetchPriority = priority;
@@ -206,35 +217,45 @@
     if (id === greenPortrait) image.classList.add('framed');
     image.src = path + avatarNumber(id) + '.webp' + version;
     const pending = image.decode().then(() => image, () => {
-      neighbours.delete(id);
+      if (neighbours.get(id) === pending) neighbours.delete(id);
       return null;
     });
     neighbours.set(id, pending);
-    // Keep only a handful of full-size decodes alive on memory-constrained phones.
-    if (neighbours.size > 10) neighbours.delete(neighbours.keys().next().value);
+    if (neighbours.size > cacheLimit) neighbours.delete(neighbours.keys().next().value);
     return pending;
   }
 
   function warm(engaged = false) {
     // Warm one tap ahead. The atlas is only useful once someone interacts.
     if (!engaged && !preview) {
-      if (navigator.onLine && !conserveData()) prepare(wrap(requested + 1));
+      if (navigator.onLine && !conserveData()) prepare(wrap(requested + direction));
       return;
     }
-    for (const step of steps) prepare(wrap(requested + step));
-    if (preview) return;
+    if (!conserveData()) {
+      for (const step of steps) prepare(wrap(requested + step * direction));
+    }
+    if (!engaged || preview) return;
     for (const sound of sounds) sound.preload = 'auto';
+    loadPreview();
+  }
+
+  function loadPreview() {
     preview = new Image();
-    preview.fetchPriority = engaged ? 'auto' : 'low';
+    preview.fetchPriority = 'auto';
     preview.src = path + 'preview.webp' + version;
     preview.decode().then(() => { ready = true; }, () => { preview = null; });
   }
 
   // Wait until a portrait is nearby. A long case need not load the footer on entry.
   if ('IntersectionObserver' in window) {
+    let warmed = false;
     const near = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      near.disconnect();
+      for (const entry of entries) {
+        if (entry.isIntersecting) distant.delete(entry.target);
+        else distant.add(entry.target);
+      }
+      if (warmed || !entries.some(entry => entry.isIntersecting)) return;
+      warmed = true;
       if (document.readyState !== 'complete') {
         window.addEventListener('load', () => warm(), { once: true });
         return;
@@ -271,6 +292,7 @@
   }
 
   async function show(index, animate = true) {
+    stopBrowsing();
     requested = index;
     const token = ++revision;
     const pending = prepare(index, 'high');
@@ -296,13 +318,14 @@
     shown = index;
     for (const button of buttons) {
       const previous = button.querySelector('img:last-of-type');
-      const previousOpacity = previous?.getAnimations?.().length ? getComputedStyle(previous).opacity : 1;
+      const motion = animate && !reducedMotion.matches && !distant.has(button);
+      const previousOpacity = motion && previous?.getAnimations?.().length ? getComputedStyle(previous).opacity : 1;
       const image = asset.cloneNode();
       image.alt = describe(index);
       button.classList.remove('loading', 'in-view');
       const hadPreview = !!button.querySelector('canvas');
       button.replaceChildren(image);
-      if (!animate || reducedMotion.matches || !image.animate) continue;
+      if (!motion || !image.animate) continue;
       if (!hadPreview && previous && previous.src !== image.src) {
         button.prepend(previous);
         previous.animate([{ opacity: previousOpacity }, { opacity: 0 }],
@@ -319,10 +342,73 @@
     warm();
   }
 
-  function change(direction) {
+  function change(step) {
+    direction = step;
     dismiss();
     playSound();
-    show(wrap(requested + direction));
+    show(wrap(requested + step));
+  }
+
+  // Reuse the hold animation's atlas while browsing. Count every key, but paint
+  // at most once per frame and commit the full portrait and favicon on settle.
+  const settleDelay = 125;
+  let browsing;
+  let lastKey = -Infinity;
+  let lastKeySound = -Infinity;
+
+  function stopBrowsing() {
+    if (!browsing) return;
+    clearTimeout(browsing.timer);
+    cancelAnimationFrame(browsing.raf);
+    browsing = null;
+  }
+
+  async function paintStep(time) {
+    const session = browsing;
+    session.raf = 0;
+    const index = requested;
+    let fallback;
+    if (!ready) {
+      // A slow or unavailable atlas must not queue one request per key.
+      if (session.loading || time < session.nextLoad) return;
+      const step = direction;
+      session.loading = true;
+      session.nextLoad = time + 90;
+      fallback = await prepare(index, 'high');
+      session.loading = false;
+      // Show the latest completed frame even if more keys arrived during the
+      // fetch. Never paint over a reversal, the atlas or the final portrait.
+      if (session !== browsing || step !== direction || ready || !fallback) return;
+    }
+    for (const button of buttons) {
+      if (!distant.has(button)) draw(button, index, fallback);
+    }
+  }
+
+  function browse(step, repeat) {
+    const now = performance.now();
+    const rapid = repeat || now - lastKey < settleDelay;
+    lastKey = now;
+    if (!rapid) {
+      lastKeySound = now;
+      change(step);
+      return;
+    }
+    direction = step;
+    if (!browsing) {
+      dismiss();
+      ++revision;
+      browsing = { nextLoad: 0 };
+      if (!preview && !conserveData()) loadPreview();
+    }
+    requested = wrap(requested + step);
+    if (now - lastKeySound >= 100) {
+      playSound();
+      lastKeySound = now;
+    }
+    if (!browsing.raf) browsing.raf = requestAnimationFrame(paintStep);
+    clearTimeout(browsing.timer);
+    browsing.timer = setTimeout(() => show(requested, false), settleDelay);
   }
 
   function dismiss() {
@@ -455,6 +541,7 @@
     button.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') warm(); });
     button.addEventListener('pointerdown', event => {
       if (event.button !== 0 || !event.isPrimary || press) return;
+      if (browsing) show(requested, false);
       if (event.pointerType === 'touch' && document.activeElement === button) button.blur();
       dismiss();
       warm(true);
@@ -492,6 +579,8 @@
   }
 
   function reset() {
+    lastKey = -Infinity;
+    if (browsing) show(requested, false);
     endPress();
     dismiss();
   }
@@ -511,7 +600,7 @@
     event.preventDefault();
     event.stopPropagation();
     endPress();
-    change(event.key === 'ArrowLeft' ? -1 : 1);
+    browse(event.key === 'ArrowLeft' ? -1 : 1, event.repeat);
   }, true);
 
   new MutationObserver(changes => {
