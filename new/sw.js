@@ -91,8 +91,24 @@ async function serve(event, page) {
   const request = event.request;
   let cache;
   try { cache = await caches.open(cacheName); } catch { return fetch(request); }
+  const key = page ? new URL(request.url).pathname : request;
+  // A release already installs the portfolio home. Do not block Back on
+  // either a speculative request or the network. Explicit reloads stay fresh.
+  const homePage = (key === '/' || key === '/new/') && !new URL(request.url).search;
+  if (homePage &&
+      request.cache !== 'reload' && request.cache !== 'no-cache') {
+    const home = await cache.match(key);
+    if (home) {
+      const date = Date.parse(home.headers.get('Date'));
+      if (!date || Date.now() - date > 300000) {
+        event.waitUntil(fetch(request, { cache: 'no-cache' })
+          .then(response => store(cache, key, response)).catch(() => {}));
+      }
+      return home;
+    }
+  }
   const prepared = warm.get(request.url);
-  if (page && prepared) {
+  if (page && prepared && !homePage) {
     warm.delete(request.url);
     if (Date.now() - prepared.time < 45000) {
       await prepared.task;
@@ -100,7 +116,6 @@ async function serve(event, page) {
       if (response) return response;
     }
   }
-  const key = page ? new URL(request.url).pathname : request;
   const cached = await cache.match(key);
   if (!page && cached) {
     const age = Date.now() - Date.parse(cached.headers.get('Date'));

@@ -25,6 +25,13 @@
     return event.ctrlKey || event.metaKey || event.altKey || event.shiftKey;
   }
 
+  // The CV and the mechanisms use the same Back behavior with their own themes.
+  if (document.currentScript?.hasAttribute('data-navigation-only')) {
+    initReturnNavigation();
+    initWorker();
+    return;
+  }
+
   function preference(key, value) {
     try {
       if (value === undefined) return localStorage.getItem('portfolio.' + key);
@@ -331,37 +338,46 @@
 
   function initReturnNavigation() {
     if (self !== top) return;
-    // Standalone games don't opt in to the portfolio's document transition.
+    const home = !!byId('work-tab');
+    // Restore home without waiting for a cross-document animation. The games
+    // also don't opt in to the portfolio's document transition.
     addEventListener('pageswap', event => {
       const target = event.activation?.entry?.url;
       const transition = event.viewTransition;
-      if (!transition || !target || !/^\/(?:kubo|rknsim2?)\//.test(new URL(target).pathname)) return;
+      if (!transition || !target) return;
+      const path = new URL(target).pathname;
+      if (path !== '/' && path !== '/new/' && !/^\/(?:kubo|rknsim2?)\//.test(path)) return;
       // An intentional skip rejects ready before a snapshot is taken.
       transition.ready.catch(() => {});
       transition.skipTransition();
     });
     const key = 'portfolio.navigation';
-    const back = document.querySelector('.case-controls .back');
+    const back = document.querySelector('.case-controls .back, a.portfolio-back');
     let arrival;
     try {
       arrival = JSON.parse(sessionStorage.getItem(key));
       sessionStorage.removeItem(key);
     } catch { /* The regular links still work with storage blocked. */ }
-    if (arrival?.to === location.href && back && !arrival.anchor) {
+    if (arrival?.to === location.href && back && !arrival.anchor && history.length > 1 &&
+        arrival.from && arrival.from === document.referrer) {
       history.replaceState({ ...history.state, backSteps: 1 }, '');
     }
 
     document.addEventListener('click', event => {
       if (event.defaultPrevented || event.button || modifiedClick(event)) return;
-      const link = event.target.closest('a.featured, .other a, .personal a, a.next, .case-controls .back');
+      const link = event.target.closest('a.featured, .other a, .personal a, a.next, .case-controls .back, a.portfolio-back, .contacts a[href="/cv/"]');
       if (!link || link.target || link.origin !== location.origin) return;
       if (link === back && history.state?.backSteps) {
         event.preventDefault();
         history.go(-history.state.backSteps);
         return;
       }
+      // On a shared link the native home fragment is already the correct target.
+      if (link === back && (link.pathname === '/' || link.pathname === '/new/')) return;
       try {
-        sessionStorage.setItem(key, JSON.stringify({ to: link.href, anchor: link.hash }));
+        sessionStorage.setItem(key, JSON.stringify({
+          from: location.href.split('#')[0], to: link.href, anchor: link.hash
+        }));
       } catch { return; }
       if (link === back) return;
       // Store this entry's offset, even when the visitor follows several cases.
@@ -373,14 +389,37 @@
       location.assign(link.href);
     });
 
+    // A history traversal can restore a live document or create a new one.
+    // Position the card before first paint; pageshow handles the live document.
+    const findLink = resume => [...document.links].find(item =>
+      item.href === resume.href && item.getClientRects().length);
+    function restoreHome() {
+      const resume = history.state?.resume;
+      if (!home || !resume) return;
+      history.replaceState({ ...history.state, resume: null }, '');
+      history.scrollRestoration = 'auto';
+      const link = findLink(resume);
+      const align = () => {
+        const y = link ? scrollY + link.getBoundingClientRect().top - resume.top : resume.y;
+        if (Math.abs(y - scrollY) > 1) window.scrollTo({ top: y, behavior: 'instant' });
+      };
+      align();
+      link?.focus({ preventScroll: true });
+      const initial = scrollY;
+      document.fonts?.ready.then(() => {
+        if (scrollY === initial) align();
+      });
+    }
+    restoreHome();
     addEventListener('pageshow', async () => {
+      restoreHome();
       const resume = history.state?.resume;
       const anchor = arrival?.to === location.href && arrival.anchor;
       arrival = null;
       if (!resume && !anchor) return;
       if (resume) history.replaceState({ ...history.state, resume: null }, '');
       await document.fonts?.ready;
-      const link = resume && [...document.links].find(item => item.href === resume.href && item.getClientRects().length);
+      const link = resume && findLink(resume);
       const section = anchor && byId(anchor.slice(1));
       const bar = document.querySelector('.case-controls');
       const target = link ? scrollY + link.getBoundingClientRect().top - resume.top
@@ -709,7 +748,7 @@
     }
   }
 
-  function initPrefetch() {
+  function initWorker() {
     if (location.protocol !== 'https:' && !['127.0.0.1', 'localhost'].includes(location.hostname)) return;
     let sw;
     try { sw = navigator.serviceWorker; } catch { /* Use native prefetch hints. */ }
@@ -725,6 +764,11 @@
       if (document.readyState === 'complete') register();
       else addEventListener('load', register, { once: true });
     }
+    return sw;
+  }
+
+  function initPrefetch() {
+    const sw = initWorker();
     const links = [...document.querySelectorAll('a.featured, .other a, a.next, #discount-link')];
     if (!links.length) return;
     const prepared = new Set();

@@ -57,9 +57,3 @@ function update() {
 }
 addEventListener('scroll', update, { passive: true });
 update();
-
-if ('serviceWorker' in navigator && self === top) {
-  addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).catch(() => {});
-  }, { once: true });
-}
