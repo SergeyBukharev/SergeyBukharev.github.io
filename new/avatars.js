@@ -177,7 +177,7 @@
       const offset = i === 30 ? 0 : Math.exp(-6 * t) * (Math.cos(12 * t) + .5 * Math.sin(12 * t));
       return { transform: 'translateY(' + lift * offset + 'px) scale(' + (1 - (1 - start) * offset) + ')' };
     });
-    element.animate(frames, { duration: 440 });
+    element.animate(frames, { duration: element === bubble ? 440 : 280 });
   }
 
   const greenPortrait = 47; // 48.webp is the only full-bleed photograph.
@@ -196,26 +196,44 @@
   const neighbours = new Map();
   // Each 292 × 502 decode costs about 0.56 MiB. Never retain the full set.
   const smallCache = navigator.deviceMemory <= 2 || !matchMedia('(any-pointer: fine)').matches;
-  const cacheLimit = smallCache ? 10 : 32;
-  const steps = [1, -1, 2, -2];
+  const cacheLimit = smallCache ? 8 : 20;
   const distant = new WeakSet();
   let direction = 1;
   let shown = 0;
   let requested = 0;
   let revision = 0;
-  let preview, ready = false;
+  let browsing;
+  // A tiny local strip makes the first steps independent of network latency.
+  const instantIds = [75, 1, 2, 3, 131, 132];
+  const starter = new Image();
+  starter.src = 'data:image/webp;base64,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';
+  const initial = buttons[0].querySelector('img');
+  const strips = new Map();
+  const stripSize = 16;
+  const canDraw = image => image?.complete && image.naturalWidth > 0;
   let press;
   let bubble;
   let hideTimer;
 
+  function decode(image) {
+    if (image.decode) return image.decode().then(() => image, () => canDraw(image) ? image : null);
+    if (image.complete) return Promise.resolve(canDraw(image) ? image : null);
+    return new Promise(resolve => {
+      image.onload = () => resolve(image);
+      image.onerror = () => resolve(null);
+    });
+  }
+
   function prepare(index, priority = 'low') {
     const id = frame(index);
+    if (!id && canDraw(initial)) return Promise.resolve(initial);
     const cached = neighbours.get(id);
     if (cached) {
       // Keep frequently revisited portraits when reversing direction.
       neighbours.delete(id);
       neighbours.set(id, cached);
-      return cached;
+      if (priority === 'high') cached.image.fetchPriority = 'high';
+      return cached.pending;
     }
     const image = new Image(292, 502);
     image.decoding = 'async';
@@ -223,34 +241,37 @@
     image.draggable = false;
     if (id === greenPortrait) image.classList.add('framed');
     image.src = path + avatarNumber(id) + '.webp' + version;
-    const pending = image.decode().then(() => image, () => {
-      if (neighbours.get(id) === pending) neighbours.delete(id);
-      return null;
+    const pending = decode(image).then(result => {
+      if (!result && neighbours.get(id)?.image === image) neighbours.delete(id);
+      return result;
     });
-    neighbours.set(id, pending);
+    neighbours.set(id, { image, pending });
     if (neighbours.size > cacheLimit) neighbours.delete(neighbours.keys().next().value);
     return pending;
   }
 
-  function warm(engaged = false) {
-    // Warm one tap ahead. The atlas is only useful once someone interacts.
-    if (!engaged && !preview) {
-      if (navigator.onLine && !conserveData()) prepare(wrap(requested + direction));
-      return;
-    }
-    if (!conserveData()) {
-      for (const step of steps) prepare(wrap(requested + step * direction));
-    }
-    if (!engaged || preview) return;
-    for (const sound of sounds) sound.preload = 'auto';
-    loadPreview();
+  function warm() {
+    if (browsing || !navigator.onLine || conserveData()) return;
+    const next = wrap(requested + direction);
+    prepare(next);
+    // One small strip is enough for multiple taps, including a reversal.
+    if (requested >= 2) loadStrip(Math.floor(frame(next) / stripSize));
   }
 
-  function loadPreview() {
-    preview = new Image();
-    preview.fetchPriority = 'auto';
-    preview.src = path + 'preview.webp' + version;
-    preview.decode().then(() => { ready = true; }, () => { preview = null; });
+  // Fetch only a small group of neighbouring poses when a gesture needs it.
+  // All nine decoded strips together use less than 5 MiB.
+  function loadStrip(row) {
+    let item = strips.get(row);
+    if (item) return item.pending;
+    const image = new Image();
+    image.decoding = 'async';
+    image.src = path + 'strip-' + row + '.webp' + version;
+    item = { image, pending: decode(image).then(result => {
+      if (!result) strips.delete(row);
+      return result;
+    }) };
+    strips.set(row, item);
+    return item.pending;
   }
 
   // Wait until a portrait is nearby. A long case need not load the footer on entry.
@@ -274,23 +295,41 @@
     buttons.forEach(button => near.observe(button));
   } else warm();
 
-  // A single WebP atlas keeps rapid taps and touch holds independent of the network.
-  function draw(button, index, fallback, tile) {
-    if (!ready && !fallback) return;
+  function draw(button, index, tile) {
     const id = frame(index);
+    const strip = strips.get(Math.floor(id / stripSize))?.image;
+    let image = strip, width = 72, height = 124, column = id % stripSize;
+    if (!canDraw(strip)) {
+      const cached = id === 0 ? initial : neighbours.get(id)?.image;
+      if (canDraw(cached)) {
+        image = cached;
+        column = 0;
+        width = image.naturalWidth;
+        height = image.naturalHeight;
+      } else {
+        column = instantIds.indexOf(id);
+        if (column < 0 || !canDraw(starter)) return;
+        image = starter;
+        width = 64;
+        height = 110;
+      }
+    }
     tile ||= button.querySelector('canvas');
     if (!tile) {
       tile = document.createElement('canvas');
-      tile.width = 112;
-      tile.height = 192;
+      tile.width = 72;
+      tile.height = 124;
       tile.setAttribute('aria-hidden', 'true');
-      button.append(tile);
     }
-    tile.classList.toggle('framed', id === greenPortrait);
     const ctx = tile.getContext('2d');
-    ctx.clearRect(0, 0, 112, 192);
-    if (fallback) ctx.drawImage(fallback, 0, 0, 112, 192);
-    else ctx.drawImage(preview, id % 12 * 112, Math.floor(id / 12) * 192, 112, 192, 0, 0, 112, 192);
+    if (!ctx) return;
+    tile.classList.toggle('framed', id === greenPortrait);
+    ctx.clearRect(0, 0, tile.width, tile.height);
+    ctx.drawImage(image, column * width, 0, width, height, 0, 0, tile.width, tile.height);
+    if (!tile.parentElement) {
+      button.classList.remove('loading', 'in-view');
+      button.prepend(tile);
+    }
     return tile;
   }
 
@@ -304,15 +343,20 @@
     const token = ++revision;
     const pending = prepare(index, 'high');
     const waiting = requestAnimationFrame(() => {
-      if (token === revision && !press?.cycling) buttons.forEach(button => draw(button, index));
+      if (token !== revision || press?.cycling) return;
+      for (const button of buttons) {
+        if (distant.has(button)) continue;
+        const tile = draw(button, index);
+        if (tile && animate && !reducedMotion.matches && tile.animate) springIn(tile, .94, 1);
+      }
     });
     let asset = await pending;
     cancelAnimationFrame(waiting);
     if (token !== revision) return;
-    // Offline, use the same small portrait atlas as the long-press animation.
-    if (!asset && ready) {
-      const canvas = draw(buttons[0], index);
-      asset = new Image(112, 192);
+    // Offline, commit the actual preview rather than flashing the old image.
+    const canvas = !asset && draw(buttons[0], index);
+    if (canvas) {
+      asset = new Image(canvas.width, canvas.height);
       asset.src = canvas.toDataURL();
       asset.draggable = false;
       asset.classList.toggle('framed', frame(index) === greenPortrait);
@@ -333,12 +377,12 @@
       button.classList.remove('loading', 'in-view');
       const hadPreview = !!button.querySelector('canvas');
       button.replaceChildren(image);
-      if (!motion || !image.animate) continue;
-      if (!hadPreview && previous && previous.src !== image.src) {
+      if (!motion || hadPreview || !image.animate) continue;
+      if (previous && previous.src !== image.src) {
         button.prepend(previous);
         previous.animate([{ opacity: previousOpacity }, { opacity: 0 }],
-          { duration: 155, easing: 'ease-out', fill: 'forwards' }).onfinish = () => previous.remove();
-        image.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 175, easing: 'ease-out' });
+          { duration: 100, easing: 'ease-out', fill: 'forwards' }).onfinish = () => previous.remove();
+        image.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 115, easing: 'ease-out' });
       }
       springIn(image, .91, 2);
     }
@@ -357,12 +401,11 @@
     show(wrap(requested + step));
   }
 
-  // Reuse the hold animation's atlas while browsing. Count every key, but paint
+  // Taps, clicks and keyboard repeats share the same queue. Count every step, but paint
   // at most once per frame and commit the full portrait and favicon on settle.
-  const settleDelay = 125;
-  let browsing;
-  let lastKey = -Infinity;
-  let lastKeySound = -Infinity;
+  const settleDelay = 145;
+  let lastStep = -Infinity;
+  let lastStepSound = -Infinity;
 
   function stopBrowsing() {
     if (!browsing) return;
@@ -371,34 +414,33 @@
     browsing = null;
   }
 
-  async function paintStep(time) {
+  function paintStep() {
     const session = browsing;
     session.raf = 0;
-    const index = requested;
-    let fallback;
-    if (!ready) {
-      // A slow or unavailable atlas must not queue one request per key.
-      if (session.loading || time < session.nextLoad) return;
-      const step = direction;
-      session.loading = true;
-      session.nextLoad = time + 90;
-      fallback = await prepare(index, 'high');
-      session.loading = false;
-      // Show the latest completed frame even if more keys arrived during the
-      // fetch. Never paint over a reversal, the atlas or the final portrait.
-      if (session !== browsing || step !== direction || ready || !fallback) return;
-    }
     for (const button of buttons) {
-      if (!distant.has(button)) draw(button, index, fallback);
+      if (!distant.has(button)) draw(button, requested);
+    }
+    // Santa is the second step, but its file lives in a distant strip.
+    // The embedded preview already covers it.
+    const row = requested === 1 ? 0 : Math.floor(frame(requested) / stripSize);
+    if (session.row !== row) {
+      session.row = row;
+      loadStrip(row).then(image => {
+        if (image && session === browsing && !session.raf) session.raf = requestAnimationFrame(paintStep);
+      });
+    }
+    if (!conserveData()) {
+      const next = Math.floor(frame(wrap(requested + direction * 4)) / stripSize);
+      if (next !== row) loadStrip(next);
     }
   }
 
   function browse(step, repeat) {
     const now = performance.now();
-    const rapid = repeat || now - lastKey < settleDelay;
-    lastKey = now;
+    const rapid = repeat || now - lastStep < settleDelay;
+    lastStep = now;
     if (!rapid) {
-      lastKeySound = now;
+      lastStepSound = now;
       change(step);
       return;
     }
@@ -406,13 +448,12 @@
     if (!browsing) {
       dismiss();
       ++revision;
-      browsing = { nextLoad: 0 };
-      if (!preview && !conserveData()) loadPreview();
+      browsing = {};
     }
     requested = wrap(requested + step);
-    if (now - lastKeySound >= 100) {
+    if (now - lastStepSound >= 100) {
       playSound();
-      lastKeySound = now;
+      lastStepSound = now;
     }
     if (!browsing.raf) browsing.raf = requestAnimationFrame(paintStep);
     clearTimeout(browsing.timer);
@@ -492,6 +533,7 @@
     if (active !== press) return;
     const { button } = active;
     let tile;
+    stopBrowsing();
     press.cycling = true;
     press.index = shown;
     requested = shown;
@@ -500,24 +542,34 @@
     greet(button, true);
     const start = performance.now();
     const first = shown;
-    // On slow connections start with the neighbours already decoded for ordinary taps.
-    const available = [];
-    if (!ready) {
-      for (const step of [0, ...steps]) {
-        const index = wrap(first + step);
-        prepare(index).then(image => { if (image) available.push({ index, image }); });
+    // While the finger is held, fill the other strips one at a time. A
+    // cancelled hold cannot keep queuing network or decode work.
+    const firstRow = Math.floor(frame(first) / stripSize);
+    const rows = Math.ceil(avatars.length / stripSize);
+    async function fill() {
+      for (let i = 0; i < rows && active === press; i++) {
+        await loadStrip((firstRow + i) % rows);
       }
     }
+    fill();
+    const fallback = [0, 1, 2, 3, 4, count - 1];
     // Advance the clock every 5 ms, drawing only the last pose of each display frame.
     function tick(now) {
       if (active !== press) return;
       const elapsed = Math.max(0, now - start);
       const step = Math.floor(elapsed / 5);
-      const fallback = !ready && available.length ? available[step % available.length] : null;
-      const index = fallback ? fallback.index : wrap(first + step);
-      if ((ready || fallback) && index !== press.index) {
-        press.index = index;
-        tile = draw(button, index, fallback?.image, tile);
+      let index = wrap(first + step);
+      if (index !== press.index) {
+        let painted = draw(button, index, tile);
+        if (!painted) {
+          index = fallback[(active.fallback || 0) % fallback.length];
+          active.fallback = (active.fallback || 0) + 1;
+          painted = draw(button, index, tile);
+        }
+        if (painted) {
+          tile = painted;
+          press.index = index;
+        }
       }
       press.raf = requestAnimationFrame(tick);
     }
@@ -536,42 +588,53 @@
       if (cycling) clearPreviews();
     } else if (cycling) {
       // The visible preview is already at the chosen pose. No second spring on decode.
+      lastStep = -Infinity;
       show(index, false);
       greet(button, false, true);
-    } else change(1);
+    } else browse(1, false);
   }
 
   for (const button of buttons) {
     let lastTouch = -Infinity;
-    // Mobile browsers may synthesize a mouse press after pointerup.
-    button.addEventListener('mousedown', event => event.preventDefault());
     button.addEventListener('keydown', () => { lastTouch = -Infinity; });
     button.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') warm(); });
-    button.addEventListener('pointerdown', event => {
-      if (event.button !== 0 || !event.isPrimary || press) return;
-      if (browsing) show(requested, false);
+    function startPress(event) {
+      if (event.button !== 0 || event.isPrimary === false || press) return;
+      if (event.pointerType === 'touch') lastTouch = performance.now();
       if (event.pointerType === 'touch' && document.activeElement === button) button.blur();
       dismiss();
-      warm(true);
+      if (!browsing && performance.now() - lastStep >= settleDelay && !conserveData()) {
+        prepare(wrap(requested + 1), 'high');
+      }
       button.classList.add('is-pressed');
       press = { button, id: event.pointerId, x: event.clientX, y: event.clientY, touch: event.pointerType === 'touch' };
       if (press.touch) press.timer = setTimeout(beginCycle, 500, press);
+    }
+    button.addEventListener('pointerdown', startPress);
+    // Some hybrid browsers emit mouse events alone. Ignore the compatibility
+    // mouse sequence after touch and reuse any press already started by pointerdown.
+    button.addEventListener('mousedown', event => {
+      event.preventDefault();
+      if (window.PointerEvent && performance.now() - lastTouch > 600 &&
+          !event.sourceCapabilities?.firesTouchEvents) startPress(event);
     });
     button.addEventListener('pointermove', event => {
       // Let the browser cancel a scroll. Finger drift during a hold is harmless.
       if (press?.id !== event.pointerId || !press.touch || press.cycling) return;
       if (Math.hypot(event.clientX - press.x, event.clientY - press.y) > 10) endPress();
     });
-    button.addEventListener('pointerup', event => {
-      if (press?.id !== event.pointerId) return;
+    function releasePress(event) {
+      if (press?.button !== button || press.id !== event.pointerId) return;
       if (press.touch) lastTouch = performance.now();
       const box = button.getBoundingClientRect();
       endPress(event.clientX < box.left || event.clientX > box.right ||
         event.clientY < box.top || event.clientY > box.bottom);
-    });
-    for (const type of ['pointercancel', 'pointerleave']) {
+    }
+    button.addEventListener('pointerup', releasePress);
+    button.addEventListener('mouseup', releasePress);
+    for (const type of ['pointercancel', 'pointerleave', 'mouseleave']) {
       button.addEventListener(type, event => {
-        if (event.pointerId === press?.id) endPress();
+        if (press?.button === button && event.pointerId === press.id) endPress();
       });
     }
     button.addEventListener('contextmenu', event => {
@@ -582,12 +645,12 @@
       // Pointerup commits once. A late zero-detail touch click is not a keyboard click.
       if (window.PointerEvent && (event.detail || event.pointerType ||
           event.sourceCapabilities?.firesTouchEvents || performance.now() - lastTouch < 600)) return;
-      change(1);
+      browse(1, false);
     });
   }
 
   function reset() {
-    lastKey = -Infinity;
+    lastStep = -Infinity;
     if (browsing) show(requested, false);
     endPress();
     dismiss();
@@ -615,7 +678,7 @@
     if (changes.some(change => change.attributeName === 'data-theme')) {
       reset();
       if (requested === count - 1) show(requested, false);
-      else if (preview) warm();
+      else warm();
     }
     for (const button of buttons) {
       button.querySelector('img:last-of-type').alt = describe(shown);

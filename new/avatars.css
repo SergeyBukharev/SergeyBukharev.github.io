@@ -78,7 +78,7 @@
   .greeting { gap: 4px; padding-inline: 8px; }
 }
 
-.avatar:has(canvas) img { visibility: hidden; }
+.avatar canvas ~ img { visibility: hidden; }
 .avatar canvas { z-index: 1; }
 .signature {
   display: grid;

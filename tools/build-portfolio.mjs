@@ -162,7 +162,9 @@ const parallax = readdirSync('rknsim/art/layers').filter(name => name.endsWith('
   .map(name => '/rknsim/art/layers/' + name);
 for (const [,path] of read('new/fonts.css').matchAll(/url\("([^"]+.woff2)"\)/g)) core.add('/new/' + path);
 const atlas = read('new/avatars.js').match(/const version = '([^']+)'/)[1];
-media.add('/new/media/avatars/preview.webp' + atlas);
+for (const file of readdirSync('new/media/avatars').filter(name => /^strip-\d+\.webp$/.test(name)).sort()) {
+  media.add('/new/media/avatars/' + file + atlas);
+}
 for (let i=1;i<=3;i++) media.add('/new/media/avatars/tap-' + i + '.mp3');
 for (const url of [...core, ...media, ...parallax]) {
   const file = url.slice(1).split('?')[0];

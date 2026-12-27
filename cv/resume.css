@@ -287,6 +287,10 @@ footer::before { content: ""; display: block; border-top: 1px solid var(--rule);
   .clip { width: 25px; left: 12px; }
   address { font-size: 14px; }
 }
+@media screen and (min-width: 701px) and (any-pointer: coarse) {
+  address { padding-block: 2px; }
+  address a, footer a { display: inline-flex; align-items: center; min-height: 44px; }
+}
 @media screen and (max-width: 700px) {
   main { width: calc(100% - 24px); padding-block: calc(var(--inset) + 96px) 40px; }
   nav { width: calc(100% - 24px); }
