@@ -20,13 +20,16 @@ async function build() {
   const numbers = fs.readdirSync(folder).filter(n => /^\d+\.webp$/.test(n))
     .map(n => parseInt(n, 10)).sort((a,b) => a - b);
   if (numbers.some((n,i) => n !== i + 1)) throw Error('Missing portrait');
-  for (let i = 0; i < numbers.length; i += 16) {
-    const data = await strip(numbers.slice(i, i + 16), 72, 124);
-    fs.writeFileSync(path.join(folder, 'strip-' + i / 16 + '.webp'), data);
+  // Half as many poses per desktop request to limit transfer and decode spikes.
+  for (const [prefix, size, w, h] of [['', 16, 72, 124], ['d', 8, 136, 234]]) {
+    for (let i = 0; i < numbers.length; i += size) {
+      const data = await strip(numbers.slice(i, i + size), w, h);
+      fs.writeFileSync(path.join(folder, 'strip-' + prefix + i / size + '.webp'), data);
+    }
   }
   // First four steps and both theme variants of the backwards step.
   const ids = JSON.parse(code.match(/const instantIds = (\[[^\]]+\]);/)[1]);
-  const small = await strip(ids.map(id => id + 1), 64, 110);
+  const small = await strip(ids.map(id => id + 1), 136, 234);
   fs.writeFileSync(script, code.replace(/starter\.src = 'data:image\/webp;base64,[^']*';/,
     "starter.src = 'data:image/webp;base64," + small.toString('base64') + "';"));
 }

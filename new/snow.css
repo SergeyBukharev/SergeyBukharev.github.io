@@ -1,4 +1,4 @@
-/* Only the settled Santa portrait turns these layers on. All artwork is decorative. */
+/* Visible from Santa's first frame, independently of the high-resolution WebP. */
 .winter { display: none; }
 @media screen {
   .snowing .winter {
@@ -47,18 +47,20 @@
     position: absolute;
     inset: calc(-1 * var(--fall)) -24px 0;
     background: url(media/flakes.svg) 0 0 / auto var(--fall);
-    opacity: .48;
-    animation: flurry 12s linear infinite, settle 1.6s both;
+    opacity: .63;
+    animation: flurry 11s linear infinite, settle .5s both;
   }
   .winter::after {
     --fall: 240px;
     background-position: 122px 106px;
-    opacity: .3;
-    animation-duration: 17s, 2.4s;
+    opacity: .42;
+    animation-duration: 16s, .75s;
     animation-delay: -7s, 0s;
   }
-  [data-theme="light"] .winter::before { opacity: .92; }
-  [data-theme="light"] .winter::after { opacity: .68; }
+  [data-theme="light"] .winter::before,
+  [data-theme="light"] .winter::after { filter: brightness(.83) saturate(1.6); }
+  [data-theme="light"] .winter::before { opacity: .87; }
+  [data-theme="light"] .winter::after { opacity: .58; }
 
   .snowing .featured .visual, .snowing .other .cover { overflow: visible; }
   .snowing .featured .visual { background: transparent; }
@@ -111,7 +113,7 @@
     pointer-events: none;
   }
 }
-@keyframes settle { from { opacity: 0; } }
+@keyframes settle { from { opacity: .32; } }
 @keyframes flurry {
   0% { transform: translate3d(0, 0, 0); }
   28% { transform: translate3d(18px, calc(var(--fall) * .28), 0); }
@@ -119,10 +121,10 @@
   100% { transform: translate3d(0, var(--fall), 0); }
 }
 @keyframes crystallize { from { scale: .46; opacity: 0; } to { scale: 1; } }
-@keyframes accumulate { from { scale: 1 .05; opacity: 0; } to { scale: 1 1; opacity: 1; } }
+@keyframes accumulate { from { scale: 1 .48; opacity: .88; } to { scale: 1 1; opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .winter::before, .winter::after { content: none; animation: none; }
+  .winter::before, .winter::after { animation: none; }
   .winter i, .winter i::before, .winter i::after,
   .snowing :is(.featured .visual, .other .cover, [role="tablist"], .settings)::after {
     animation: none;
