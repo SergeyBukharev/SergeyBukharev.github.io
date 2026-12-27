@@ -78,7 +78,17 @@ for (const file of files) {
     .replace(/href="(\/cv\/[\w-]+\.pdf)\?v=[a-f0-9]{8}"/g,
       (_, src) => 'href="' + src + '?v=' + digest(readFileSync(src.slice(1))) + '"');
   write(file,html);
-  if (dir === '/new/') write('index.html',html);
+  if (dir === '/new/') {
+    // Start the responsive cover with the first bytes of the document. The
+    // public landing page can paint without waiting for another round trip.
+    // Keep metadata near the top for clients that read only a short prefix.
+    const css = read('new/portfolio.css').replace(/url\(("?)(fonts|media)\//g, 'url($1/new/$2/');
+    const home = html.replace(/  <link rel="stylesheet" href="\/new\/portfolio\.css\?v=\w+">\n/, '')
+      .replace('  <script type="application/ld+json">', tag => '  <style>\n' + css + '</style>\n' + tag)
+      .replaceAll('<script defer src=', '<script defer fetchpriority="low" src=');
+    write('index.html',home);
+    snapshot.update(home);
+  }
   if (casePaths.has(dir)) publishCase(dir, html);
   pages.push(dir);
   snapshot.update(html);

@@ -41,6 +41,7 @@ async function test() {
     try {
       await page.goto(home, { waitUntil: 'commit' });
       await page.locator('h1').waitFor({ state: 'visible', timeout: 2500 });
+      assert(!requests.includes('/new/portfolio.css'), 'Home waited for external styles');
     } finally { release(); }
     await page.waitForFunction(() => navigator.serviceWorker.controller);
     // Simulate a previous visit followed by a new deploy and a direct visit
