@@ -6,6 +6,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#1a1b1d">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio.theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name=color-scheme]').content = 'only light';
+        document.querySelector('meta[name=theme-color]').content = '#f8f8f8';
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/new/portfolio.css?v=304dc1d5">
+  <link rel="preload" href="/new/fonts/sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/new/fonts/sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <title data-en="VseTak · Employee app · Sergey Bukharev">ВсёТак · Сервис для сотрудников · Сергей Бухарев</title>
   <meta name="description" content="Объединил расписание автобусов и меню столовой в одном приложении. Запросов к коллегам стало на 64% меньше.">
   <meta name="author" content="Сергей Бухарев">
@@ -122,14 +134,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/new/media/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Сергей Бухарев">
   <link rel="icon" href="/new/media/favicon-avatar.png" type="image/png" sizes="64x64">
-  <script src="/new/site.js?v=63f45e47"></script>
-  <link rel="preload" href="/new/fonts/sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/new/fonts/sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/new/fonts.css?v=ea81a05f">
-  <link rel="stylesheet" href="/new/style.css?v=732817ef">
-  <link rel="stylesheet" href="/new/ui.css?v=8d146d89">
-  <link rel="stylesheet" href="/new/avatars.css?v=2924e8c1">
-  <script defer src="/new/avatars.js?v=25e340d7"></script>
+  <script defer src="/new/site.js?v=a3faef74"></script>
+  <script defer src="/new/avatars.js?v=51608011"></script>
 </head>
 <body class="project">
   <main id="top" class="case" tabindex="-1">
@@ -145,28 +151,28 @@
     <section id="part-1" tabindex="-1">
       <h2 data-en="The challenge">Задача</h2>
       <figure>
-        <a class="visual" href="/new/media/full/vs-sketch.webp" aria-haspopup="dialog"><img src="/new/media/vs-sketch.webp" alt="Бумажные эскизы разделов приложения «ВсёТак»" data-alt="Paper sketches of the VseTak app" width="1320" height="1107" fetchpriority="high" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
+        <a class="visual" href="/new/media/full/vs-sketch.webp" aria-haspopup="dialog"><img src="/new/media/vs-sketch.webp" srcset="/new/media/compact/vs-sketch-800.webp 800w, /new/media/compact/vs-sketch-1152.webp 1152w, /new/media/vs-sketch.webp 1320w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px" alt="Бумажные эскизы разделов приложения «ВсёТак»" data-alt="Paper sketches of the VseTak app" width="1320" height="1107" fetchpriority="high" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
       </figure>
       <p data-en="Employees often asked colleagues when the next shuttle would leave and what was for lunch. I started with those two questions people needed answered on their way to work.">Сотрудники часто уточняли у коллег время отправления автобуса и меню на сегодня. Я начал с двух вопросов, на которые человеку нужен быстрый ответ по пути в офис.</p>
     </section>
     <section id="part-2" tabindex="-1">
       <h2 data-en="Two everyday tasks">Два главных сценария</h2>
       <figure>
-        <a class="visual" href="/new/media/full/vs-screens.webp" aria-haspopup="dialog"><img src="/new/media/vs-screens.webp" alt="Меню обедов и карта автобусного маршрута с комментариями к макетам" data-alt="Lunch menu and bus route map with design notes" width="1320" height="936" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
+        <a class="visual" href="/new/media/full/vs-screens.webp" aria-haspopup="dialog"><img src="/new/media/vs-screens.webp" srcset="/new/media/compact/vs-screens-800.webp 800w, /new/media/vs-screens.webp 1320w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px" alt="Меню обедов и карта автобусного маршрута с комментариями к макетам" data-alt="Lunch menu and bus route map with design notes" width="1320" height="936" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
       </figure>
       <p data-en="I built a web app employees could install on their phones. The map shows stops and departure times, while the menu lists meals for the selected day.">Собрал веб-приложение, которое можно установить на телефон. На карте видны остановки и время отправления, а в меню — блюда на выбранный день.</p>
     </section>
     <section id="part-3" tabindex="-1">
       <h2 data-en="Usability tests">Тестирование</h2>
       <figure>
-        <a class="visual" href="/new/media/full/vs-test.webp" aria-haspopup="dialog"><img src="/new/media/vs-test.webp" alt="Выбор обеда в мобильном приложении «ВсёТак»" data-alt="Choosing lunch in the VseTak mobile app" width="1320" height="880" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
+        <a class="visual" href="/new/media/full/vs-test.webp" aria-haspopup="dialog"><img src="/new/media/vs-test.webp" srcset="/new/media/compact/vs-test-800.webp 800w, /new/media/vs-test.webp 1320w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px" alt="Выбор обеда в мобильном приложении «ВсёТак»" data-alt="Choosing lunch in the VseTak mobile app" width="1320" height="880" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
       </figure>
       <p data-en="Eight employees tried everyday tasks in the prototype. I enlarged timetable cards, simplified filters and reduced the number of steps.">Восемь сотрудников прошли привычные сценарии в прототипе. После тестов я увеличил карточки расписания, упростил фильтры и сократил число переходов.</p>
     </section>
     <section id="part-4" tabindex="-1">
       <h2 data-en="Outcome">Результат</h2>
       <figure>
-        <a class="visual" href="/new/media/full/vs-widget.webp" aria-haspopup="dialog"><img src="/new/media/vs-widget.webp" alt="Виджет с картой и обратным отсчётом до прибытия автобуса" data-alt="A widget with a map and a countdown to the next bus" width="1320" height="1091" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
+        <a class="visual" href="/new/media/full/vs-widget.webp" aria-haspopup="dialog"><img src="/new/media/vs-widget.webp" srcset="/new/media/compact/vs-widget-800.webp 800w, /new/media/vs-widget.webp 1320w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px" alt="Виджет с картой и обратным отсчётом до прибытия автобуса" data-alt="A widget with a map and a countdown to the next bus" width="1320" height="1091" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
       </figure>
       <p data-en="Employees could find an answer in two or three taps within 15 seconds. After launch, requests for schedules and menus fell by 64%.">Найти нужную информацию можно за 2–3 нажатия и не дольше чем за 15 секунд. После запуска сотрудники стали на 64% реже обращаться к коллегам за расписанием и меню.</p>
     </section>

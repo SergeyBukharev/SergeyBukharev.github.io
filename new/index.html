@@ -6,6 +6,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#1a1b1d">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio.theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name=color-scheme]').content = 'only light';
+        document.querySelector('meta[name=theme-color]').content = '#f8f8f8';
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/new/portfolio.css?v=304dc1d5">
+  <link rel="preload" as="image" fetchpriority="high"
+        imagesrcset="/new/media/cards/basket-studio-860.webp 860w, /new/media/cards/basket-studio-1290.webp 1290w"
+        imagesizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px">
   <title data-en="Sergey Bukharev · Product designer">Сергей Бухарев · Продуктовый дизайнер</title>
   <meta name="description" content="Продуктовый дизайнер. Исследую опыт клиентов, проектирую интернет-магазины и SaaS-сервисы, создаю дизайн-системы и делаю собственные продукты.">
   <meta name="author" content="Сергей Бухарев">
@@ -275,16 +288,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/new/media/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Сергей Бухарев">
   <link rel="icon" href="/new/media/favicon-avatar.png" type="image/png" sizes="64x64" data-avatar-favicon>
-  <script src="/new/site.js?v=63f45e47"></script>
-  <link rel="preload" href="/new/fonts/sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/new/fonts/sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/new/fonts.css?v=ea81a05f">
-  <link rel="stylesheet" href="/new/style.css?v=732817ef">
-  <link rel="stylesheet" href="/new/avatars.css?v=2924e8c1">
-  <link rel="stylesheet" href="/new/ui.css?v=8d146d89">
-  <link rel="stylesheet" href="/new/snow.css?v=441535a7">
   <noscript><style>[role="tablist"], .settings { display: none; }</style></noscript>
-  <script defer src="/new/avatars.js?v=25e340d7"></script>
+  <script defer src="/new/site.js?v=a3faef74"></script>
+  <script defer src="/new/avatars.js?v=51608011"></script>
 </head>
 <body class="home">
   <div class="winter" aria-hidden="true"><i></i><i></i></div>
@@ -328,7 +334,7 @@
       <article id="ds-svyaznoy">
         <a href="/ds-svyaznoy/" class="featured">
           <span class="visual"><span class="cover">
-            <img src="/new/media/cards/catalog-studio-1344.webp"
+            <img fetchpriority="low" src="/new/media/cards/catalog-studio-1344.webp"
                  srcset="/new/media/cards/catalog-studio-864.webp 864w, /new/media/cards/catalog-studio-1344.webp 1344w"
                  sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px"
                  width="1344" height="756" loading="lazy" decoding="async"
@@ -341,7 +347,7 @@
       <article id="tyter">
         <a href="/tyter/" class="featured">
           <span class="visual"><span class="cover">
-            <img src="/new/media/cards/tyter-studio-1290.webp"
+            <img fetchpriority="low" src="/new/media/cards/tyter-studio-1290.webp"
                  srcset="/new/media/cards/tyter-studio-860.webp 860w, /new/media/cards/tyter-studio-1290.webp 1290w"
                  sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px"
                  width="1290" height="1065" loading="lazy" decoding="async"
@@ -354,7 +360,7 @@
       <article id="ds-vsesmart">
         <a href="/ds-vsesmart/" class="featured">
           <span class="visual"><span class="cover">
-            <img src="/new/media/cards/components-studio-1290.webp"
+            <img fetchpriority="low" src="/new/media/cards/components-studio-1290.webp"
                  srcset="/new/media/cards/components-studio-860.webp 860w, /new/media/cards/components-studio-1290.webp 1290w"
                  sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px"
                  width="1290" height="723" loading="lazy" decoding="async"

@@ -6,6 +6,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#1a1b1d">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio.theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name=color-scheme]').content = 'only light';
+        document.querySelector('meta[name=theme-color]').content = '#f8f8f8';
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/new/portfolio.css?v=304dc1d5">
+  <link rel="preload" href="/new/fonts/sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/new/fonts/sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <title data-en="Web design · Korvet and Fplus · Sergey Bukharev">Веб-дизайн · Корвет и Fplus · Сергей Бухарев</title>
   <meta name="description" content="Спроектировал продуктовые страницы для аудиотехники и серверов. Часть макетов собрал в рабочие прототипы.">
   <meta name="author" content="Сергей Бухарев">
@@ -122,14 +134,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/new/media/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Сергей Бухарев">
   <link rel="icon" href="/new/media/favicon-avatar.png" type="image/png" sizes="64x64">
-  <script src="/new/site.js?v=63f45e47"></script>
-  <link rel="preload" href="/new/fonts/sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/new/fonts/sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/new/fonts.css?v=ea81a05f">
-  <link rel="stylesheet" href="/new/style.css?v=732817ef">
-  <link rel="stylesheet" href="/new/ui.css?v=8d146d89">
-  <link rel="stylesheet" href="/new/avatars.css?v=2924e8c1">
-  <script defer src="/new/avatars.js?v=25e340d7"></script>
+  <script defer src="/new/site.js?v=a3faef74"></script>
+  <script defer src="/new/avatars.js?v=51608011"></script>
 </head>
 <body class="project">
   <main id="top" class="case" tabindex="-1">
@@ -145,14 +151,14 @@
     <section id="part-1" tabindex="-1">
       <h2 data-en="Korvet">Корвет</h2>
       <figure>
-        <a class="visual" href="/new/media/web-audio.webp" aria-haspopup="dialog"><img src="/new/media/web-audio-preview.webp" alt="Страница наушников «Корвет» с моделями и характеристиками" data-alt="A Korvet headphones landing page with models and specifications" width="964" height="771" fetchpriority="high" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
+        <a class="visual" href="/new/media/web-audio.webp" aria-haspopup="dialog"><img src="/new/media/web-audio-preview.webp" srcset="/new/media/compact/web-audio-preview-800.webp 800w, /new/media/web-audio-preview.webp 964w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px" alt="Страница наушников «Корвет» с моделями и характеристиками" data-alt="A Korvet headphones landing page with models and specifications" width="964" height="771" fetchpriority="high" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
       </figure>
       <p data-en="I led the audio brand’s page with the headphones and their defining features. The rest explains how engineering choices affect sound.">Для бренда аудиотехники вынес на первый экран модель наушников и её особенности. Ниже показал, какие инженерные решения влияют на звук.</p>
     </section>
     <section id="part-2" tabindex="-1">
       <h2 data-en="Fplus servers">Серверы Fplus</h2>
       <figure>
-        <a class="visual" href="/new/media/web-business.webp" aria-haspopup="dialog"><img src="/new/media/web-business-preview.webp" alt="Страница серверов Fplus для бизнеса" data-alt="The Fplus business server landing page" width="1320" height="1056" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
+        <a class="visual" href="/new/media/web-business.webp" aria-haspopup="dialog"><img src="/new/media/web-business-preview.webp" srcset="/new/media/compact/web-business-preview-800.webp 800w, /new/media/web-business-preview.webp 1320w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px" alt="Страница серверов Fplus для бизнеса" data-alt="The Fplus business server landing page" width="1320" height="1056" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
       </figure>
       <p data-en="I structured the page around business needs. Visitors move from a summary of server capabilities to a suitable configuration.">Организовал страницу вокруг задач бизнеса. От обзора возможностей сервера посетитель переходит к подходящей конфигурации.</p>
     </section>

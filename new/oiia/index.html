@@ -6,6 +6,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#1a1b1d">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio.theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name=color-scheme]').content = 'only light';
+        document.querySelector('meta[name=theme-color]').content = '#f8f8f8';
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/new/portfolio.css?v=304dc1d5">
+  <link rel="preload" href="/new/fonts/sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/new/fonts/sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <title data-en="OiiA · Focus timer · Sergey Bukharev">OiiA · Таймер фокуса · Сергей Бухарев</title>
   <meta name="description" content="Спроектировал игру, в которой за время сосредоточенной работы можно обустроить дом котёнка.">
   <meta name="author" content="Сергей Бухарев">
@@ -122,14 +134,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/new/media/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Сергей Бухарев">
   <link rel="icon" href="/new/media/favicon-avatar.png" type="image/png" sizes="64x64">
-  <script src="/new/site.js?v=63f45e47"></script>
-  <link rel="preload" href="/new/fonts/sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/new/fonts/sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/new/fonts.css?v=ea81a05f">
-  <link rel="stylesheet" href="/new/style.css?v=732817ef">
-  <link rel="stylesheet" href="/new/ui.css?v=8d146d89">
-  <link rel="stylesheet" href="/new/avatars.css?v=2924e8c1">
-  <script defer src="/new/avatars.js?v=25e340d7"></script>
+  <script defer src="/new/site.js?v=a3faef74"></script>
+  <script defer src="/new/avatars.js?v=51608011"></script>
 </head>
 <body class="project">
   <main id="top" class="case" tabindex="-1">
@@ -145,28 +151,28 @@
     <section id="part-1" tabindex="-1">
       <h2 data-en="First session">Первая сессия</h2>
       <figure>
-        <a class="visual" href="/new/media/full/oiia-start.webp" aria-haspopup="dialog"><img src="/new/media/oiia-start.webp" alt="Таймер на десять минут рядом с пустой комнатой котёнка" data-alt="A ten-minute timer next to the kitten’s empty room" width="1320" height="846" fetchpriority="high" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
+        <a class="visual" href="/new/media/full/oiia-start.webp" aria-haspopup="dialog"><img src="/new/media/oiia-start.webp" srcset="/new/media/compact/oiia-start-800.webp 800w, /new/media/oiia-start.webp 1320w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px" alt="Таймер на десять минут рядом с пустой комнатой котёнка" data-alt="A ten-minute timer next to the kitten’s empty room" width="1320" height="846" fetchpriority="high" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
       </figure>
       <p data-en="I wanted to help people focus on one task. I removed the long tutorial so players can start a timer straight away. Hints appear as they play.">Хотелось помочь людям сосредоточиться на одном деле. Убрал длинное обучение, чтобы таймер можно было запустить сразу. Подсказки появляются по ходу игры.</p>
     </section>
     <section id="part-2" tabindex="-1">
       <h2 data-en="Turning time into currency">Время становится валютой</h2>
       <figure>
-        <a class="visual" href="/new/media/full/oiia-room.webp" aria-haspopup="dialog"><img src="/new/media/oiia-room.webp" alt="Комната котёнка с мебелью, постерами и освещением" data-alt="The kitten’s furnished room with posters and lighting" width="1320" height="834" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
+        <a class="visual" href="/new/media/full/oiia-room.webp" aria-haspopup="dialog"><img src="/new/media/oiia-room.webp" srcset="/new/media/compact/oiia-room-800.webp 800w, /new/media/oiia-room.webp 1320w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px" alt="Комната котёнка с мебелью, постерами и освещением" data-alt="The kitten’s furnished room with posters and lighting" width="1320" height="834" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
       </figure>
       <p data-en="Longer sessions earn more coins. Players spend them on furniture and decorations. The room gradually fills up, giving players a visible record of their work.">Чем дольше длится сессия, тем больше монет получает игрок. За них можно купить мебель и украшения. По изменениям в комнате видно, сколько уже удалось сделать.</p>
     </section>
     <section id="part-3" tabindex="-1">
       <h2 data-en="What I changed">Что изменил</h2>
       <figure>
-        <a class="visual" href="/new/media/full/oiia-test.webp" aria-haspopup="dialog"><img src="/new/media/oiia-test.webp" alt="Три подсказки о том, как заработать недостающие монеты" data-alt="Three hints explaining how to earn the missing coins" width="1320" height="712" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
+        <a class="visual" href="/new/media/full/oiia-test.webp" aria-haspopup="dialog"><img src="/new/media/oiia-test.webp" srcset="/new/media/compact/oiia-test-800.webp 800w, /new/media/oiia-test.webp 1320w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px" alt="Три подсказки о том, как заработать недостающие монеты" data-alt="Three hints explaining how to earn the missing coins" width="1320" height="712" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
       </figure>
       <p data-en="People struggled to interpret unlabelled icons. I added screen titles and rewrote the low-balance message to show how to earn more coins.">По иконкам без подписей было трудно понять, куда они ведут. Добавил названия экранов, а в сообщении о нехватке монет показал, как их заработать.</p>
     </section>
     <section id="part-4" tabindex="-1">
       <h2 data-en="Prototype">Прототип</h2>
       <figure>
-        <a class="visual" href="/new/media/full/oiia-flow.webp" aria-haspopup="dialog"><img src="/new/media/oiia-flow.webp" alt="Размещение декора в OiiA на телефоне и компьютере" data-alt="Placing decorations in OiiA on mobile and desktop" width="1320" height="1423" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
+        <a class="visual" href="/new/media/full/oiia-flow.webp" aria-haspopup="dialog"><img src="/new/media/oiia-flow.webp" srcset="/new/media/compact/oiia-flow-800.webp 800w, /new/media/compact/oiia-flow-1152.webp 1152w, /new/media/oiia-flow.webp 1320w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px" alt="Размещение декора в OiiA на телефоне и компьютере" data-alt="Placing decorations in OiiA on mobile and desktop" width="1320" height="1423" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
       </figure>
       <p data-en="I built a prototype for playtesting, documented the first version of the game and prepared a landing page and publisher pitch.">Собрал прототип для плейтестов, описал механику первой версии и подготовил лендинг с презентацией для издателей.</p>
     </section>

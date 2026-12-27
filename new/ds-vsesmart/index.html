@@ -6,6 +6,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#1a1b1d">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio.theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name=color-scheme]').content = 'only light';
+        document.querySelector('meta[name=theme-color]').content = '#f8f8f8';
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/new/portfolio.css?v=304dc1d5">
+  <link rel="preload" href="/new/fonts/sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/new/fonts/sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <title data-en="Vsesmart · Design system · Sergey Bukharev">Всёсмарт · Дизайн-система · Сергей Бухарев</title>
   <meta name="description" content="Перевёл UI-кит на токены и связал компоненты с кодом. Проектирование экранов ускорилось примерно на 35%.">
   <meta name="author" content="Сергей Бухарев">
@@ -122,14 +134,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/new/media/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Сергей Бухарев">
   <link rel="icon" href="/new/media/favicon-avatar.png" type="image/png" sizes="64x64">
-  <script src="/new/site.js?v=63f45e47"></script>
-  <link rel="preload" href="/new/fonts/sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/new/fonts/sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/new/fonts.css?v=ea81a05f">
-  <link rel="stylesheet" href="/new/style.css?v=732817ef">
-  <link rel="stylesheet" href="/new/ui.css?v=8d146d89">
-  <link rel="stylesheet" href="/new/avatars.css?v=2924e8c1">
-  <script defer src="/new/avatars.js?v=25e340d7"></script>
+  <script defer src="/new/site.js?v=a3faef74"></script>
+  <script defer src="/new/avatars.js?v=51608011"></script>
 </head>
 <body class="project">
   <main id="top" class="case" tabindex="-1">
@@ -159,21 +165,21 @@
     <section id="part-3" tabindex="-1">
       <h2 data-en="Reuse across platforms">Повторное использование</h2>
       <figure>
-        <a class="visual" href="/new/media/full/ds-states.webp" aria-haspopup="dialog"><img src="/new/media/ds-states.webp" alt="Уведомления, выбор времени, пагинация и выпадающие списки в Figma" data-alt="Notifications, time picker, pagination and dropdowns in Figma" width="1320" height="932" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
+        <a class="visual" href="/new/media/full/ds-states.webp" aria-haspopup="dialog"><img src="/new/media/ds-states.webp" srcset="/new/media/compact/ds-states-800.webp 800w, /new/media/ds-states.webp 1320w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px" alt="Уведомления, выбор времени, пагинация и выпадающие списки в Figma" data-alt="Notifications, time picker, pagination and dropdowns in Figma" width="1320" height="932" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
       </figure>
       <p data-en="I created component variants for different flows, documented when to use them and set up regular reviews with the team.">Собрал варианты компонентов для разных сценариев и описал правила их использования. Настроил регулярную проверку изменений с командой.</p>
     </section>
     <section id="part-4" tabindex="-1">
       <h2 data-en="In the store">В продукте</h2>
       <figure>
-        <a class="visual" href="/new/media/full/ds-catalog.webp" aria-haspopup="dialog"><img src="/new/media/ds-catalog.webp" alt="Карточка умной колонки с характеристиками, ценой и кнопкой покупки" data-alt="A smart speaker product page with specifications, price and a buy button" width="1320" height="688" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
+        <a class="visual" href="/new/media/full/ds-catalog.webp" aria-haspopup="dialog"><img src="/new/media/ds-catalog.webp" srcset="/new/media/compact/ds-catalog-800.webp 800w, /new/media/ds-catalog.webp 1320w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px" alt="Карточка умной колонки с характеристиками, ценой и кнопкой покупки" data-alt="A smart speaker product page with specifications, price and a buy button" width="1320" height="688" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
       </figure>
       <p data-en="I checked the library against the product page and mobile flows. The same elements work in the catalogue, cart and promotions.">Проверил библиотеку на карточке товара и в мобильных сценариях. Одни и те же элементы работают в витрине, корзине и промоакциях.</p>
     </section>
     <section id="part-5" tabindex="-1">
       <h2 data-en="Outcome">Результат</h2>
       <figure>
-        <a class="visual" href="/new/media/full/ds-mobile.webp" aria-haspopup="dialog"><img src="/new/media/ds-mobile.webp" alt="Четыре этапа розыгрыша приза на телефоне" data-alt="Four stages of a prize draw on mobile" width="1320" height="888" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
+        <a class="visual" href="/new/media/full/ds-mobile.webp" aria-haspopup="dialog"><img src="/new/media/ds-mobile.webp" srcset="/new/media/compact/ds-mobile-800.webp 800w, /new/media/ds-mobile.webp 1320w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px" alt="Четыре этапа розыгрыша приза на телефоне" data-alt="Four stages of a prize draw on mobile" width="1320" height="888" loading="lazy" decoding="async"><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a>
       </figure>
       <p data-en="The team used existing components for over 80% of new interfaces. Design took about 35% less time and UI inconsistencies in releases fell by about 30%.">Больше 80% новых интерфейсов команда собирала из готовых компонентов. На дизайн уходило примерно на 35% меньше времени, а расхождений в релизах стало на 30% меньше.</p>
     </section>

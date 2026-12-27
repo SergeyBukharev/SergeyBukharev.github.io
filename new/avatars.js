@@ -145,7 +145,8 @@
     ['no', 'Hei!', '●', 'Чёрный человечек из линий', 'A black stick figure'] // 133
   ];
 
-  const conserveData = () => navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType);
+  const conserveData = () => navigator.connection?.saveData || /[23]g/.test(navigator.connection?.effectiveType)
+    || navigator.connection?.downlink < 2;
   const sounds = [1, 2, 3].map(n => {
     const audio = new Audio();
     audio.preload = 'none';

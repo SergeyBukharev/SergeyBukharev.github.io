@@ -774,7 +774,8 @@
     const prepared = new Set();
     function prepare(link) {
       const { connection } = navigator;
-      if (!navigator.onLine || connection?.saveData || /2g/.test(connection?.effectiveType) ||
+      if (!navigator.onLine || connection?.saveData || /[23]g/.test(connection?.effectiveType) ||
+          connection?.rtt >= 300 || connection?.downlink < 2 ||
           document.hidden || prepared.has(link.href) || link.origin !== location.origin) return;
       prepared.add(link.href);
       if (sw?.controller) {
@@ -793,7 +794,9 @@
         if (event.pointerType === 'mouse') hover = setTimeout(() => prepare(link), 120);
       });
       link.addEventListener('pointerleave', () => clearTimeout(hover));
-      link.addEventListener('focus', () => prepare(link));
+      link.addEventListener('focus', () => {
+        if (link.matches(':focus-visible')) prepare(link);
+      });
       link.addEventListener('pointerdown', event => {
         if (event.pointerType === 'touch') hover = setTimeout(() => prepare(link), 90);
       }, { passive: true });

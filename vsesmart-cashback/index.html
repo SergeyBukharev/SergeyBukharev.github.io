@@ -6,6 +6,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#1a1b1d">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio.theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name=color-scheme]').content = 'only light';
+        document.querySelector('meta[name=theme-color]').content = '#f8f8f8';
+      }
+    } catch {}
+  </script>
+  <link rel="preload" href="/new/fonts/sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/new/fonts/sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <title data-en="Vsesmart · Improving the cart and checkout · Sergey Bukharev">Всёсмарт · UX-улучшения корзины и чекаута · Сергей Бухарев</title>
   <meta name="description" content="Как мы исследовали корзину и оформление заказа во Всёсмарт, проверили гипотезу о прогрессивной скидке и снизили отток покупателей на 16%.">
   <meta name="author" content="Сергей Бухарев">
@@ -135,15 +146,13 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/new/media/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Сергей Бухарев">
   <link rel="icon" href="/new/media/favicon-avatar.png" type="image/png" sizes="64x64">
-  <script src="/new/site.js?v=63f45e47"></script>
-  <link rel="preload" href="/new/fonts/sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/new/fonts/sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/new/fonts.css?v=ea81a05f">
   <link rel="stylesheet" href="/new/style.css?v=732817ef">
   <link rel="stylesheet" href="/new/vsesmart-cashback/case.css?v=2f7544e7">
   <link rel="stylesheet" href="/new/ui.css?v=8d146d89">
   <link rel="stylesheet" href="/new/avatars.css?v=2924e8c1">
-  <script defer src="/new/avatars.js?v=25e340d7"></script>
+  <script defer src="/new/site.js?v=a3faef74"></script>
+  <script defer src="/new/avatars.js?v=51608011"></script>
   <script defer src="/new/vsesmart-cashback/case.js?v=ff1b4d10"></script>
 </head>
 <body class="project">
@@ -156,14 +165,14 @@
     <header>
       <h1 data-en="Vsesmart · Improving the cart and checkout">Всёсмарт · UX-улучшения корзины и чекаута</h1>
       <figure>
-        <a class="visual" href="/new/media/vs-store.webp" aria-haspopup="dialog"><img src="/new/media/vs-store.webp" alt="Главная страница «Всёсмарт» с акцией 11.11 на смартфоне" data-alt="The Vsesmart homepage featuring the 11.11 sale on a phone" width="1400" height="1398" fetchpriority="high" decoding="async"></a>
+        <a class="visual" href="/new/media/vs-store.webp" aria-haspopup="dialog"><img src="/new/media/vs-store.webp" srcset="/new/media/compact/vs-store-800.webp 800w, /new/media/compact/vs-store-1152.webp 1152w, /new/media/vs-store.webp 1400w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px" alt="Главная страница «Всёсмарт» с акцией 11.11 на смартфоне" data-alt="The Vsesmart homepage featuring the 11.11 sale on a phone" width="1400" height="1398" fetchpriority="high" decoding="async"></a>
       </figure>
     </header>
     <section id="context" tabindex="-1">
       <h2 data-en="Context">Контекст</h2>
       <p data-en="Vsesmart sells appliances and smart devices and helps customers install and set them up.">Всёсмарт продаёт бытовую технику и умные устройства, помогает установить их и настроить умный дом.</p>
       <figure>
-        <a class="visual" href="/new/media/vs-basket.webp" aria-haspopup="dialog"><img src="/new/media/vs-basket.webp" alt="Корзина Всёсмарт на смартфоне" data-alt="Vsesmart mobile shopping cart" width="1024" height="1024" loading="lazy" decoding="async"></a>
+        <a class="visual" href="/new/media/vs-basket.webp" aria-haspopup="dialog"><img src="/new/media/vs-basket.webp" srcset="/new/media/compact/vs-basket-800.webp 800w, /new/media/vs-basket.webp 1024w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px" alt="Корзина Всёсмарт на смартфоне" data-alt="Vsesmart mobile shopping cart" width="1024" height="1024" loading="lazy" decoding="async"></a>
         <figcaption data-en="Website and in-app WebView on iOS and Android">Сайт и WebView в приложениях для iOS и Android</figcaption>
       </figure>
       <p data-en="Customers shop for their homes and businesses. They can add installation or choose accessories when ordering a device.">Покупатели выбирают технику для дома и бизнеса. Вместе с устройством они могут заказать установку или подобрать аксессуары.</p>
@@ -177,7 +186,7 @@
       <h2 data-en="Goals">Задачи</h2>
       <p data-en="Our first-quarter goal was to improve checkout conversion. I needed to find where shoppers dropped off and what stopped them from continuing.">В первом квартале команда хотела повысить конверсию в оформление заказа. Мне нужно было найти, где покупатели останавливаются и что мешает им продолжить.</p>
       <figure>
-        <a class="visual" href="/new/media/vs-old-basket.webp" aria-haspopup="dialog"><img src="/new/media/vs-old-basket.webp" alt="Исходная корзина «Всёсмарт» с товарами и кнопкой оформления заказа" data-alt="The original Vsesmart cart with products and a checkout button" width="1024" height="1024" loading="lazy" decoding="async"></a>
+        <a class="visual" href="/new/media/vs-old-basket.webp" aria-haspopup="dialog"><img src="/new/media/vs-old-basket.webp" srcset="/new/media/compact/vs-old-basket-800.webp 800w, /new/media/vs-old-basket.webp 1024w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px" alt="Исходная корзина «Всёсмарт» с товарами и кнопкой оформления заказа" data-alt="The original Vsesmart cart with products and a checkout button" width="1024" height="1024" loading="lazy" decoding="async"></a>
         <figcaption data-en="The original cart">Старая версия корзины</figcaption>
       </figure>
     </section>
@@ -229,7 +238,7 @@
           <article aria-hidden="true" inert>
             <h3 data-en="Keep the cart and favourites together">Корзина и избранное должны быть рядом</h3>
             <figure class="phone favourite">
-              <a class="visual" href="/new/media/vs-basket.webp" aria-haspopup="dialog"><img src="/new/media/vs-basket.webp" alt="Кнопка добавления в избранное в строке товара" data-alt="The favourite button on a cart item" width="1024" height="1024" loading="lazy" decoding="async"></a>
+              <a class="visual" href="/new/media/vs-basket.webp" aria-haspopup="dialog"><img src="/new/media/vs-basket.webp" srcset="/new/media/compact/vs-basket-800.webp 800w, /new/media/vs-basket.webp 1024w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px" alt="Кнопка добавления в избранное в строке товара" data-alt="The favourite button on a cart item" width="1024" height="1024" loading="lazy" decoding="async"></a>
             </figure>
             <details>
               <summary><span data-en="Details">Подробнее</span><span data-en="Close">Свернуть</span></summary>
@@ -255,7 +264,7 @@
     </section>
     <section id="results" tabindex="-1">
       <figure>
-        <a class="visual" href="/new/media/vs-basket.webp" aria-haspopup="dialog"><img src="/new/media/vs-basket.webp" alt="Корзина с двумя товарами и итоговой суммой заказа" data-alt="Shopping cart showing two items and the order total" width="1024" height="1024" loading="lazy" decoding="async"></a>
+        <a class="visual" href="/new/media/vs-basket.webp" aria-haspopup="dialog"><img src="/new/media/vs-basket.webp" srcset="/new/media/compact/vs-basket-800.webp 800w, /new/media/vs-basket.webp 1024w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px" alt="Корзина с двумя товарами и итоговой суммой заказа" data-alt="Shopping cart showing two items and the order total" width="1024" height="1024" loading="lazy" decoding="async"></a>
       </figure>
       <h2 data-en="Results after launch">Результаты внедрения</h2>
       <ul class="stats">

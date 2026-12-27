@@ -64,8 +64,7 @@ function store(cache, request, response) {
   return cache.put(request, response.clone()).catch(() => {});
 }
 
-// Share an in-flight prefetch with a tap. Never reuse a speculative page
-// beyond 45 seconds. Subsequent visits check the server for newer HTML.
+// Share an in-flight prefetch with a tap. A cached page never waits for it.
 self.addEventListener('message', event => {
   if (event.data?.type === 'cache-parallax') {
     event.waitUntil(caches.open(cacheName).then(cache => saveMedia(cache, parallax)));
@@ -78,6 +77,8 @@ self.addEventListener('message', event => {
   if (Date.now() - warm.get(key)?.time < 45000) return;
   const task = (async () => {
     const cache = await caches.open(cacheName);
+    const cached = await cache.match(key);
+    if (cached && Date.now() - Date.parse(cached.headers.get('Date')) < 300000) return;
     const response = await fetch(key, { priority: 'low', cache: 'no-cache' });
     if (response.ok && response.headers.get('Content-Type')?.includes('text/html')) {
       await store(cache, key, response);
@@ -91,32 +92,28 @@ async function serve(event, page) {
   const request = event.request;
   let cache;
   try { cache = await caches.open(cacheName); } catch { return fetch(request); }
-  const key = page ? new URL(request.url).pathname : request;
-  // A release already installs the portfolio home. Do not block Back on
-  // either a speculative request or the network. Explicit reloads stay fresh.
-  const homePage = (key === '/' || key === '/new/') && !new URL(request.url).search;
-  if (homePage &&
-      request.cache !== 'reload' && request.cache !== 'no-cache') {
-    const home = await cache.match(key);
-    if (home) {
-      const date = Date.parse(home.headers.get('Date'));
-      if (!date || Date.now() - date > 300000) {
-        event.waitUntil(fetch(request, { cache: 'no-cache' })
-          .then(response => store(cache, key, response)).catch(() => {}));
-      }
-      return home;
-    }
-  }
-  const prepared = warm.get(request.url);
-  if (page && prepared && !homePage) {
-    warm.delete(request.url);
-    if (Date.now() - prepared.time < 45000) {
-      await prepared.task;
-      const response = await cache.match(request);
-      if (response) return response;
-    }
-  }
+  const url = new URL(request.url);
+  const key = page ? url.pathname : request;
   const cached = await cache.match(key);
+  const prepared = warm.get(request.url);
+  if (prepared) warm.delete(request.url);
+  const reuse = page && !url.search && request.cache !== 'reload' && request.cache !== 'no-cache';
+  const recent = prepared && Date.now() - prepared.time < 45000;
+  // HTML is scoped to the current build. Explicit reloads still reach the network.
+  if (reuse && cached) {
+    const date = Date.parse(cached.headers.get('Date'));
+    if (!recent && (!date || Date.now() - date > 300000)) {
+      event.waitUntil(fetch(request, { cache: 'no-cache' })
+        .then(response => store(cache, key, response)).catch(() => {}));
+    }
+    return cached;
+  }
+  if (reuse && recent) {
+    // A speculative low-priority response can stall on a congested route.
+    await Promise.race([prepared.task, new Promise(resolve => setTimeout(resolve, 350))]);
+    const response = await cache.match(key);
+    if (response) return response;
+  }
   if (!page && cached) {
     const age = Date.now() - Date.parse(cached.headers.get('Date'));
     if (age > 86400000) {
@@ -125,15 +122,18 @@ async function serve(event, page) {
     }
     return cached;
   }
+  // A high-DPI screen can still show the smaller offline variant on a failed fetch.
+  const smaller = offline.smaller?.[url.pathname];
+  const recover = async () => cached || (smaller && await cache.match(smaller)) || await fallback(key);
   try {
     const options = page ? { cache: 'no-cache' } : {};
     if (page && cached && AbortSignal.timeout) options.signal = AbortSignal.timeout(4000);
     const response = await fetch(request, options);
-    if (response.status >= 500) return cached || await fallback(key) || response;
+    if (response.status >= 500) return await recover() || response;
     event.waitUntil(store(cache, key, response));
     return response;
   } catch (error) {
-    const saved = cached || await fallback(key);
+    const saved = await recover();
     if (saved) return saved;
     throw error;
   }
