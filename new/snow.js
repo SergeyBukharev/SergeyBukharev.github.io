@@ -11,7 +11,12 @@ function position(ball, x, y) {
 // The overlay stays fixed for pointer capture. Free flight uses page coordinates
 // so a ball can leave the viewport and still be caught further down the page.
 function createSky() {
-  const layer = document.querySelector('.winter');
+  const overlay = document.createElement('div');
+  overlay.className = 'snow-flight';
+  overlay.setAttribute('aria-hidden', 'true');
+  document.body.append(overlay);
+  // An already open tab may still have the previous inline stylesheet.
+  const layer = overlay.clientHeight ? overlay : document.querySelector('.winter');
   const flying = new Set();
   let frame = 0;
   const scale = () => layer.getBoundingClientRect().width / layer.clientWidth || 1;
@@ -40,7 +45,14 @@ function createSky() {
       const dt = clamp((now - b.last) / 1000, 0, .04);
       b.last = now;
       const r = b.r * k;
-      b.x += b.vx * dt;
+      if (b.rollTo != null) {
+        // Continue from the rendered position and round the lip of the cover.
+        // Mouse event velocity would fling the snow across the whole window.
+        const target = clamp(b.rollTo, r, bounds.width - r);
+        b.x += (target - b.x) * (1 - Math.exp(-11 * dt));
+      } else {
+        b.x += b.vx * dt;
+      }
       const vy = Math.min(terminal, b.vy + b.gravity * dt);
       b.pageY += (b.vy + vy) * .5 * dt;
       b.vy = vy;
@@ -63,11 +75,12 @@ function createSky() {
     if (flying.size) frame = requestAnimationFrame(tick);
   }
 
-  function launch(b, vx, vy, catchBall) {
+  function launch(b, vx, vy, catchBall, rollTo = null) {
     b.pageY = b.y + window.scrollY;
+    b.rollTo = rollTo;
     b.vx = motion.matches ? 0 : clamp(vx, -1550, 1550);
     b.vy = motion.matches ? 0 : clamp(vy, -1350, 1050);
-    b.gravity = clamp(layer.getBoundingClientRect().height * 1.55, 900, 1900);
+    b.gravity = rollTo == null ? clamp(layer.getBoundingClientRect().height * 1.55, 900, 1900) : 350 * scale();
     b.last = performance.now();
     b.el.onpointerdown = e => {
       if (catchBall(e, b)) {
@@ -100,7 +113,8 @@ function createSky() {
 
   return { lift, place, launch, scatter, destroy() {
     cancelAnimationFrame(frame);
-    for (const b of flying) b.el.remove();
+    if (layer !== overlay) for (const b of flying) b.el.remove();
+    overlay.remove();
     flying.clear();
   } };
 }
@@ -124,7 +138,7 @@ function makeDrift(cover, seed, sky, land) {
   const profile = new Float32Array(steps + 1);
   const start = performance.now();
   let width, scale, visible = false, last = 0, frame, timer;
-  let pointer = null, ball, grab, refill = start, debt = 0;
+  let pointer = null, ball, grab, refill = start, debt = 0, lastScatter;
   const depth = i => profile[i] * (1 - removed[i]);
   const at = x => clamp(Math.round(x / width * steps), 0, steps);
 
@@ -243,16 +257,20 @@ function makeDrift(cover, seed, sky, land) {
     const mobile = e.pointerType !== 'mouse';
     const now = performance.now();
     // Let the cursor approach the ball from above without pushing it away.
-    if (!grab && ball && e.target === ball.el && (!pointer || e.clientY < rect.bottom - (small ? 10 : 22))) {
+    if (!grab && ball && e.target === ball.el && (!pointer || e.clientY < rect.top)) {
       pointer = null;
       return;
     }
     const previous = pointer && now - pointer.time < 250 ? pointer.x : x;
     const dx = x - previous;
-    const speed = dx / Math.max(8, now - (pointer?.time ?? now)) * 1000;
-    pointer = { x, time: now, speed };
+    pointer = { x, y: e.clientY, time: now };
     const mass = sweep(previous, x, small ? 9 : mobile ? 29 : 23);
-    if (mass > 0) sky.scatter(rect, x, small ? 7 : 29, rect.width / width, Math.sign(dx));
+    // Emit by distance, so a high-frequency mouse cannot use up the
+    // entire particle budget in the first few centimetres of a sweep.
+    if (mass > 0 && (!dx || lastScatter == null || Math.abs(x - lastScatter) >= (small ? 12 : 32))) {
+      sky.scatter(rect, x, small ? 7 : 29, rect.width / width, Math.sign(dx));
+      lastScatter = x;
+    }
     if (!ball && mass > 0) {
       const el = document.createElement('span');
       el.className = 'snowball';
@@ -302,12 +320,19 @@ function makeDrift(cover, seed, sky, land) {
   }
 
   function move(e) {
-    if (!grab) return brush(e);
+    if (!grab) {
+      // The ball protrudes beyond the band, so pointerleave may be delayed.
+      if (pointer && ball && e.isPrimary && e.pointerType === 'mouse' && crossEdge(e)) return;
+      return brush(e);
+    }
     if (grab.id !== e.pointerId) return;
     sample(e);
     if (!grab.ball) {
       const dx = e.clientX - grab.x, dy = e.clientY - grab.y;
-      if (!grab.direct && Math.abs(dy) < 20) return brush(e);
+      if (!grab.direct && Math.abs(dy) < 20) {
+        const rect = band.getBoundingClientRect();
+        if (e.clientX > rect.left && e.clientX < rect.right) return brush(e);
+      }
       if (Math.hypot(dx, dy) < 3) return;
       sky.lift(ball);
       hold(ball);
@@ -328,7 +353,7 @@ function makeDrift(cover, seed, sky, land) {
 
   function release(e) {
     if (!grab || (e.pointerId != null && grab.id !== e.pointerId)) return;
-    const { ball: b, samples } = grab;
+    const { ball: b, samples, y: startY } = grab;
     const cancelled = e.type !== 'pointerup';
     if (!cancelled) sample(e);
     grab = pointer = null;
@@ -337,8 +362,12 @@ function makeDrift(cover, seed, sky, land) {
     const first = samples[0], last = samples[samples.length - 1];
     const factor = 1000 / clamp(last.t - first.t, 16, 160);
     const vx = (last.x - first.x) * factor, vy = (last.y - first.y) * factor;
-    if (cancelled) receive(b, b.target);
-    else if (Math.hypot(vx, vy) > 300 || !land(b)) sky.launch(b, vx, vy, down);
+    if (cancelled) return receive(b, b.target);
+    const rect = band.getBoundingClientRect();
+    const side = e.clientX <= rect.left ? -1 : e.clientX >= rect.right ? 1 : 0;
+    if (side && Math.abs(e.clientY - startY) < 20 && startY >= rect.top && startY <= rect.bottom) {
+      rollOff(b, rect, side);
+    } else if (Math.hypot(vx, vy) > 300 || !land(b)) sky.launch(b, vx, vy, down);
   }
 
   function tryLand(b) {
@@ -352,19 +381,39 @@ function makeDrift(cover, seed, sky, land) {
     return true;
   }
 
-  function leave(e) {
-    if (grab || !pointer) return;
-    const { speed, x, time } = pointer;
-    pointer = null;
-    if (!ball || !speed || motion.matches || e.pointerType !== 'mouse' || performance.now() - time > 160) return;
+  function rollOff(b, rect, side) {
+    const k = rect.width / width;
+    const edge = side < 0 ? rect.left : rect.right;
+    const overhang = (b.r + 12) * k;
+    const target = side < 0 ? Math.min(b.x, edge - overhang) : Math.max(b.x, edge + overhang);
+    sky.launch(b, 0, -28 * k, down, target);
+  }
+
+  function crossEdge(e) {
     const rect = band.getBoundingClientRect();
-    const edge = speed < 0 ? 0 : width;
-    if (Math.abs(edge - x) > 24 || (e.clientX > rect.left && e.clientX < rect.right)) return;
-    ball.x = edge;
-    rest();
+    const side = e.clientX <= rect.left ? -1 : e.clientX >= rect.right ? 1 : 0;
+    if (!side || !rect.width || !width) return false;
+    // Intersect the pointer segment with the side instead of requiring a
+    // particular speed or a mouse event in the last few pixels of the card.
+    const edge = side < 0 ? 0 : width;
+    const distance = Math.abs(edge - pointer.x) * rect.width / width;
+    const beyond = Math.abs(e.clientX - (side < 0 ? rect.left : rect.right));
+    const y = distance ? pointer.y + (e.clientY - pointer.y) * distance / (distance + beyond) : pointer.y;
+    if (y < rect.top || y > rect.bottom) return false;
+    grow(ball, sweep(pointer.x, edge, small ? 9 : 23));
+    sky.scatter(rect, edge, small ? 7 : 29, rect.width / width, side);
     sky.lift(ball);
-    sky.launch(ball, speed, 0, down);
+    rollOff(ball, rect, side);
     ball = null;
+    pointer = null;
+    wake();
+    return true;
+  }
+
+  function leave(e) {
+    if (grab || !pointer || !e.isPrimary) return;
+    if (ball && e.pointerType === 'mouse') crossEdge(e);
+    pointer = null;
   }
 
   function tick(now) {

@@ -103,13 +103,17 @@ async function serve(event, page) {
   // give a fast network a chance to replace an old offline snapshot.
   if (reuse && cached) {
     const date = Date.parse(cached.headers.get('Date'));
-    if (!recent && (!date || Date.now() - date > 300000)) {
+    const direct = !request.referrer.startsWith(self.location.origin + '/');
+    // A just-cached home page can still reference the previous release's modules.
+    // Allow a fast refresh on direct entry only. Back navigation stays instant.
+    const directHome = direct && (url.pathname === '/' || url.pathname === '/new/');
+    if (directHome || (!recent && (!date || Date.now() - date > 300000))) {
       const refresh = fetch(request, { cache: 'no-cache' }).then(response =>
         response.status === 200 && !response.redirected &&
           response.headers.get('Content-Type')?.includes('text/html') ? response : null
       ).catch(() => null);
       event.waitUntil(refresh.then(response => response && store(cache, key, response)));
-      if (!request.referrer.startsWith(self.location.origin + '/')) {
+      if (direct) {
         return await Promise.race([refresh, new Promise(resolve => setTimeout(resolve, 350))]) || cached;
       }
     }

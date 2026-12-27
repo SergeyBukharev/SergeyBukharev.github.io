@@ -4,6 +4,34 @@ const assert = require('node:assert/strict');
 const { chromium, webkit } = require('playwright');
 const root = path.resolve(__dirname, '..');
 
+// Hovering a snowball off a ledge is different from grabbing and throwing it.
+async function sweepEdge(page, cover, side, gap, pause, overshoot = 56) {
+  const { x, y, width } = await cover.boundingBox();
+  const edge = side > 0 ? x + width : x;
+  const row = y - 5;
+  await page.mouse.move(edge - side * 245, row);
+  await page.mouse.move(edge - side * gap, row, { steps: 11 });
+  if (pause) await page.waitForTimeout(pause);
+  await cover.evaluate(el => { window.edgeBall = el.querySelector('.snowball'); });
+  await page.mouse.move(edge + side * overshoot, row);
+  // Offscreen WebKit can take over 100ms per frame. Sample the actual drop.
+  await page.waitForFunction(y => {
+    const ball = window.edgeBall;
+    return ball?.isConnected && ball.getBoundingClientRect().top > y;
+  }, y, { timeout: 4000 });
+  const pos = await page.evaluate(() => {
+    const ball = window.edgeBall;
+    if (!ball?.isConnected) return null;
+    const r = ball.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    return { x, y, hit: document.elementFromPoint(x, y) === ball, flying: !ball.closest('.snow-drift') };
+  });
+  assert(pos?.flying, 'A sweep must still drop the snowball after a pause or a sparse pointer event');
+  assert(pos.hit && pos.y > row, 'The falling ball must be visible and catchable below the ledge');
+  assert(Math.abs(pos.x - edge) < 100, 'A nudge must not fling the ball sideways');
+  await page.mouse.move(edge + side * 100, row - 60);
+}
+
 async function run(engine) {
   const browser = await engine.launch();
   try {
@@ -52,7 +80,7 @@ async function run(engine) {
     // Park outside the column so scrolling does not hover and prefetch links.
     await page.mouse.move(30, 80);
     const flight = await page.evaluate(async () => {
-      const el = document.querySelector('.winter .snowball');
+      const el = document.querySelector('.snow-flight .snowball');
       const start = scrollY, end = document.scrollingElement.scrollHeight;
       const samples = [];
       let offscreen = false, followed = false, maxHeight = end;
@@ -96,7 +124,7 @@ async function run(engine) {
     await page.mouse.up();
     // Press again immediately while the falling ball is still under the cursor.
     await page.mouse.down();
-    const falling = page.locator('.winter .snowball');
+    const falling = page.locator('.snow-flight .snowball');
     await falling.waitFor({ timeout: 1000 });
     await page.mouse.move(x + 225, 120);
     await page.waitForTimeout(450);
@@ -108,6 +136,10 @@ async function run(engine) {
     await ball.waitFor();
     assert.equal(await falling.count(), 0);
     assert.equal(page.url(), home);
+    await sweepEdge(page, cover, -1, 50, 0);
+    await sweepEdge(page, cover, 1, 4, 260);
+    await sweepEdge(page, cover, -1, 3, 0);
+    await sweepEdge(page, cover, 1, 8, 0, 0); // The last event lands exactly on the edge.
     await page.keyboard.press('Control+ArrowRight');
     await page.waitForSelector('body:not(.snowing)');
     assert.equal(await page.locator('.snowball, .snow-powder').count(), 0);

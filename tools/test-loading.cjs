@@ -46,12 +46,15 @@ async function test() {
     await page.waitForFunction(() => navigator.serviceWorker.controller);
     // Simulate a previous visit followed by a new deploy and a direct visit
     // (for example after the github.io redirect). A fast server should win.
-    const ageHome = () => page.evaluate(async () => {
+    const ageHome = (age = 600000) => page.evaluate(async age => {
       const cache = await caches.open((await caches.keys()).find(k => k.startsWith('sb-portfolio-')));
       await cache.put('/', new Response('<h1>Outdated</h1>', { headers: {
-        'Content-Type': 'text/html', Date: new Date(Date.now() - 600000).toUTCString()
+        'Content-Type': 'text/html', Date: new Date(Date.now() - age).toUTCString()
       } }));
-    });
+    }, age);
+    await ageHome(1000);
+    await page.goto(home);
+    assert.notEqual(await page.locator('h1').textContent(), 'Outdated', 'Direct entry kept the previous snow module');
     await ageHome();
     await page.goto(home);
     assert.notEqual(await page.locator('h1').textContent(), 'Outdated', 'Direct visit served outdated HTML');
