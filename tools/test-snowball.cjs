@@ -1,0 +1,106 @@
+// Use real pointer events to exercise the snow resting on a link and flying over the page.
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { chromium, webkit } = require('playwright');
+const root = path.resolve(__dirname, '..');
+
+async function run(engine) {
+  const browser = await engine.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 860 }, serviceWorkers: 'block' });
+    page.setDefaultTimeout(8000);
+    const home = 'https://buharev.site/';
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.route('**/*', route => {
+      const url = new URL(route.request().url());
+      const file = path.resolve(root, '.' + url.pathname.replace(/\/$/, '/index.html'));
+      if (!url.href.startsWith(home) || !file.startsWith(root + path.sep)) return route.abort();
+      return route.fulfill({ path: file });
+    });
+    await page.goto(home);
+    await page.locator('#avatar').click();
+    const cover = page.locator('.featured .visual').first();
+    const ball = cover.locator('.snowball');
+    await cover.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().top - 315, behavior: 'instant' }));
+    await cover.locator('.snow-drift').waitFor();
+    const { x, y } = await cover.boundingBox();
+    await page.mouse.move(x + 70, y - 6);
+    await page.mouse.move(x + 155, y - 6, { steps: 7 });
+    await page.waitForTimeout(350);
+    assert.equal(await ball.count(), 1, 'The snow needs a persistent, grabbable surface');
+    const small = await ball.boundingBox();
+    await page.mouse.move(x + 155, y - 94);
+    await page.mouse.move(x + 302, y - 94);
+    await page.mouse.move(x + 302, y - 6);
+    await page.mouse.move(x + 446, y - 6, { steps: 9 });
+    await page.mouse.move(x + 446, y - 94);
+    await page.waitForTimeout(450);
+    const large = await ball.boundingBox();
+    assert(large.width > small.width + 4, 'Separated sweeps should combine their snow');
+    await page.waitForTimeout(4900);
+    assert.equal((await ball.boundingBox()).width, large.width, 'Idle snow must not melt');
+    const cx = large.x + large.width / 2, cy = large.y + large.height / 2;
+    await page.mouse.move(cx, cy);
+    await page.mouse.down();
+    await page.mouse.move(cx - 80, cy - 85, { steps: 6 });
+    await page.waitForTimeout(120);
+    const carried = await page.locator('.snowball').boundingBox();
+    assert(Math.abs(carried.x - large.x + 80) < 4 && Math.abs(carried.y - large.y + 85) < 4);
+    await page.mouse.move(cx + 35, cy - 140, { steps: 4 });
+    await page.mouse.up();
+    const flight = await page.evaluate(async () => {
+      const el = document.querySelector('.snowball');
+      const samples = [];
+      while (el?.isConnected && samples.length < 360) {
+        const { x, y, width } = el.getBoundingClientRect();
+        samples.push({ x, y, width });
+        await new Promise(requestAnimationFrame);
+      }
+      return {
+        ended: !el?.isConnected, frames: samples.length,
+        right: Math.max(...samples.map(p => p.x)),
+        bottom: Math.max(...samples.map(p => p.y + p.width))
+      };
+    });
+    assert(flight.frames > 4 && flight.ended);
+    assert(flight.right > large.x + 60, 'Flick velocity should continue after release');
+    assert(flight.bottom >= 860, 'The ball disappeared before reaching the bottom of the screen');
+    assert.equal(page.url(), home);
+    await page.mouse.move(x + 525, y - 6);
+    await ball.waitFor();
+    // A slow release in open air should fall. Catch it again before it leaves.
+    const pick = async el => {
+      const box = await el.boundingBox();
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.down();
+    };
+    await pick(ball);
+    await page.mouse.move(x + 326, y - 52, { steps: 5 });
+    await page.waitForTimeout(180);
+    await page.mouse.up();
+    // Press again immediately while the falling ball is still under the cursor.
+    await page.mouse.down();
+    const falling = page.locator('.winter .snowball');
+    await falling.waitFor({ timeout: 1000 });
+    await page.mouse.move(x + 225, 120);
+    await page.waitForTimeout(450);
+    const caught = await falling.boundingBox();
+    assert(caught && Math.abs(caught.y + caught.height / 2 - 120) < 24, 'Re-grab mid-flight');
+    await page.mouse.move(x + 240, y - 10);
+    await page.waitForTimeout(160);
+    await page.mouse.up();
+    await ball.waitFor();
+    assert.equal(await falling.count(), 0);
+    assert.equal(page.url(), home);
+    await page.keyboard.press('Control+ArrowRight');
+    await page.waitForSelector('body:not(.snowing)');
+    assert.equal(await page.locator('.snowball').count(), 0);
+    assert.deepEqual(errors, []);
+    console.log(engine.name(), { small: small.width, large: large.width, flight });
+  } finally {
+    await browser.close();
+  }
+}
+(async () => { for (const engine of [chromium, webkit]) await run(engine); })()
+  .catch(e => { console.error(e); process.exitCode = 1; });

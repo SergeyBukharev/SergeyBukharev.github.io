@@ -4,7 +4,85 @@ const pad = 60, baseline = 64, height = 156;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const light = () => document.documentElement.dataset.theme === 'light';
 
-function makeDrift(cover, seed) {
+function position(ball, x, y) {
+  ball.el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%)';
+}
+
+// Once picked up, balls belong to the viewport, not to a card's clipped canvas.
+// A single animation loop handles all throws, even if the source card scrolls away.
+function createSky() {
+  const layer = document.querySelector('.winter');
+  const flying = new Set();
+  let frame = 0;
+  const scale = () => layer.getBoundingClientRect().width / layer.clientWidth || 1;
+
+  function lift(b) {
+    const rect = b.el.getBoundingClientRect();
+    b.x = rect.left + rect.width / 2;
+    b.y = rect.top + rect.height / 2;
+    layer.append(b.el);
+    place(b);
+  }
+
+  function place(b) {
+    const k = scale();
+    position(b, b.x / k, b.y / k);
+  }
+
+  function tick(now) {
+    frame = 0;
+    const bounds = layer.getBoundingClientRect();
+    const k = bounds.width / layer.clientWidth || 1;
+    for (const b of flying) {
+      const dt = clamp((now - b.last) / 1000, 0, .04);
+      b.last = now;
+      const r = b.r * k;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt + .5 * b.gravity * dt * dt;
+      b.vy += b.gravity * dt;
+      // Contain high-speed flicks at the sides and ceiling. The floor is open.
+      if (b.x < r || b.x > bounds.width - r) {
+        b.x = clamp(b.x, r, bounds.width - r);
+        b.vx *= -.55;
+      }
+      if (b.y < r) {
+        b.y = r;
+        b.vy = Math.abs(b.vy) * .35;
+      }
+      if (b.y - r > bounds.height) {
+        flying.delete(b);
+        b.el.remove();
+      } else {
+        position(b, b.x / k, b.y / k);
+      }
+    }
+    if (flying.size) frame = requestAnimationFrame(tick);
+  }
+
+  function launch(b, vx, vy, catchBall) {
+    b.vx = motion.matches ? 0 : clamp(vx, -1550, 1550);
+    b.vy = motion.matches ? 0 : clamp(vy, -1350, 1050);
+    b.gravity = clamp(layer.getBoundingClientRect().height * 1.55, 900, 1900);
+    b.last = performance.now();
+    b.el.onpointerdown = e => {
+      if (catchBall(e, b)) {
+        flying.delete(b);
+        b.el.onpointerdown = null;
+      }
+    };
+    flying.add(b);
+    if (!frame) frame = requestAnimationFrame(tick);
+  }
+
+  return { lift, place, launch, destroy() {
+    cancelAnimationFrame(frame);
+    for (const b of flying) b.el.remove();
+    flying.clear();
+  } };
+}
+
+
+function makeDrift(cover, seed, sky, land) {
   const small = cover.classList.contains('cover');
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
@@ -22,15 +100,16 @@ function makeDrift(cover, seed) {
   const profile = new Float32Array(steps + 1);
   const start = performance.now();
   let width, scale, visible = false, last = 0, frame, timer;
-  let pointer = null, ball, refill = start, debt = 0;
+  let pointer = null, ball, grab, refill = start, debt = 0;
   const powder = [];
-  const maxBall = () => small ? 7 : Math.min(21, width * .048);
   const depth = i => profile[i] * (1 - removed[i]);
   const at = x => clamp(Math.round(x / width * steps), 0, steps);
 
   function size() {
-    width = band.offsetWidth;
-    if (!width) return;
+    const before = width;
+    const next = band.offsetWidth;
+    if (!next) return;
+    width = next;
     scale = Math.min(devicePixelRatio || 1, 2);
     canvas.width = Math.round((width + 2 * pad) * scale);
     canvas.height = Math.round(height * scale);
@@ -42,6 +121,13 @@ function makeDrift(cover, seed) {
         .08 * Math.cos(u * 19 - seed) + .04 * Math.sin(u * 49 + seed * 7));
     }
     cover.classList.add('has-drift');
+    if (ball) {
+      if (before) {
+        ball.x *= width / before;
+        ball.target *= width / before;
+      }
+      rest();
+    }
     wake();
   }
 
@@ -78,18 +164,6 @@ function makeDrift(cover, seed) {
     ctx.lineWidth = .7;
     ctx.stroke();
 
-    if (ball) {
-      const { x, y, r } = ball;
-      const ice = ctx.createRadialGradient(x - r * .32, y - r * .45, 0, x, y, r);
-      ice.addColorStop(0, '#fff');
-      ice.addColorStop(.75, '#eff6ff');
-      ice.addColorStop(1, day ? '#b6d3ef' : '#cfdfef');
-      ctx.fillStyle = ice;
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, 2 * Math.PI);
-      ctx.fill();
-      ctx.stroke();
-    }
     ctx.fillStyle = day ? '#b6d8fb' : '#f3f9ff';
     for (const p of powder) {
       ctx.globalAlpha = clamp(p.life * 3, 0, 1);
@@ -126,30 +200,166 @@ function makeDrift(cover, seed) {
     return mass;
   }
 
+  function grow(b, mass) {
+    b.mass += mass;
+    // Volume is proportional to collected snow. Leave room above the link.
+    const r = Math.min(small ? 17 : 36, Math.cbrt((small ? 450 : 1250) + b.mass * 2.7));
+    if (b.r !== r) {
+      b.r = r;
+      b.el.style.width = b.el.style.height = 2 * r + 'px';
+    }
+  }
+
+  function rest() {
+    if (!ball || !width) return;
+    ball.x = clamp(ball.x, 0, width);
+    ball.target = clamp(ball.target, 0, width);
+    position(ball, ball.x, (small ? 12 : 34) - ball.r * (small ? .44 : .66));
+  }
+
+  // A gently placed ball merges with whatever is already on this ledge.
+  function receive(b, x) {
+    if (ball && ball !== b) {
+      grow(ball, b.mass);
+      b.el.remove();
+    } else {
+      ball = b;
+      band.append(b.el);
+      grow(b, 0);
+    }
+    ball.x = ball.target = x;
+    rest();
+  }
+
   function brush(e) {
-    if (!e.isPrimary || !width || (e.pointerType !== 'mouse' && !e.buttons && e.type !== 'pointerdown' && !pointer)) return;
+    if (!e.isPrimary || !width || (e.pointerType !== 'mouse' && !e.buttons && e.type !== 'pointerdown' && !pointer && !grab)) return;
     const rect = band.getBoundingClientRect();
     const x = clamp((e.clientX - rect.left) * width / rect.width, 0, width);
     const mobile = e.pointerType !== 'mouse';
     const now = performance.now();
+    // Let the cursor approach the ball from above without pushing it away.
+    if (!grab && ball && e.target === ball.el && (!pointer || e.clientY < rect.bottom - (small ? 10 : 22))) {
+      pointer = null;
+      return;
+    }
     const previous = pointer && now - pointer.time < 250 ? pointer.x : x;
     const dx = x - previous;
     const speed = dx / Math.max(8, now - (pointer?.time ?? now)) * 1000;
-    pointer = { x, time: now };
+    pointer = { x, time: now, speed };
     const mass = sweep(previous, x, small ? 9 : mobile ? 29 : 23);
     if (mass > 0) scatter(x, -5, Math.sign(dx), mobile ? 7 : 3);
-    if (!mobile && !motion.matches) {
-      if (!ball || ball.falling || Math.abs(ball.x - previous) > ball.r + 38) {
-        if (mass > 25) ball = { x, y: -6, r: 4, vx: 0, vy: 0 };
-      }
-      if (ball && !ball.falling && Math.abs(ball.x - previous) < ball.r + 40) {
-        ball.r = Math.min(maxBall(), Math.sqrt(ball.r ** 2 + mass * .11));
-        ball.x = x + Math.sign(dx) * ball.r * .4;
-        ball.y = -ball.r + 1;
-        ball.vx = clamp(ball.vx * .36 + speed * .64, -670, 670);
-      }
+    if (!ball && mass > 0) {
+      const el = document.createElement('span');
+      el.className = 'snowball';
+      receive({ el, mass: 0 }, x);
+    }
+    if (ball) {
+      grow(ball, mass);
+      ball.target = x;
+      if (motion.matches) ball.x = x;
+      rest();
     }
     wake();
+  }
+
+  function down(e, airborne) {
+    e.preventDefault();
+    if (!e.isPrimary || e.button !== 0 || grab) return;
+    // Capture on the band: moving the ball to the sky must not break the drag
+    // or forward a click to the case underneath.
+    if (e.isTrusted) band.setPointerCapture?.(e.pointerId);
+    const direct = !!airborne || e.target === ball?.el;
+    if (!direct) brush(e);
+    if (!airborne && !ball) return;
+    pointer = null;
+    if (!airborne) ball.target = ball.x;
+    grab = { id: e.pointerId, direct, x: e.clientX, y: e.clientY, samples: [] };
+    sample(e);
+    if (airborne) hold(airborne);
+    return true;
+  }
+
+  function hold(b) {
+    grab.ball = b;
+    grab.ox = grab.direct ? b.x - grab.x : 0;
+    grab.oy = grab.direct ? b.y - grab.y : 0;
+    band.classList.add('carrying');
+  }
+
+  function sample(e) {
+    const samples = grab.samples;
+    // Keep one movement bracketing the velocity window on slower devices.
+    // Releasing after a pause, however, is a drop with no momentum.
+    const since = e.timeStamp - 120;
+    if (e.type === 'pointerup' && samples.at(-1).t < since) samples.length = 0;
+    samples.push({ x: e.clientX, y: e.clientY, t: e.timeStamp });
+    while (samples.length > 2 && samples[1].t <= since) samples.shift();
+  }
+
+  function move(e) {
+    if (!grab) return brush(e);
+    if (grab.id !== e.pointerId) return;
+    sample(e);
+    if (!grab.ball) {
+      const dx = e.clientX - grab.x, dy = e.clientY - grab.y;
+      if (!grab.direct && Math.abs(dy) < 20) return brush(e);
+      if (Math.hypot(dx, dy) < 3) return;
+      sky.lift(ball);
+      hold(ball);
+      ball = null;
+    }
+    const b = grab.ball;
+    b.x = e.clientX + grab.ox;
+    b.y = e.clientY + grab.oy;
+    const rect = band.getBoundingClientRect();
+    if (e.clientY >= rect.top && e.clientY <= rect.bottom && rect.width) {
+      const x = clamp((e.clientX - rect.left) * width / rect.width, 0, width);
+      grow(b, sweep(pointer?.x ?? x, x, small ? 9 : 22));
+      pointer = { x, time: performance.now() };
+      wake();
+    } else pointer = null;
+    sky.place(b);
+  }
+
+  function release(e) {
+    if (!grab || (e.pointerId != null && grab.id !== e.pointerId)) return;
+    const { ball: b, samples } = grab;
+    const cancelled = e.type !== 'pointerup';
+    if (!cancelled) sample(e);
+    grab = pointer = null;
+    band.classList.remove('carrying');
+    if (!b) return;
+    const first = samples[0], last = samples[samples.length - 1];
+    const factor = 1000 / clamp(last.t - first.t, 16, 160);
+    const vx = (last.x - first.x) * factor, vy = (last.y - first.y) * factor;
+    if (cancelled) receive(b, b.target);
+    else if (Math.hypot(vx, vy) > 300 || !land(b)) sky.launch(b, vx, vy, down);
+  }
+
+  function tryLand(b) {
+    if (!visible || grab || !width) return false;
+    const rect = band.getBoundingClientRect();
+    const k = rect.width / width;
+    const ledge = rect.top + (small ? 12 : 34) * k;
+    if (!k || b.x < rect.left || b.x > rect.right ||
+        b.y < ledge - (b.r + 6) * k || b.y > rect.bottom + 4 * k) return false;
+    receive(b, (b.x - rect.left) * width / rect.width);
+    return true;
+  }
+
+  function leave(e) {
+    if (grab || !pointer) return;
+    const { speed, x, time } = pointer;
+    pointer = null;
+    if (!ball || !speed || motion.matches || e.pointerType !== 'mouse' || performance.now() - time > 160) return;
+    const rect = band.getBoundingClientRect();
+    const edge = speed < 0 ? 0 : width;
+    if (Math.abs(edge - x) > 24 || (e.clientX > rect.left && e.clientX < rect.right)) return;
+    ball.x = edge;
+    rest();
+    sky.lift(ball);
+    sky.launch(ball, speed, 0, down);
+    ball = null;
   }
 
   function tick(now) {
@@ -157,34 +367,13 @@ function makeDrift(cover, seed) {
     if (!visible || !width) return;
     const dt = clamp((now - last) / 1000, 0, .04);
     last = now;
-    if (motion.matches) {
-      ball = null;
-      powder.length = 0;
-    }
-    if (ball) {
-      const b = ball;
-      if (!b.falling && (b.x < 0 || b.x > width)) {
-        b.falling = true;
-        b.vx = (b.x < 0 ? -1 : 1) * Math.max(75, Math.abs(b.vx));
-        b.vy = 18;
-        scatter(clamp(b.x, 0, width), 0, Math.sign(b.vx), 7);
-      }
-      if (b.falling) {
-        b.x += b.vx * dt;
-        b.vy += 1160 * dt;
-        b.y += b.vy * dt;
-        if (b.y > 76 || b.x < -38 || b.x > width + 38) ball = null;
-      } else if (Math.abs(b.vx) > 3 && (!pointer || now - pointer.time > 32)) {
-        const old = b.x;
-        b.x += b.vx * dt;
-        b.vx *= Math.exp(-8 * dt);
-        b.r = Math.min(maxBall(), Math.sqrt(b.r ** 2 + sweep(old, b.x, b.r + 5) * .11));
-        b.y = -b.r + 1;
-      } else if (now > refill) {
-        b.r -= dt * 3;
-        b.y = -b.r + 1;
-        if (b.r < 1) ball = null;
-      }
+    if (motion.matches) powder.length = 0;
+    let rolling = false;
+    if (ball && ball.x !== ball.target) {
+      const gap = ball.target - ball.x;
+      rolling = !motion.matches && Math.abs(gap) > .3;
+      ball.x = rolling ? ball.x + gap * (1 - Math.exp(-24 * dt)) : ball.target;
+      rest();
     }
     for (let i = powder.length - 1; i >= 0; i--) {
       const p = powder[i];
@@ -202,8 +391,8 @@ function makeDrift(cover, seed) {
       for (let i = 0; i <= steps; i++) removed[i] = Math.max(0, removed[i] - amount);
     }
     paint(now);
-    if (powder.length || ball?.falling || Math.abs(ball?.vx) > 3) wake();
-    else if (debt || ball || (!motion.matches && now - start < 6500)) {
+    if (powder.length || rolling) wake();
+    else if (debt || (!motion.matches && now - start < 6500)) {
       timer = setTimeout(wake, now < refill && now - start > 6500 ? refill - now : 110);
     }
   }
@@ -221,22 +410,20 @@ function makeDrift(cover, seed) {
       frame = 0;
     }
   }
-  const release = () => { pointer = null; };
-  band.addEventListener('pointerdown', e => {
-    e.preventDefault();
-    // Keep a pressed sweep on the drift when it ends over the case link.
-    // Hovering without pressing still lets the mouse leave freely.
-    if (e.isPrimary && e.isTrusted) band.setPointerCapture?.(e.pointerId);
-    brush(e);
-  });
-  band.addEventListener('pointermove', brush);
-  band.addEventListener('pointerleave', release);
-  band.addEventListener('pointercancel', release);
-  band.addEventListener('pointerup', release);
+  band.addEventListener('pointerdown', down);
+  band.addEventListener('pointermove', move);
+  band.addEventListener('pointerleave', leave);
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    band.addEventListener(type, release);
+  }
+  window.addEventListener('blur', release);
   for (const type of ['dragstart', 'click', 'contextmenu', 'auxclick']) {
     band.addEventListener(type, e => e.preventDefault());
   }
-  return { show, wake, size, destroy() {
+  return { show, wake, size, tryLand, destroy() {
+    window.removeEventListener('blur', release);
+    grab?.ball?.el.remove();
+    grab = null;
     show(false);
     band.remove();
     cover.classList.remove('has-drift');
@@ -245,11 +432,16 @@ function makeDrift(cover, seed) {
 
 export function mount() {
   const drifts = new Map();
+  const sky = createSky();
+  function land(b) {
+    for (const drift of drifts.values()) if (drift.tryLand(b)) return true;
+    return false;
+  }
   const observer = window.IntersectionObserver && new IntersectionObserver(entries => {
     for (const entry of entries) drifts.get(entry.target)?.show(entry.isIntersecting);
   }, { rootMargin: '100px' });
   for (const cover of document.querySelectorAll('.featured .visual, .other .cover')) {
-    const drift = makeDrift(cover, drifts.size + 1);
+    const drift = makeDrift(cover, drifts.size + 1, sky, land);
     if (!drift) continue;
     drifts.set(cover, drift);
     if (observer) observer.observe(cover);
@@ -264,5 +456,6 @@ export function mount() {
     theme.disconnect();
     window.removeEventListener('resize', resize);
     drifts.forEach(drift => drift.destroy());
+    sky.destroy();
   };
 }

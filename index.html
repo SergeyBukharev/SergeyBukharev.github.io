@@ -1271,7 +1271,33 @@ html:has(dialog[open]) { overflow: hidden; }
     -webkit-user-select: none;
     user-select: none;
   }
-  .snow-drift:active { cursor: grabbing; }
+  .snowball {
+    position: absolute;
+    display: block;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    border-radius: 50%;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-drag: none;
+    background: radial-gradient(circle at 32% 24%, #fff 0 14%, #f0f7ff 55%, #c1d5ed 88%, #aac5e5);
+    box-shadow: inset 0 0 0 1px #c8daee90, 0 2px 4px #18345624;
+  }
+  @media (pointer: coarse) {
+    .snow-drift .snowball::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: max(100%, 40px);
+      aspect-ratio: 1;
+    }
+  }
+  .winter .snowball { pointer-events: auto; }
+  .snow-drift:active, .snow-drift.carrying, .snowball:active { cursor: grabbing; }
   .other .snow-drift { top: -12px; height: 16px; }
   .other .snow-drift canvas { top: -52px; }
   .snow-drift canvas {
@@ -1551,7 +1577,7 @@ html:has(dialog[open]) { overflow: hidden; }
   <script defer fetchpriority="low" src="/new/site.js?v=a3faef74"></script>
 </head>
 <body class="home">
-  <div class="winter" data-src="/new/snow.js?v=3f1ce394" aria-hidden="true"><i></i><i></i></div>
+  <div class="winter" data-src="/new/snow.js?v=f978b36f" aria-hidden="true"><i></i><i></i></div>
   <main id="top" tabindex="-1">
     <header class="profile">
       <div class="portrait">
