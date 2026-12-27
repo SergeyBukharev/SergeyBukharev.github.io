@@ -2,9 +2,10 @@
 :root {
   --page-scale: 1;
   --tap: 48px;
+  --control-gap: 8px;
   --nav-top: max(16px, env(safe-area-inset-top));
   --nav-height: calc(var(--nav-top) + var(--tap) + 12px);
-  --gutter: var(--inset, 16px);
+  --gutter: var(--inset, 32px);
   --ease: cubic-bezier(.22, .78, .24, 1);
   --night-ink: #d3d5da;
   --day-ink: #474950;
@@ -70,7 +71,8 @@ main, .profile, .case > header, .case figure { min-width: 0; }
   z-index: 5;
   display: flex;
   align-items: stretch;
-  gap: 12px;
+  justify-content: flex-start;
+  gap: var(--control-gap);
   width: auto;
   max-width: 640px;
   height: auto;
@@ -131,22 +133,23 @@ main, .profile, .case > header, .case figure { min-width: 0; }
   .case-controls { background: var(--page); }
   .nav-glass { display: none; }
 }
-.case-controls .control, #contents .close {
+/* Home settings, case navigation and the standalone discount share one control. */
+.control, .control:hover {
   display: inline-flex;
+  position: relative;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  width: auto;
-  min-height: var(--tap);
+  gap: var(--control-gap);
   min-width: var(--tap);
-  height: auto;
+  height: var(--tap);
   margin: 0;
-  padding: 0 16px;
+  padding: 0;
   background: var(--button);
-  color: #141518;
-  font: 500 1rem/1.2 var(--font-body);
-  letter-spacing: normal;
+  color: #000;
+  font: 500 1rem/1.15 var(--font-body);
+  letter-spacing: .1px;
   box-shadow: none;
+  filter: none;
   border: none;
   border-radius: 12px;
   text-decoration: none;
@@ -154,11 +157,13 @@ main, .profile, .case > header, .case figure { min-width: 0; }
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-.case-controls .control { white-space: nowrap; }
-.case-controls .control.back { width: var(--tap); padding: 0; }
-.case-controls .back svg { width: 1.5rem; height: 1.5rem; }
+@media (hover: hover) {
+  .control:hover { background: #dedee1; }
+}
+.settings .control, .case-controls .back, #contents .close { width: var(--tap); }
+.case-controls .control:not(.back) { padding-inline: 16px; white-space: nowrap; }
+.control :is(svg, img) { width: 24px; height: 24px; }
 .case > header { margin-top: 12px; }
-.discount .case-controls { inset-inline: 0; padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)); }
 .embedded .case-controls { display: none; }
 #contents {
   --panel-width: min(440px, 100% - 32px);
@@ -201,8 +206,7 @@ main, .profile, .case > header, .case figure { min-width: 0; }
   font: 500 20px/24px var(--font-heading);
   letter-spacing: -.5px;
 }
-#contents .close { padding: 0; }
-#contents nav { display: block; margin: 0; padding: 0; height: auto; }
+#contents nav { display: block; margin: 0; padding: 0; height: auto; font: inherit; }
 #contents nav a {
   display: flex;
   align-items: center;
@@ -271,8 +275,8 @@ html:has(dialog[open]) { overflow: hidden; }
     max-width: none;
     padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
   }
-  .case-controls { display: grid; grid-template-columns: var(--tap) minmax(0, 1fr); gap: 8px; }
-  .case-controls .control { padding-inline: 8px; width: 100%; }
+  .case-controls { display: grid; grid-template-columns: var(--tap) minmax(0, 1fr); }
+  .case-controls .control:not(.back) { padding-inline: 8px; width: 100%; }
   #contents {
     --panel-left: max(12px, env(safe-area-inset-left));
     --panel-width: calc(100% - var(--panel-left) - max(12px, env(safe-area-inset-right)));
@@ -287,8 +291,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .contacts a:first-child { padding-left: 0; }
   .contacts a:last-child { padding-right: 4px; }
   .profile + [role="tablist"] { margin-top: 24px; }
-  .settings button { width: var(--tap); height: var(--tap); }
-  .settings :is(svg, img), .case-controls img { width: 24px; height: 24px; }
   .case .next { padding-block: 16px; }
   .case section figcaption { font-size: .82rem; }
   @media (max-height: 770px) {
@@ -324,7 +326,6 @@ html:has(dialog[open]) { overflow: hidden; }
     }
   }
   @media (max-width: 355px) {
-    .case-controls .control { padding-inline: 4px; gap: 4px; font-size: .94rem; }
     .contacts { column-gap: 8px; }
   }
   @media (min-width: 481px) and (max-width: 640px) and (max-aspect-ratio: 2/3) {
@@ -333,7 +334,7 @@ html:has(dialog[open]) { overflow: hidden; }
       @supports (width: round(nearest, 5px, 4px)) { --tap: round(nearest, clamp(56px, 13.5vw, 80px), 4px); }
       font-size: clamp(112.5%, 4.25vw, 150%);
     }
-    .settings :is(svg, img), .case-controls img { width: 1.5rem; height: 1.5rem; }
+    .control :is(svg, img) { width: 1.5rem; height: 1.5rem; }
   }
 }
 @media (orientation: landscape) and (max-height: 480px) {

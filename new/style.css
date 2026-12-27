@@ -218,21 +218,6 @@ article > p, .case section > * + * { margin-top: 8px; }
 .ingredients li { text-wrap: balance; }
 .ingredients li + li { margin-top: 4px; }
 
-.control {
-  display: inline-flex;
-  position: relative;
-  justify-content: center;
-  align-items: center;
-  min-width: var(--tap);
-  min-height: var(--tap);
-  border-radius: 12px;
-  background: var(--button);
-  color: #000;
-  font-size: 1rem;
-  line-height: 1.15;
-  letter-spacing: .1px;
-  font-weight: 500;
-}
 .settings {
   z-index: 4;
   position: fixed;
@@ -240,7 +225,7 @@ article > p, .case section > * + * { margin-top: 8px; }
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 8px;
+  gap: var(--control-gap);
   padding: 8px;
   pointer-events: none;
 }
@@ -256,8 +241,8 @@ article > p, .case section > * + * { margin-top: 8px; }
 }
 /* Only the visible background and buttons should block links underneath. */
 .settings::before, .settings button { pointer-events: auto; }
-#theme { transform: translateX(calc((var(--tap) + 8px) / 2)); }
-#language { transform: translateX(calc((var(--tap) + 8px) / -2)); }
+#theme { transform: translateX(calc((var(--tap) + var(--control-gap)) / 2)); }
+#language { transform: translateX(calc((var(--tap) + var(--control-gap)) / -2)); }
 #up:disabled {
   visibility: hidden;
   opacity: 0;
@@ -284,7 +269,7 @@ dialog {
 html:has(dialog[open]) { overflow: hidden; }
 dialog::backdrop { background: rgb(0 0 0 / 64%); }
 @media (hover: hover) {
-  .control:hover, .other a:hover .chevron, .next:hover .chevron, figure a:hover .chevron { background: #dedee1; }
+  .other a:hover .chevron, .next:hover .chevron, figure a:hover .chevron { background: #dedee1; }
   .contacts a:hover, #contents a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
   a:hover .chevron img { transform: translateX(2px); }
 }

@@ -29,6 +29,7 @@
   <script src="/new/site.js?v=239b3373"></script>
   <link rel="stylesheet" href="/new/fonts.css?v=ea81a05f">
   <link rel="stylesheet" href="/rknsim/game.css?v=a075b44a">
+  <link rel="stylesheet" href="/new/controls.css?v=d0d50134">
   <link rel="modulepreload" href="/rknsim/engine.js?v=5ef111a0">
   <script type="module" src="/rknsim/game.js?v=12937a1c"></script>
   <script type="application/ld+json">
@@ -52,9 +53,6 @@
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="back" viewBox="0 0 16 16">
-      <path d="M7 2h2v2H7v2H5v1h10v2H5v1h2v2h2v2H7v-2H5v-2H3V9H1V7h2V6h2V4h2z"/>
-    </symbol>
     <symbol id="volume" viewBox="0 0 16 16">
       <path d="M1 6h3V5h1V4h1V3h2v10H6v-1H5v-1H4v-1H1zM10 6h2v4h-2zM12 3h2v2h-2zM14 5h2v6h-2zM12 11h2v2h-2z"/>
     </symbol>
@@ -98,7 +96,7 @@
     <svg><use href="#bird"/></svg><svg><use href="#bird"/></svg><svg><use href="#bird"/></svg>
   </div>
   <header class="bar case-controls">
-    <a class="key back" href="/#rknsim" aria-label="Назад к проектам" data-label="Back to projects"><svg><use href="#back"/></svg></a>
+    <a class="back portfolio-back" href="/#rknsim" aria-label="Назад к проектам" data-label="Back to projects"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
     <h1 class="brand" aria-label="Симулятор работника РКН" data-label="RKN Simulator"><span data-en="RKN">РКН</span><span>SIM</span></h1>
     <button type="button" class="key" id="sound" aria-label="Выключить звук"><svg><use href="#volume"/></svg></button>
     <button type="button" class="key" id="options" aria-label="Настройки" data-label="Settings" aria-haspopup="dialog"><svg><use href="#gear"/></svg></button>

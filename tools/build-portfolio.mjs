@@ -41,7 +41,7 @@ function publishCase(dir, html) {
   snapshot.update(page);
 }
 files.push('cv/index.html', 'rknsim/index.html', 'rknsim2/index.html', 'test/case-1/index.html', 'mechanisms/index.html',
-  'mechanisms/plough/index.html', 'gutenberg/index.html', 'testus/index.html');
+  'mechanisms/plough/index.html', 'gutenberg/index.html');
 for (const file of files) {
   const dir = '/' + file.slice(0,-10);
   const route = new Set();
@@ -57,8 +57,9 @@ for (const file of files) {
   snapshot.update(html);
   for (const [,reference] of html.matchAll(/\b(?:src|poster|href)="([^"]+)"/g)) {
     const resource = new URL(reference,url);
-    if (resource.origin !== url.origin || !/^\/(?:cv|new|rknsim2?|mechanisms|gutenberg|testus|test\/case-1)\//.test(resource.pathname)) continue;
+    if (resource.origin !== url.origin || !/^\/(?:cv|new|rknsim2?|mechanisms|gutenberg|test\/case-1)\//.test(resource.pathname)) continue;
     const key = resource.pathname + resource.search;
+    if (resource.pathname === '/new/media/contents.svg') route.add(key);
     if (/\.(css|js|woff2?)$/.test(resource.pathname)) {
       core.add(key);
       route.add(key);
@@ -66,7 +67,7 @@ for (const file of files) {
     // Full resolution originals are fetched on demand. The gallery can use its inline preview offline.
     else if (/\.(svg|webp|png|mp4|webm)$/.test(resource.pathname) && (!resource.pathname.includes('/full/') || html.includes('src="' + reference + '"'))) media.add(key);
     if (dir === '/new/' && (resource.pathname === '/rknsim2/icon.webp' ||
-        /^\/new\/media\/(cards\/|avatars\/01\.webp|(?:tyter|rknsim|research)\.webp|(?:percent|next|theme)\.svg)/.test(resource.pathname))) route.add(key);
+        /^\/new\/media\/(cards\/|avatars\/01\.webp|(?:rknsim|research)\.webp|(?:percent|next|theme)\.svg)/.test(resource.pathname))) route.add(key);
     if (dir === '/cv/' && /\.(webp|svg)$/.test(resource.pathname)) route.add(key);
   }
   // Bootstrap the open documents. Cache other pages and media as they are used.

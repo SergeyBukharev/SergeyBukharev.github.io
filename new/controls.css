@@ -1,0 +1,110 @@
+/* Portfolio controls on standalone pages with their own layout and palette. */
+:root {
+  --return-size: 48px;
+  --return-icon: 24px;
+  --return-text: 1rem;
+  --return-bg: #fff;
+}
+:root[data-theme="dark"] { --return-bg: #f4f4f4; }
+@media (max-width: 640px) {
+  :root { --return-size: 52px; --return-text: clamp(1rem, 4.4vw, 1.125rem); }
+  @media (min-width: 400px) { :root { --return-size: 56px; } }
+  @media (min-width: 481px) and (max-aspect-ratio: 2/3) {
+    :root {
+      --return-size: 68px;
+      --return-text: clamp(1.125rem, 4.25vw, 1.5rem);
+      --return-icon: calc(1.5 * var(--return-text));
+    }
+    @supports (width: round(nearest, 5px, 4px)) {
+      :root { --return-size: round(nearest, clamp(56px, 13.5vw, 80px), 4px); }
+    }
+  }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  :root { --return-size: 48px; }
+}
+
+a.portfolio-back, .topbar .icon-btn {
+  flex: none;
+  width: var(--return-size);
+  height: var(--return-size);
+  margin-block: 0;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 12px;
+  color: #000;
+  background: var(--return-bg);
+  font: 500 var(--return-text)/1.15 "IBM Plex Sans", Arial, sans-serif;
+  letter-spacing: .1px;
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: none;
+}
+a.portfolio-back { display: inline-flex; }
+a.portfolio-back svg, .topbar #menu img {
+  width: var(--return-icon);
+  height: var(--return-icon);
+  fill: none;
+  stroke-width: 2;
+  shape-rendering: auto;
+}
+a.portfolio-back:is(:hover, :active) {
+  color: #000;
+  background: var(--return-bg);
+  filter: none;
+  box-shadow: none;
+}
+@media (hover: hover) {
+  a.portfolio-back:hover, .topbar .icon-btn:hover { background: #dedee1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  a.portfolio-back, .topbar .icon-btn { transition: transform 160ms cubic-bezier(.22,.78,.24,1); }
+  a.portfolio-back:active, .topbar .icon-btn:active { transform: scale(.965); }
+}
+
+/* Keep the sheet and its download hint clear of the taller mobile toolbar. */
+@media screen and (min-width: 481px) and (max-width: 640px) and (max-aspect-ratio: 2/3) {
+  nav:has(.portfolio-back) ~ main { padding-top: calc(var(--inset) + var(--return-size) + 40px); }
+  @media (min-width: 600px) {
+    #download-hint { top: calc(var(--inset) + var(--return-size) + 24px); }
+  }
+}
+
+/* Keep the guide's search, theme, checklist and brief in the existing bar. */
+.topbar { background: #f8f8f8; }
+[data-theme="dark"] .topbar { background: #1a1b1d; }
+.topbar .frame, .topbar .frame > div { gap: 8px; }
+.topbar .frame { min-height: calc(var(--return-size) + 16px); }
+.topbar #menu { gap: 8px; width: auto; padding-inline: 16px; }
+.topbar .btn { height: var(--return-size); }
+.topbar #check-link { color: #000; background: var(--return-bg); }
+@media (hover: hover) {
+  .topbar #check-link:hover { background: #dedee1; }
+}
+@media (max-width: 44rem) {
+  .topbar #menu { width: var(--return-size); padding: 0; }
+  .topbar #menu span { display: none; }
+}
+@media (max-width: 40rem) {
+  .topbar #check-link span { display: none; }
+  .topbar .frame > div .icon-btn, .topbar #check-link, .topbar .primary {
+    width: min(12vw, 52px);
+    min-width: 44px;
+    height: clamp(44px, 12vw, 52px);
+    padding: 0;
+  }
+}
+@media (min-width: 31rem) and (max-width: 40rem) {
+  .topbar .primary { width: auto; padding-inline: 12px; }
+}
+@media (max-width: 30.99rem) {
+  .topbar .primary span { display: none; }
+  .topbar .primary > svg { display: block; }
+}
+@media (max-width: 23rem) {
+  .topbar .frame { width: calc(100% - 16px); }
+  .topbar .frame, .topbar .frame > div { gap: 4px; }
+}

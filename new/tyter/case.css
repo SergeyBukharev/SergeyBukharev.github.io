@@ -1,0 +1,70 @@
+.case section figure, .case section .cut { margin-top: 16px; }
+.try {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  color: var(--project-ink);
+}
+.try span:first-child { text-decoration: underline; text-underline-offset: 4px; }
+.film {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  margin-block: 16px 8px;
+  background: #3a2e4d;
+}
+.film img { width: 100%; height: auto; }
+.playhead {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: #fff;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .film.playing .playhead { animation: playback var(--duration) linear; }
+  @keyframes playback { to { transform: scaleX(1); } }
+}
+.shot {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 24px;
+  padding: 0 8px;
+  border-radius: 8px;
+  color: white;
+  background: rgb(19 14 28 / 78%);
+}
+.cuts { display: flex; gap: 8px; }
+.cuts button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  min-height: var(--tap);
+  font-weight: 500;
+  line-height: 1.25;
+  border-radius: 12px;
+  background: var(--rail);
+}
+.cuts button::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(12% 0, 100% 50%, 12% 100%);
+}
+.cuts button[aria-pressed="true"] { color: #000; background: var(--button); }
+.cuts button[aria-pressed="true"]::before { clip-path: none; border-radius: 2px; }
+@media (hover: hover) {
+  .cuts button:hover { box-shadow: inset 0 0 0 1px var(--secondary); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cuts button { transition: transform 160ms var(--ease); }
+  .cuts button:active { transform: scale(.975); }
+}
