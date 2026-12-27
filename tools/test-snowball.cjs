@@ -49,23 +49,38 @@ async function run(engine) {
     assert(Math.abs(carried.x - large.x + 80) < 4 && Math.abs(carried.y - large.y + 85) < 4);
     await page.mouse.move(cx + 35, cy - 140, { steps: 4 });
     await page.mouse.up();
+    // Park outside the column so scrolling does not hover and prefetch links.
+    await page.mouse.move(30, 80);
     const flight = await page.evaluate(async () => {
-      const el = document.querySelector('.snowball');
+      const el = document.querySelector('.winter .snowball');
+      const start = scrollY, end = document.scrollingElement.scrollHeight;
       const samples = [];
-      while (el?.isConnected && samples.length < 360) {
-        const { x, y, width } = el.getBoundingClientRect();
-        samples.push({ x, y, width });
+      let offscreen = false, followed = false, maxHeight = end;
+      while (el?.isConnected && samples.length < 720) {
+        const { x, top, bottom } = el.getBoundingClientRect();
+        samples.push({ x, top: top + scrollY, bottom: bottom + scrollY });
+        maxHeight = Math.max(maxHeight, document.scrollingElement.scrollHeight);
+        // Let the entire ball leave the initial viewport, then follow it to the footer.
+        if (top > innerHeight + 50) offscreen = true;
+        if (offscreen && top > innerHeight * .62) {
+          scrollBy({ top: top - innerHeight * .38, behavior: 'instant' });
+        }
+        if (scrollY > start + innerHeight && top > 0 && bottom < innerHeight) followed = true;
         await new Promise(requestAnimationFrame);
       }
+      scrollTo({ top: start, behavior: 'instant' });
       return {
         ended: !el?.isConnected, frames: samples.length,
+        end, maxHeight, offscreen, followed,
         right: Math.max(...samples.map(p => p.x)),
-        bottom: Math.max(...samples.map(p => p.y + p.width))
+        bottom: Math.max(...samples.map(p => p.bottom))
       };
     });
     assert(flight.frames > 4 && flight.ended);
     assert(flight.right > large.x + 60, 'Flick velocity should continue after release');
-    assert(flight.bottom >= 860, 'The ball disappeared before reaching the bottom of the screen');
+    assert(flight.bottom >= flight.end, 'Last visible edge ' + flight.bottom + ', document ends at ' + flight.end);
+    assert(flight.offscreen && flight.followed, 'The ball must remain catchable after scrolling');
+    assert.equal(flight.maxHeight, flight.end, 'Flight must not extend the page');
     assert.equal(page.url(), home);
     await page.mouse.move(x + 525, y - 6);
     await ball.waitFor();
@@ -95,7 +110,7 @@ async function run(engine) {
     assert.equal(page.url(), home);
     await page.keyboard.press('Control+ArrowRight');
     await page.waitForSelector('body:not(.snowing)');
-    assert.equal(await page.locator('.snowball').count(), 0);
+    assert.equal(await page.locator('.snowball, .snow-powder').count(), 0);
     assert.deepEqual(errors, []);
     console.log(engine.name(), { small: small.width, large: large.width, flight });
   } finally {

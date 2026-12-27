@@ -126,6 +126,15 @@
     }
   }
   .winter .snowball { pointer-events: auto; }
+  .winter .snow-powder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    background: #f3f9ff;
+  }
+  [data-theme="light"] .winter .snow-powder { background: #b6d8fb; }
   .snow-drift:active, .snow-drift.carrying, .snowball:active { cursor: grabbing; }
   .other .snow-drift { top: -12px; height: 16px; }
   .other .snow-drift canvas { top: -52px; }

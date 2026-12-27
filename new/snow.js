@@ -8,8 +8,8 @@ function position(ball, x, y) {
   ball.el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-50%)';
 }
 
-// Once picked up, balls belong to the viewport, not to a card's clipped canvas.
-// A single animation loop handles all throws, even if the source card scrolls away.
+// The overlay stays fixed for pointer capture. Free flight uses page coordinates
+// so a ball can leave the viewport and still be caught further down the page.
 function createSky() {
   const layer = document.querySelector('.winter');
   const flying = new Set();
@@ -33,23 +33,27 @@ function createSky() {
     frame = 0;
     const bounds = layer.getBoundingClientRect();
     const k = bounds.width / layer.clientWidth || 1;
+    const offset = window.scrollY;
+    const floor = document.scrollingElement.scrollHeight;
+    const terminal = clamp(bounds.height * 1.15, 920 * k, 1260 * k);
     for (const b of flying) {
       const dt = clamp((now - b.last) / 1000, 0, .04);
       b.last = now;
       const r = b.r * k;
       b.x += b.vx * dt;
-      b.y += b.vy * dt + .5 * b.gravity * dt * dt;
-      b.vy += b.gravity * dt;
-      // Contain high-speed flicks at the sides and ceiling. The floor is open.
+      const vy = Math.min(terminal, b.vy + b.gravity * dt);
+      b.pageY += (b.vy + vy) * .5 * dt;
+      b.vy = vy;
       if (b.x < r || b.x > bounds.width - r) {
         b.x = clamp(b.x, r, bounds.width - r);
         b.vx *= -.55;
       }
-      if (b.y < r) {
-        b.y = r;
+      if (b.pageY < r) {
+        b.pageY = r;
         b.vy = Math.abs(b.vy) * .35;
       }
-      if (b.y - r > bounds.height) {
+      b.y = b.pageY - offset;
+      if (b.pageY - r > floor) {
         flying.delete(b);
         b.el.remove();
       } else {
@@ -60,6 +64,7 @@ function createSky() {
   }
 
   function launch(b, vx, vy, catchBall) {
+    b.pageY = b.y + window.scrollY;
     b.vx = motion.matches ? 0 : clamp(vx, -1550, 1550);
     b.vy = motion.matches ? 0 : clamp(vy, -1350, 1050);
     b.gravity = clamp(layer.getBoundingClientRect().height * 1.55, 900, 1900);
@@ -74,7 +79,26 @@ function createSky() {
     if (!frame) frame = requestAnimationFrame(tick);
   }
 
-  return { lift, place, launch, destroy() {
+  // Loose snow follows the same flight path. Limit the number of specks
+  // across all covers and keep them transparent to taps.
+  function scatter(rect, x, y, k, direction) {
+    if (motion.matches || flying.size >= 32) return;
+    const el = document.createElement('span');
+    const r = 1 + Math.random() * 1.7;
+    el.className = 'snow-powder';
+    el.style.width = el.style.height = r * 2 + 'px';
+    const b = {
+      el, r, x: rect.left + x * k, pageY: window.scrollY + rect.top + y * k,
+      vx: ((Math.random() - .5) * 145 + direction * 54) * k,
+      vy: -(45 + Math.random() * 120) * k, gravity: 480 * k, last: performance.now()
+    };
+    position(b, b.x / k, rect.top / k + y);
+    layer.append(el);
+    flying.add(b);
+    if (!frame) frame = requestAnimationFrame(tick);
+  }
+
+  return { lift, place, launch, scatter, destroy() {
     cancelAnimationFrame(frame);
     for (const b of flying) b.el.remove();
     flying.clear();
@@ -101,7 +125,6 @@ function makeDrift(cover, seed, sky, land) {
   const start = performance.now();
   let width, scale, visible = false, last = 0, frame, timer;
   let pointer = null, ball, grab, refill = start, debt = 0;
-  const powder = [];
   const depth = i => profile[i] * (1 - removed[i]);
   const at = x => clamp(Math.round(x / width * steps), 0, steps);
 
@@ -163,24 +186,6 @@ function makeDrift(cover, seed, sky, land) {
     ctx.strokeStyle = day ? '#abc9e766' : '#c2d1dd55';
     ctx.lineWidth = .7;
     ctx.stroke();
-
-    ctx.fillStyle = day ? '#b6d8fb' : '#f3f9ff';
-    for (const p of powder) {
-      ctx.globalAlpha = clamp(p.life * 3, 0, 1);
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  function scatter(x, y, direction, amount) {
-    if (motion.matches) return;
-    for (let i = 0; i < amount && powder.length < 48; i++) {
-      powder.push({ x, y, r: .75 + Math.random() * 1.9,
-        vx: (Math.random() - .48) * 145 + direction * 54,
-        vy: -45 - Math.random() * 120, life: .24 + Math.random() * .3 });
-    }
   }
 
   // Sweep every sample between events, even on a fast mouse or sparse touch stream.
@@ -247,7 +252,7 @@ function makeDrift(cover, seed, sky, land) {
     const speed = dx / Math.max(8, now - (pointer?.time ?? now)) * 1000;
     pointer = { x, time: now, speed };
     const mass = sweep(previous, x, small ? 9 : mobile ? 29 : 23);
-    if (mass > 0) scatter(x, -5, Math.sign(dx), mobile ? 7 : 3);
+    if (mass > 0) sky.scatter(rect, x, small ? 7 : 29, rect.width / width, Math.sign(dx));
     if (!ball && mass > 0) {
       const el = document.createElement('span');
       el.className = 'snowball';
@@ -367,21 +372,12 @@ function makeDrift(cover, seed, sky, land) {
     if (!visible || !width) return;
     const dt = clamp((now - last) / 1000, 0, .04);
     last = now;
-    if (motion.matches) powder.length = 0;
     let rolling = false;
     if (ball && ball.x !== ball.target) {
       const gap = ball.target - ball.x;
       rolling = !motion.matches && Math.abs(gap) > .3;
       ball.x = rolling ? ball.x + gap * (1 - Math.exp(-24 * dt)) : ball.target;
       rest();
-    }
-    for (let i = powder.length - 1; i >= 0; i--) {
-      const p = powder[i];
-      p.life -= dt;
-      p.x += p.vx * dt;
-      p.vy += 480 * dt;
-      p.y += p.vy * dt;
-      if (p.life <= 0) powder.splice(i, 1);
     }
     // Refill slowly, on a low-frequency timer. Settled cards have no frame loop.
     if (debt && now >= refill) {
@@ -391,7 +387,7 @@ function makeDrift(cover, seed, sky, land) {
       for (let i = 0; i <= steps; i++) removed[i] = Math.max(0, removed[i] - amount);
     }
     paint(now);
-    if (powder.length || rolling) wake();
+    if (rolling) wake();
     else if (debt || (!motion.matches && now - start < 6500)) {
       timer = setTimeout(wake, now < refill && now - start > 6500 ? refill - now : 110);
     }
