@@ -195,7 +195,8 @@
   const describe = index => avatars[frame(index)][document.documentElement.lang === 'en' ? 4 : 3];
   const neighbours = new Map();
   // Each 292 × 502 decode costs about 0.56 MiB. Never retain the full set.
-  const smallCache = navigator.deviceMemory <= 2 || !matchMedia('(any-pointer: fine)').matches;
+  const finePointer = matchMedia('(any-pointer: fine)').matches;
+  const smallCache = navigator.deviceMemory <= 2 || !finePointer;
   const cacheLimit = smallCache ? 8 : 20;
   const distant = new WeakSet();
   let direction = 1;
@@ -457,7 +458,7 @@
   const slowDesktopDelay = 300;
   // If the last full portrait has not arrived, keep displaying local poses
   // while the user is browsing. Don't saturate the connection with old choices.
-  const catchingUp = () => detailed && requested !== shown;
+  const catchingUp = () => finePointer && requested !== shown;
   let lastStep = -Infinity;
   let lastStepSound = -Infinity;
 

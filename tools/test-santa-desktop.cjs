@@ -4,7 +4,7 @@ const path = require('node:path');
 const { chromium, webkit } = require('playwright');
 const root = path.resolve(__dirname, '..');
 const origin = 'https://buharev.site';
-async function run(engine, reducedMotion) {
+async function run(engine, reducedMotion, downlink = 10) {
   const browser = await engine.launch();
   const page = await browser.newPage({ viewport: { width: 1440, height: 920 }, reducedMotion, serviceWorkers: 'block' });
   const blocked = [], errors = [];
@@ -12,6 +12,11 @@ async function run(engine, reducedMotion) {
   const gate = new Promise(r => resume = r);
   try {
     page.setDefaultTimeout(14000);
+    await page.addInitScript(speed => {
+      Object.defineProperty(navigator, 'connection', {
+        value: { downlink: speed, effectiveType: '4g', saveData: false }
+      });
+    }, downlink);
     page.on('pageerror', error => errors.push(error.message));
     await page.route('**/*', async route => {
       const url = new URL(route.request().url());
@@ -44,7 +49,7 @@ async function run(engine, reducedMotion) {
     await avatar.click();
     await page.waitForTimeout(160);
     const first = await snapshot();
-    console.log(engine.name(), reducedMotion, 'Stalled Santa', first);
+    console.log(engine.name(), reducedMotion, downlink, 'Stalled Santa', first);
     assert(first.preview && first.winter, 'Santa was drawn without starting winter');
     assert(first.width >= 136, 'The initial preview is smaller than the visible avatar');
     assert(first.flakes && first.opacity >= .2, 'No immediately visible snow');
@@ -87,6 +92,7 @@ async function run(engine, reducedMotion) {
   }
 }
 (async () => {
+  await run(chromium, 'no-preference', 1.7);
   await run(chromium, 'no-preference');
   await run(webkit, 'no-preference');
   await run(chromium, 'reduce');
