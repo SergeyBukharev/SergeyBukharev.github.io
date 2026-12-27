@@ -43,12 +43,32 @@ async function test() {
       await page.locator('h1').waitFor({ state: 'visible', timeout: 2500 });
     } finally { release(); }
     await page.waitForFunction(() => navigator.serviceWorker.controller);
+    // Simulate a previous visit followed by a new deploy and a direct visit
+    // (for example after the github.io redirect). A fast server should win.
+    const ageHome = () => page.evaluate(async () => {
+      const cache = await caches.open((await caches.keys()).find(k => k.startsWith('sb-portfolio-')));
+      await cache.put('/', new Response('<h1>Outdated</h1>', { headers: {
+        'Content-Type': 'text/html', Date: new Date(Date.now() - 600000).toUTCString()
+      } }));
+    });
+    await ageHome();
+    await page.goto(home);
+    assert.notEqual(await page.locator('h1').textContent(), 'Outdated', 'Direct visit served outdated HTML');
     const covers = requests.filter(p => /-studio-\d+\.webp$/.test(p));
-    assert(covers.some(p => p.includes('basket-studio-860')));
+    assert(covers.some(p => p.includes('basket-studio-768')));
+    assert(!covers.some(p => /-studio-86\d/.test(p)), 'Fetched two sizes for a narrow screen');
     assert(!covers.some(p => /-studio-1\d{3}/.test(p)), 'Mobile installation fetched desktop covers');
     const destination = home + 'tyter/';
     await page.goto(destination);
     await page.waitForFunction(async url => !!await caches.match(url), destination);
+    // A stalled refresh must not block browsing, or replace the cached page with an error.
+    await ageHome();
+    blocked = '/';
+    try {
+      await page.goto(home, { waitUntil: 'domcontentloaded', timeout: 1500 });
+      assert.equal(await page.locator('h1').textContent(), 'Outdated');
+    } finally { release(); }
+    await page.waitForFunction(async () => (await (await caches.match('/')).text()).includes('work-tab'));
     await page.goto(home);
     blocked = '/tyter/';
     try {
@@ -63,7 +83,7 @@ async function test() {
       i.loading = 'eager';
       return i.decode();
     })));
-    console.log('Early paint, mobile covers, cached navigation and offline home OK');
+    console.log('Early paint, direct refresh, slow fallback, mobile covers, cached navigation and offline home OK');
   } finally {
     release();
     await browser.close();

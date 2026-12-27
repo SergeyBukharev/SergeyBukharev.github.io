@@ -243,7 +243,7 @@ for (const key of keys) {
   button.className = 'item';
   button.type = 'button';
   button.dataset.upgrade = key;
-  button.innerHTML = '<img width="40" height="40" alt=""><span><b></b><span class="detail"></span><span class="shortfall"></span></span>' +
+  button.innerHTML = '<img loading="lazy" width="40" height="40" alt=""><span><b></b><span class="detail"></span><span class="shortfall"></span></span>' +
     '<span class="price"><svg aria-hidden="true"><use href="#lock"/></svg><span></span></span>';
   button.querySelector('img').src = art(key);
   if (key === 'squads') {

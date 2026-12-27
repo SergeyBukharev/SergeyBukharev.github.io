@@ -6,7 +6,9 @@ const keys = Object.keys(upgrades);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
 function initParallax() {
-  const desktop = matchMedia('(min-width: 768px) and (min-aspect-ratio: 4/5) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  // The city layer doubles as the initial picture on parallax-capable screens.
+  const preview = $('panorama-preview');
+  const desktop = matchMedia(preview.media);
   const landscape = document.querySelector('.landscape');
   const birds = document.querySelector('.birds');
   let active;
@@ -36,7 +38,11 @@ function initParallax() {
     });
     try {
       await Promise.all(layers.map(layer => layer.decode()));
-    } catch { return; } // Leave the static picture intact if any plane is unavailable.
+    } catch {
+      // Fall back to the complete static scene if a layer is missing or offline.
+      if (!signal.aborted) preview.remove();
+      return;
+    }
     if (signal.aborted) return;
     landscape.append(scene);
 
@@ -256,7 +262,7 @@ for (const key of keys) {
   button.className = 'item';
   button.type = 'button';
   button.dataset.upgrade = key;
-  button.innerHTML = '<img width="40" height="40" alt=""><span><b></b><span class="detail"></span></span>' +
+  button.innerHTML = '<img loading="lazy" width="40" height="40" alt=""><span><b></b><span class="detail"></span></span>' +
     '<span class="price"><svg aria-hidden="true"><use href="#lock"/></svg><span></span></span>';
   button.querySelector('img').src = '/rknsim/art/' + key + '.webp';
   if (key === 'squads') {

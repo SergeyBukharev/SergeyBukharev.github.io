@@ -6,6 +6,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#1a1b1d">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio.theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name=color-scheme]').content = 'only light';
+        document.querySelector('meta[name=theme-color]').content = '#f8f8f8';
+      }
+    } catch {}
+  </script>
+  <link rel="preload" as="image" fetchpriority="high"
+        imagesrcset="/new/media/compact/vs-store-800.webp 800w, /new/media/compact/vs-store-1152.webp 1152w, /new/media/vs-store.webp 1400w"
+        imagesizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px">
   <title data-en="Vsesmart · Progressive discounts and cashback · Sergey Bukharev">Всёсмарт · Прогрессивная скидка и кешбэк · Сергей Бухарев</title>
   <meta name="description" content="Как я показал покупателям, сколько осталось до следующей скидки, и предложил подходящие дополнения к заказу. Интерактивный пример с колонкой и умной розеткой.">
   <meta name="author" content="Сергей Бухарев">
@@ -122,14 +134,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/new/media/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Сергей Бухарев">
   <link rel="icon" href="/new/media/favicon-avatar.png" type="image/png" sizes="64x64">
-  <script src="/new/site.js?v=a3faef74"></script>
-  <link rel="preload" href="/new/fonts/sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/new/fonts/sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/new/fonts.css?v=ea81a05f">
-  <link rel="stylesheet" href="/new/style.css?v=732817ef">
-  <link rel="stylesheet" href="/new/vsesmart-cashback/case.css?v=2f7544e7">
-  <link rel="stylesheet" href="/new/ui.css?v=8d146d89">
-  <link rel="stylesheet" href="/new/avatars.css?v=2924e8c1">
+  <script defer src="/new/site.js?v=a3faef74"></script>
+  <link rel="stylesheet" href="/new/cashback.css?v=9f7f9fca">
   <script defer src="/new/avatars.js?v=51608011"></script>
   <link rel="stylesheet" href="/test/case-1/loyalty.css?v=96fd99ac">
   <script defer src="/test/case-1/loyalty.js?v=ca28885e"></script>
@@ -145,7 +151,7 @@
       <h1 data-en="Vsesmart · Progressive discounts and cashback">Всёсмарт · Прогрессивная скидка и кешбэк</h1>
       <p data-en="A shopper has a smart speaker in their cart. How much extra would they pay for an ₽800 smart plug if the discount went from 5% to 10%?">В корзине лежит умная колонка. Сколько придётся доплатить за розетку ценой 800 ₽, если скидка вырастет с 5 до 10%?</p>
       <figure>
-        <a class="visual" href="/new/media/vs-store.webp" aria-haspopup="dialog"><img src="/new/media/vs-store.webp" alt="Главная магазина «Всёсмарт» с индикатором скидки справа внизу" data-alt="Vsesmart’s home screen with the discount indicator at the bottom right" width="1400" height="1398" fetchpriority="high" decoding="async"></a>
+        <a class="visual" href="/new/media/vs-store.webp" aria-haspopup="dialog"><img src="/new/media/vs-store.webp" srcset="/new/media/compact/vs-store-800.webp 800w, /new/media/compact/vs-store-1152.webp 1152w, /new/media/vs-store.webp 1400w" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 704px) calc(100vw - 64px), 640px" alt="Главная магазина «Всёсмарт» с индикатором скидки справа внизу" data-alt="Vsesmart’s home screen with the discount indicator at the bottom right" width="1400" height="1398" fetchpriority="high" decoding="async"></a>
       </figure>
     </header>
     <section id="context" tabindex="-1">

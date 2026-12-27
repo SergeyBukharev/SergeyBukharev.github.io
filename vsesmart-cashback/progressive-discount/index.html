@@ -6,6 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#1a1b1d">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio.theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name=color-scheme]').content = 'only light';
+        document.querySelector('meta[name=theme-color]').content = '#f8f8f8';
+      }
+    } catch {}
+  </script>
   <title>Всёсмарт · Прогрессивная скидка в корзине · Сергей Бухарев</title>
   <meta name="description" content="Интерактивный прототип скидки от 5 до 15% во Всёсмарт. Как меняется сумма заказа и почему конверсия в добавление товаров и услуг выросла на 18,4%.">
   <meta name="author" content="Сергей Бухарев">
@@ -131,13 +140,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/new/media/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Сергей Бухарев">
   <link rel="icon" href="/new/media/favicon-avatar.png" type="image/png" sizes="64x64">
-  <script src="/new/site.js?v=a3faef74"></script>
-  <link rel="preload" href="/new/fonts/sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/new/fonts/sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/new/fonts.css?v=ea81a05f">
-  <link rel="stylesheet" href="/new/vsesmart-cashback/progressive-discount/discount.css?v=e7d01d4a">
-  <link rel="stylesheet" href="/new/ui.css?v=8d146d89">
-  <link rel="stylesheet" href="/new/avatars.css?v=2924e8c1">
+  <script defer src="/new/site.js?v=a3faef74"></script>
+  <link rel="stylesheet" href="/new/discount.css?v=e56055b6">
   <script defer src="/new/avatars.js?v=51608011"></script>
   <script>
     if (self !== top) document.documentElement.classList.add("embedded");
@@ -158,7 +162,7 @@
   window.finishIntro=done;
   // Loading never delays input. The page also unlocks if a later script fails.
   ['pointerdown','keydown','wheel','touchstart','beforeprint'].forEach(event=>window.addEventListener(event,done,{once:true,passive:true,capture:true}));
-  setTimeout(done,1100);
+  setTimeout(done,400);
 })();
 </script>
 <script type="application/json" id="vs-discount-tokens">{
@@ -687,7 +691,7 @@ const glrgb=hex=>rgbFloat(hex).map(x=>x.toFixed(5)).join(',');
   </div>
   <small lang="en">made by Sergey Buharev and AI with love in 2026</small>
 </footer>
-<script src="/new/vsesmart-cashback/progressive-discount/language.js?v=2df39b17"></script>
-<script src="/new/vsesmart-cashback/progressive-discount/discount.js?v=6108c403"></script>
+<script defer src="/new/vsesmart-cashback/progressive-discount/language.js?v=2df39b17"></script>
+<script defer src="/new/vsesmart-cashback/progressive-discount/discount.js?v=6108c403"></script>
 </body>
 </html>

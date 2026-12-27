@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" href="/new/media/research.webp">
   <link rel="preload" href="/new/fonts/cyrillic-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/new/fonts/sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <script src="/new/site.js?v=a3faef74"></script>
+  <script defer data-navigation-only src="/new/site.js?v=a3faef74"></script>
   <script>
     // This edition of the handbook is in Russian, including its search and forms.
     document.documentElement.lang = 'ru';
@@ -37,9 +37,7 @@
     document.querySelector('meta[name=color-scheme]').content = savedTheme === 'dark' ? 'dark' : 'only light';
     document.querySelector('meta[name=theme-color]').content = savedTheme === 'dark' ? '#181818' : '#ffffff';
   </script>
-  <link rel="stylesheet" href="/new/fonts.css?v=ea81a05f">
-  <link rel="stylesheet" href="guide.css?v=7404ca25">
-  <link rel="stylesheet" href="/new/controls.css?v=d0d50134">
+  <link rel="stylesheet" href="/new/handbook.css?v=ed88751d">
   <script defer src="guide.js?v=1c3778b4"></script>
   <script type="application/ld+json">
   {
@@ -190,7 +188,7 @@
           <p>Как понять, что нужно клиентам, проверить идею и&nbsp;решить, во&nbsp;что стоит вкладываться.</p>
           <a id="begin" href="#s1" class="btn action"><span>Начать чтение</span><svg class="size-5" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <img class="book" src="book.webp" width="880" height="660" fetchpriority="high" alt="Оранжевая тетрадь с лупой и графиками">
+        <img class="book" src="book.webp" srcset="/new/research/book-520.webp 520w, /new/research/book.webp 880w" sizes="(max-width: 720px) 256px, 420px" width="880" height="660" fetchpriority="high" alt="Оранжевая тетрадь с лупой и графиками">
       </section>
       <section id="strategies" class="strategies border-y border-edge">
         <h2>Стратегии конкуренции</h2>

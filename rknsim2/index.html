@@ -26,9 +26,11 @@
   <meta name="twitter:image:alt" content="Красная пиксельная кнопка с надписью RKN SIM 2 на голубом фоне">
   <link rel="icon" type="image/webp" href="/rknsim2/icon.webp">
   <link rel="apple-touch-icon" href="/rknsim2/icon.webp">
+  <link rel="preload" href="/rknsim/art/cap.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="/rknsim/art/base.webp" as="image" fetchpriority="high">
   <link rel="preload" href="/rknsim/art/arcade.woff" as="font" type="font/woff" crossorigin>
-  <script src="/new/site.js?v=a3faef74"></script>
-  <link rel="stylesheet" href="/new/fonts.css?v=ea81a05f">
+  <script defer src="/new/site.js?v=a3faef74"></script>
+  <link rel="stylesheet" href="/new/fonts.css?v=f10cd6dd">
   <link rel="stylesheet" href="/rknsim/game.css?v=a075b44a">
   <link rel="stylesheet" href="/rknsim2/winter.css?v=cf26c300">
   <link rel="stylesheet" href="/new/controls.css?v=d0d50134">
@@ -40,7 +42,7 @@
   <link rel="modulepreload" href="/rknsim2/sky.js?v=740969e1">
   <link rel="modulepreload" href="/rknsim2/lunar-sky.js?v=4a0ed37f">
   <link rel="modulepreload" href="/rknsim2/lunar.js?v=e075aab3">
-  <script type="module" src="/rknsim2/game.js?v=51b11f63"></script>
+  <script type="module" src="/rknsim2/game.js?v=bb2b888a"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -117,8 +119,8 @@
     <div class="machine">
       <div class="gains" aria-hidden="true"></div>
       <button type="button" class="ban" id="ban" aria-keyshortcuts="R Shift+R">
-        <img class="base" src="/rknsim/art/base.webp" width="136" height="96" alt="" draggable="false">
-        <img class="cap" src="/rknsim/art/cap.webp" width="136" height="96" alt="" draggable="false">
+        <img fetchpriority="high" class="base" src="/rknsim/art/base.webp" width="136" height="96" alt="" draggable="false">
+        <img fetchpriority="high" class="cap" src="/rknsim/art/cap.webp" width="136" height="96" alt="" draggable="false">
         <span class="plate"><span data-en="Ban">Забанить</span><kbd aria-hidden="true">R</kbd></span>
       </button>
       <span class="combo-meter" id="combo-meter" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
@@ -188,7 +190,7 @@
   </dialog>
   <dialog id="victory" aria-labelledby="victory-heading">
     <div class="victory-art">
-      <img src="/rknsim/art/banmaster.webp" width="96" height="80" alt="">
+      <img loading="lazy" src="/rknsim/art/banmaster.webp" width="96" height="80" alt="">
       <h2 id="victory-heading">BANMASTER</h2>
       <p data-en="All upgrades maxed out">Все улучшения на максимуме</p>
     </div>
@@ -198,7 +200,7 @@
   </dialog>
   <dialog id="achievements" aria-labelledby="awards-heading">
     <header class="window-header">
-      <img src="/rknsim/art/trophy.webp" width="32" height="32" alt="">
+      <img loading="lazy" src="/rknsim/art/trophy.webp" width="32" height="32" alt="">
       <h2 id="awards-heading" data-en="Achievements">Достижения</h2>
       <span id="award-count"></span>
       <button class="key close" type="button" aria-label="Закрыть" data-label="Close" autofocus><svg><use href="#close"/></svg></button>
@@ -219,17 +221,17 @@
     </header>
     <div class="effects">
       <button class="item" id="dns" type="button">
-        <img src="/rknsim/art/dns.webp" width="40" height="40" alt="">
+        <img loading="lazy" src="/rknsim/art/dns.webp" width="40" height="40" alt="">
         <span><b data-en="Break DNS">Сломать DNS</b><span class="detail" data-en="Clicks ×5 for 30 sec">Клики ×5 на 30 сек.</span><span class="condition"></span></span>
         <span class="price"></span>
       </button>
       <button class="item" id="runet" type="button">
-        <img src="/rknsim/art/runet.webp" width="40" height="40" alt="">
+        <img loading="lazy" src="/rknsim/art/runet.webp" width="40" height="40" alt="">
         <span><b data-en="Runet blackout">Уронить Рунет</b><span class="detail" data-en="Auto-bans ×3 for 5 min">Автобан ×3 на 5 мин.</span><span class="condition"></span></span>
         <span class="price"></span>
       </button>
       <section class="protocol">
-        <h3><img src="/rknsim/art/protocol.webp" width="32" height="32" alt=""><span data-en="New KVN protocol">Новый протокол KVN</span></h3>
+        <h3><img loading="lazy" src="/rknsim/art/protocol.webp" width="32" height="32" alt=""><span data-en="New KVN protocol">Новый протокол KVN</span></h3>
         <p id="protocol-description"></p>
         <button class="key" type="button" id="restart"></button>
         <div id="restart-check" hidden>

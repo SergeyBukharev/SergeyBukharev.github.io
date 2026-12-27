@@ -99,12 +99,19 @@ async function serve(event, page) {
   if (prepared) warm.delete(request.url);
   const reuse = page && !url.search && request.cache !== 'reload' && request.cache !== 'no-cache';
   const recent = prepared && Date.now() - prepared.time < 45000;
-  // HTML is scoped to the current build. Explicit reloads still reach the network.
+  // Never delay the Back button or other internal links. On direct entry,
+  // give a fast network a chance to replace an old offline snapshot.
   if (reuse && cached) {
     const date = Date.parse(cached.headers.get('Date'));
     if (!recent && (!date || Date.now() - date > 300000)) {
-      event.waitUntil(fetch(request, { cache: 'no-cache' })
-        .then(response => store(cache, key, response)).catch(() => {}));
+      const refresh = fetch(request, { cache: 'no-cache' }).then(response =>
+        response.status === 200 && !response.redirected &&
+          response.headers.get('Content-Type')?.includes('text/html') ? response : null
+      ).catch(() => null);
+      event.waitUntil(refresh.then(response => response && store(cache, key, response)));
+      if (!request.referrer.startsWith(self.location.origin + '/')) {
+        return await Promise.race([refresh, new Promise(resolve => setTimeout(resolve, 350))]) || cached;
+      }
     }
     return cached;
   }

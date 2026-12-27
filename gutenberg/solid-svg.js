@@ -13,7 +13,14 @@
   const unit=a=>mul(a,1/(Math.hypot(...a)||1));
   const area=p=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-a[1]*b[0]},0)/2;
   const path=p=>'M'+p.map(v=>v.map(n=>n.toFixed(3)).join(' ')).join('L')+'Z';
-  const bounds=p=>[Math.min(...p.map(v=>v[0])),Math.min(...p.map(v=>v[1])),Math.max(...p.map(v=>v[0])),Math.max(...p.map(v=>v[1]))];
+  function bounds(points){
+    let left=Infinity,top=Infinity,right=-Infinity,bottom=-Infinity;
+    for(const p of points){
+      left=Math.min(left,p[0]);right=Math.max(right,p[0]);
+      top=Math.min(top,p[1]);bottom=Math.max(bottom,p[1]);
+    }
+    return [left,top,right,bottom];
+  }
   const overlaps=(a,b)=>a[0]<b[2]-EPS&&a[2]>b[0]+EPS&&a[1]<b[3]-EPS&&a[3]>b[1]+EPS;
   // Split a convex polygon by ax + by + c = 0; retain the positive side.
   function half(p,a,b,c){
@@ -157,23 +164,24 @@
     solve(){
       const faces=this.faces;let comparisons=0,clipped=0;
       for(const f of faces){
-        let fragments=[f.p];
+        // A fragment keeps its bounds until the next cut actually splits it.
+        let fragments=[{p:f.p,box:f.box}];
         // Bounding boxes prune the exact vector cuts. The result is independent
         // of this traversal and of DOM paint order, even at interlocking parts.
         const nearby=faces.filter(g=>g!==f&&overlaps(f.box,g.box)).sort((a,b)=>b.plane[2]-a.plane[2]);
         for(const g of nearby){
           const diff=g.plane.map((v,i)=>v-f.plane[i]);
-          if(Math.max(...g.p.map(p=>diff[0]*p[0]+diff[1]*p[1]+diff[2]))<.00001)continue;
+          if(!g.p.some(p=>diff[0]*p[0]+diff[1]*p[1]+diff[2]>=.00001))continue;
           const near=half(g.p,diff[0],diff[1],diff[2]-.00001);
           if(!near.length)continue;const bb=bounds(near);comparisons++;
           const next=[];
           for(const fragment of fragments){
-            if(!overlaps(bounds(fragment),bb)){next.push(fragment);continue;}
-            next.push(...subtract(fragment,near));
+            if(!overlaps(fragment.box,bb)){next.push(fragment);continue;}
+            for(const p of subtract(fragment.p,near))next.push({p,box:bounds(p)});
           }
           fragments=next;if(!fragments.length)break;
         }
-        f.visible=fragments.filter(p=>Math.abs(area(p))>1e-5);
+        f.visible=fragments.map(fragment=>fragment.p).filter(p=>Math.abs(area(p))>1e-5);
         if(f.visible.length!==1||Math.abs(Math.abs(area(f.visible[0]||[]))-Math.abs(area(f.p)))>.001)clipped++;
       }
       this.stats={surfaces:faces.length,visible:faces.filter(f=>f.visible.length).length,comparisons,clipped};

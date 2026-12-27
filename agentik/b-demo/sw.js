@@ -8,7 +8,10 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   const existed=await caches.has(CACHE);
   const cache=await caches.open(CACHE);
   try{
-    await cache.addAll(FILES.map(path=>new Request(new URL(path,self.location.href),{cache:'reload'})));
+    await cache.addAll(FILES.map(path=>new Request(new URL(path,self.location.href),{
+      // Hashed chunks loaded by the current tab can be reused during offline setup.
+      cache:path.startsWith('./assets/')?'default':'reload',priority:'low'
+    })));
   }catch(error){
     if(!existed)await caches.delete(CACHE);
     throw error;
