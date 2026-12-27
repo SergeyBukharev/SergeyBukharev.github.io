@@ -1209,6 +1209,31 @@ html:has(dialog[open]) { overflow: hidden; }
     transition: transform .19s ease-out;
   }
   .snowing .settings.scrolled::after { transform: none; }
+  /* Keep the case link intact below the snow line, including during a swipe. */
+  .snowing .featured .visual.has-drift::after, .snowing .other .cover.has-drift::after { content: none; }
+  .snow-drift {
+    position: absolute;
+    z-index: 2;
+    inset: -34px 0 auto;
+    height: 44px;
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .snow-drift:active { cursor: grabbing; }
+  .other .snow-drift { top: -12px; height: 16px; }
+  .other .snow-drift canvas { top: -52px; }
+  .snow-drift canvas {
+    position: absolute;
+    left: -60px;
+    top: -30px;
+    width: calc(100% + 120px);
+    height: 156px;
+    max-width: none;
+    pointer-events: none;
+  }
 }
 @keyframes settle { from { opacity: 0; } }
 @keyframes flurry {

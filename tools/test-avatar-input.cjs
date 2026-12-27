@@ -12,7 +12,7 @@ async function run(engine) {
       serviceWorkers: 'block', hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
     page.setDefaultTimeout(4500);
     const errors = [], files = [];
-    let release;
+    let release, outage;
     const gate = new Promise(resolve => release = resolve);
     page.on('pageerror', e => errors.push(e.message));
     await page.addInitScript(() => Object.defineProperty(navigator, 'connection', {
@@ -24,6 +24,7 @@ async function run(engine) {
       if (url.origin !== origin || !file.startsWith(root + path.sep)) return route.abort();
       if (url.pathname.includes('/avatars/') && file.endsWith('.webp')) {
         files.push(path.basename(file));
+        if (outage && !file.endsWith('01.webp') && (outage === 'all' || !file.includes('strip-'))) return route.abort();
         if (!file.endsWith('01.webp')) await gate;
       }
       return route.fulfill({ path: file });
@@ -91,6 +92,22 @@ async function run(engine) {
     });
     await page.waitForTimeout(320);
     assert.notEqual(await avatar.locator('img:last-of-type').evaluate(i => i.src), poses[0]);
+    // Simulate an outage after the first page load. The fifth step needs a
+    // strip. Even without strips the embedded avatars must keep cycling.
+    for (outage of ['portraits', 'all']) {
+      await page.reload();
+      for (let i = 0; i < 5; i++) {
+        await tap();
+        await page.waitForTimeout(220);
+      }
+      const icon = page.locator('[data-avatar-favicon]');
+      const expected = outage === 'portraits' ? '05.png' : '132.png';
+      assert((await icon.getAttribute('href')).endsWith(expected), 'Stuck on step five: ' + outage);
+      assert.equal(await page.locator('.avatar img[src^="data:"]').count(), 2);
+      await page.keyboard.press('Control+ArrowLeft');
+      await page.waitForTimeout(240);
+      assert((await icon.getAttribute('href')).endsWith('04.png'));
+    }
     assert.deepEqual(errors, []);
     console.log(engine.name(), 'First tap, 24 rapid taps, footer and slow network OK', portraits);
   } finally {

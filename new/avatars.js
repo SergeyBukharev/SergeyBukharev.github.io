@@ -337,24 +337,61 @@
     for (const button of buttons) button.querySelector('canvas')?.remove();
   }
 
+  let stopSnow;
+  function winter(active) {
+    document.body.classList.toggle('snowing', active);
+    if (!active) {
+      stopSnow?.();
+      stopSnow = null;
+      return;
+    }
+    const src = document.querySelector('.winter')?.dataset.src;
+    if (src && !stopSnow) import(src).then(({ mount }) => {
+      if (!stopSnow && document.body.classList.contains('snowing')) stopSnow = mount();
+    }).catch(() => { /* The CSS caps still work offline without the module. */ });
+  }
+
   async function show(index, animate = true) {
     stopBrowsing();
     requested = index;
     const token = ++revision;
     const pending = prepare(index, 'high');
+    let strip;
     const waiting = requestAnimationFrame(() => {
       if (token !== revision || press?.cycling) return;
       for (const button of buttons) {
         if (distant.has(button)) continue;
         const tile = draw(button, index);
+        if (!tile && !strip) {
+          strip = loadStrip(Math.floor(frame(index) / stripSize));
+          strip.then(image => {
+            if (!image || token !== revision || settled) return;
+            for (const target of buttons) if (!distant.has(target)) draw(target, index);
+          });
+        }
         if (tile && animate && !reducedMotion.matches && tile.animate) springIn(tile, .94, 1);
       }
     });
+    let settled = false;
     let asset = await pending;
+    settled = true;
     cancelAnimationFrame(waiting);
     if (token !== revision) return;
-    // Offline, commit the actual preview rather than flashing the old image.
-    const canvas = !asset && draw(buttons[0], index);
+    // If the portrait is unavailable, try just its strip. With no connection
+    // at all, keep stepping in the chosen direction through known poses.
+    let canvas = !asset && draw(buttons[0], index);
+    if (!asset && !canvas) {
+      await (strip || loadStrip(Math.floor(frame(index) / stripSize)));
+      if (token !== revision) return;
+      for (let offset = 0; offset < count; offset++) {
+        const candidate = wrap(index + offset * direction);
+        canvas = draw(buttons[0], candidate);
+        if (canvas) {
+          requested = index = candidate;
+          break;
+        }
+      }
+    }
     if (canvas) {
       asset = new Image(canvas.width, canvas.height);
       asset.src = canvas.toDataURL();
@@ -367,7 +404,7 @@
       return;
     }
     shown = index;
-    if (home) document.body.classList.toggle('snowing', frame(index) === santa);
+    if (home) winter(frame(index) === santa);
     for (const button of buttons) {
       const previous = button.querySelector('img:last-of-type');
       const motion = animate && !reducedMotion.matches && !distant.has(button);
