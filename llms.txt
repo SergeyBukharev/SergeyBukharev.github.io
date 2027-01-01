@@ -41,6 +41,7 @@
 - [OiiA](https://buharev.site/oiia/) — игровой таймер для концентрации.
 - [Экспедиция](https://buharev.site/expedition/) — механика и интерфейс космической стратегии.
 - [Математическая игра](https://buharev.site/math/) — как встроить задания для школьников в сюжет.
+- [Параллакс](https://buharev.site/parallax/) — трёхмерная головоломка о масштабе. Проходите через порталы, меняйте размер куба и соревнуйтесь с роботом.
 - [RKN SIM](https://buharev.site/rknsim/) — первая версия игры-кликера.
 - [RKN SIM 2](https://buharev.site/rknsim2/) — кликер в зимнем дворе. После первого цикла открывается лунная база с новыми улучшениями и достижениями.
 - [KUBO Sky Run](https://buharev.site/kubo/) — 3D-паркур над облаками. Можно собирать кольца на готовых трассах, строить свои и делиться ими с друзьями.
@@ -59,3 +60,11 @@
 - [OiiA](https://buharev.site/cases/oiia/)
 - [Математическая игра](https://buharev.site/archive/math/)
 - [Веб-дизайн](https://buharev.site/archive/web/)
+
+## Интерактивные инструменты
+
+- [ASCII Skeleton Loader · Генератор заглушек](https://buharev.site/ascii-skeleton-loader/)
+- [Perception Simulator · Проверка доступности](https://buharev.site/perceptions/)
+- [Skills Toolkit · Инструкции для ИИ-агентов](https://buharev.site/skills_toolkit/)
+- [AURA · Лаборатория продуктовых решений](https://buharev.site/AURA-ToolKIT/)
+- [Дрозофила · Интерактивная 3D-модель](https://buharev.site/drosophila-summons-viewer/)

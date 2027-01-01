@@ -54,6 +54,30 @@
       <image:loc>https://buharev.site/new/media/cards/mechanisms.webp</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://buharev.site/new/media/cards/agentik.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/cards/morse.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/cards/ascii.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/cards/parallax.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/cards/perceptions.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/cards/skills.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/cards/aura.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://buharev.site/new/media/cards/fly.webp</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://buharev.site/new/media/cards/mojito-photo.webp</image:loc>
     </image:image>
     <image:image>
@@ -1137,5 +1161,26 @@
     <image:image>
       <image:loc>https://buharev.site/other/skill-tests/assets/og-telegraph.png</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://buharev.site/ascii-skeleton-loader/</loc>
+  </url>
+  <url>
+    <loc>https://buharev.site/parallax/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/parallax/share.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://buharev.site/perceptions/</loc>
+  </url>
+  <url>
+    <loc>https://buharev.site/skills_toolkit/</loc>
+  </url>
+  <url>
+    <loc>https://buharev.site/AURA-ToolKIT/</loc>
+  </url>
+  <url>
+    <loc>https://buharev.site/drosophila-summons-viewer/</loc>
   </url>
 </urlset>

@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#031e4b">
+<title>Параллакс — лаборатория масштаба</title>
+<link rel="canonical" href="https://buharev.site/parallax/">
+<meta name="description" content="Головоломка от первого лица. Меняйте свой рост и размер куба с помощью порталов. Пройдите испытания в лаборатории и обыграйте робота в дуэли.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://buharev.site/parallax/">
+<meta property="og:title" content="Параллакс — лаборатория масштаба">
+<meta property="og:description" content="Меняйте свой рост и размер куба с помощью порталов. Пройдите испытания и обыграйте робота в дуэли.">
+<meta property="og:image" content="https://buharev.site/parallax/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Параллакс. Робот вылетает из квадратного портала над горным озером и тянется к кубу.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Параллакс — лаборатория масштаба">
+<meta name="twitter:description" content="Головоломка с порталами, изменением масштаба и дуэлью против робота.">
+<meta name="twitter:image" content="https://buharev.site/parallax/share.png">
+<meta name="twitter:image:alt" content="Робот вылетает из портала и тянется к кубу на фоне гор.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "@id": "https://buharev.site/parallax/#game",
+  "url": "https://buharev.site/parallax/",
+  "name": "Параллакс",
+  "alternateName": "Parallax",
+  "inLanguage": "ru",
+  "description": "Трёхмерная головоломка от первого лица. Два портала меняют масштаб игрока и предметов.",
+  "image": "https://buharev.site/parallax/share.png",
+  "author": {"@type":"Person","@id":"https://buharev.site/#person","name":"Сергей Бухарев"},
+  "genre": "Головоломка",
+  "applicationCategory": "GameApplication",
+  "gamePlatform": "Web browser",
+  "isAccessibleForFree": true,
+  "browserRequirements": "WebGL 2, JavaScript"
+}
+</script>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png?v=9cce41e79989"><link rel="apple-touch-icon" href="icon-192.png?v=9cce41e79989"><link rel="stylesheet" href="loading.css?v=5cb85c2636c0">
+</head>
+<body>
+<div id="loading" role="status">
+  <svg class="boot-land" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#88bfef" d="M0 122 220 178 340 151 612 282 657 263 706 309 771 245 842 263 940 212 998 228 1185 115 1440 100V420H0Z"/>
+    <path fill="#2a6abd" d="M0 70 148 146 171 143 361 209 436 197 637 310 732 329 901 274 958 283 1113 180 1222 147 1440 89V420H0Z"/>
+    <path fill="#124584" d="M0 31 195 151 214 140 369 247 531 292 690 361 728 372 933 297 1049 275 1185 204 1310 130 1380 83 1440 48V420H0Z"/>
+    <path fill="#052759" d="M0 102 113 139 222 207 325 244 451 330 560 364 709 395 783 404 961 354 1110 266 1229 201 1391 101 1440 91V420H0Z"/>
+  </svg>
+  <div class="boot-block">
+    <svg class="boot-emblem" viewBox="0 0 84 84" aria-hidden="true"><path d="M42 2 82 42 42 82 2 42Z M24 49V25H60V49 M11 51 26 36 37 47 51 33 73 51 M28 65 44 49 56 61 M39 70 45 64 49 68"/><circle cx="39" cy="34" r="3" fill="currentColor" stroke="none"/></svg>
+    <div class="boot-brand" aria-label="Параллакс"><svg viewBox="0 0 542 84" aria-hidden="true">
+        <defs>
+          <path id="boot-a" fill-rule="evenodd" d="M0 84 16 0H40L56 84H38L36 69H20L18 84ZM22 54H34L28 16Z"/>
+          <path id="boot-l" d="M0 84 13 0H53V84H35V15H28L18 84Z"/>
+        </defs>
+        <path d="M0 84V0H52V84H34V15H18V84Z"/>
+        <use href="#boot-a" x="59"/>
+        <path fill-rule="evenodd" d="M123 84V0H161L174 12V43L161 55H141V84ZM141 15V40H152L156 36V19L152 15Z"/>
+        <use href="#boot-a" x="176"/>
+        <use href="#boot-l" x="239"/>
+        <use href="#boot-l" x="301"/>
+        <use href="#boot-a" x="361"/>
+        <path d="M425 84V0H443V33H451L463 0H482L465 40 483 84H463L451 48H443V84Z
+          M489 71V13L502 0H529L542 13V31H524V19L520 15H511L507 19V65L511 69H520L524 65V53H542V71L529 84H502Z"/>
+      </svg></div>
+    <div class="boot-details"><span id="boot-state">Загрузка</span><span id="boot-percent">0%</span></div>
+    <progress id="boot-meter" aria-label="Загружено данных" value="0" max="1"></progress>
+    <span id="boot-size"></span>
+    <button type="button" id="boot-retry" hidden>Повторить</button>
+  </div>
+</div>
+<script defer src="boot.js?v=27e210be5fcc" data-size="858144" data-style="assets.css?v=84433ddddb47" data-code="game.js?v=75a15ade9a23"></script>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="brand" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M20 1 38 11.5 20 22 2 11.5ZM2 16.2l18 10.5 18-10.5v5.4L20 32 2 21.6ZM2 26l18 10.4L38 26v3.9L20 40 2 29.9Z"/></symbol>
+<symbol id="keyboard" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2.5"/><path d="M5 9h.5M9.5 9h.5M14 9h.5M18.5 9h.5M5 12h.5M9.5 12h.5M14 12h.5M18.5 12h.5M8 15h8"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="compress" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9a4.4 4.4 0 0 1 0 6m2.8-9a8.5 8.5 0 0 1 0 12"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 0 6 6m0-6-6 6"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14" stroke-width="3.5" stroke-linecap="butt"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="mouse" viewBox="0 0 26 34"><rect x="2" y="1.5" width="22" height="31" rx="10.5"/><path d="M2 14h22M13 1.5V14"/></symbol>
+<symbol id="reset-icon" viewBox="0 0 24 24"><path d="m2.5 5 .3 6 6-.6M3 11a9 9 0 1 1 2 7"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5m-9 5v10"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="9" cy="4" r="2.2"/><path d="M3 10h12M9 10v5m-4 7 4-7 4 7M20 3v18m-2-16 2-2 2 2m-4 14 2 2 2-2"/></symbol>
+<symbol id="jump" viewBox="0 0 24 24"><path d="M4 21h16M12 17V3m-7 7 7-7 7 7"/></symbol>
+<symbol id="crouch" viewBox="0 0 24 24"><circle cx="15.5" cy="5" r="2.4"/><path d="m11.5 8-6 6.5 8 1.5 4 5h3M12 9l3 3.5h5M6 15l4 5H4"/></symbol>
+<symbol id="jetpack" viewBox="0 0 24 24"><path d="M9 16V7a3 3 0 0 1 6 0v9zM9 9 5 7l-2 3v5h4m8-6 4-2 2 3v5h-4M6 18v2m6-1v3m6-4v2"/></symbol>
+<symbol id="glass" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></symbol>
+<symbol id="palm" viewBox="0 0 24 24"><path d="M5 13V6a1.65 1.65 0 0 1 3.3 0v5-7.5a1.62 1.62 0 0 1 3.24 0V11 4.8a1.65 1.65 0 0 1 3.3 0V11 7a1.65 1.65 0 0 1 3.3 0v6l1.6-1.9c1.8-2.1 4 .2 2.1 2.5l-4.7 6c-2 2.7-8 3.1-10.5-1.1L5 13z"/></symbol>
+<symbol id="enter" viewBox="0 0 24 24"><path d="M9 6V3h12v18H9v-3M2 12h13m-5-5 5 5-5 5"/></symbol>
+<symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3.1 3.1 0 1 1 5.5 2c-1 1.3-2.5 1-2.5 3m0 3v.1"/></symbol>
+<symbol id="pad-icon" viewBox="0 0 24 24"><path d="M7 5h10c3 0 4 2 4.5 5l1 6c.4 3-2.6 4.3-4.4 2.3L15 15H9l-3.1 3.3C4.1 20.3 1 19 1.5 16l1-6C3 7 4 5 7 5Z"/><path d="M5.5 10H10m-2.25-2.25v4.5M15.5 11h.1M18 8.5h.1"/></symbol>
+<symbol id="armory-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M10 2.5a9.7 9.7 0 0 0 0 19M14 2.5a9.7 9.7 0 0 1 0 19M2 12h4m12 0h4"/></symbol>
+<symbol id="pull-mark" viewBox="0 0 24 24"><path d="M2 12h6m-4-4 4 4-4 4m18-4h-6m4-4-4 4 4 4M12 5v14"/></symbol>
+<symbol id="push-mark" viewBox="0 0 24 24"><path d="M2 12h6m-2-4-4 4 4 4m16-4h-6m2-4 4 4-4 4M12 5v14"/></symbol>
+</defs></svg>
+<canvas id="world" aria-label="3D-камера испытаний"></canvas>
+<section id="opening" hidden aria-label="Главное меню">
+  <div class="intro">
+    <svg class="crest" viewBox="0 0 84 84" aria-hidden="true">
+      <path d="M42 2 82 42 42 82 2 42Z M24 49V25H60V49 M11 51 26 36 37 47 51 33 73 51 M28 65 44 49 56 61 M39 70 45 64 49 68"/>
+      <circle cx="39" cy="34" r="3" fill="currentColor" stroke="none"/>
+    </svg>
+    <h1 class="wordmark" aria-label="Параллакс">
+      <svg viewBox="0 0 542 84" aria-hidden="true">
+        <defs>
+          <path id="title-a" fill-rule="evenodd" d="M0 84 16 0H40L56 84H38L36 69H20L18 84ZM22 54H34L28 16Z"/>
+          <path id="title-l" d="M0 84 13 0H53V84H35V15H28L18 84Z"/>
+        </defs>
+        <path d="M0 84V0H52V84H34V15H18V84Z"/>
+        <use href="#title-a" x="59"/>
+        <path fill-rule="evenodd" d="M123 84V0H161L174 12V43L161 55H141V84ZM141 15V40H152L156 36V19L152 15Z"/>
+        <use href="#title-a" x="176"/>
+        <use href="#title-l" x="239"/>
+        <use href="#title-l" x="301"/>
+        <use href="#title-a" x="361"/>
+        <path d="M425 84V0H443V33H451L463 0H482L465 40 483 84H463L451 48H443V84Z
+          M489 71V13L502 0H529L542 13V31H524V19L520 15H511L507 19V65L511 69H520L524 65V53H542V71L529 84H502Z"/>
+      </svg>
+    </h1>
+    <div class="start-options">
+      <button class="primary" id="start"><span id="startLabel">Начать</span></button>
+      <button id="newDuel" hidden>Новая дуэль</button>
+      <button id="missions">Испытания</button>
+      <button id="options">Настройки</button>
+    </div>
+  </div>
+  <div class="menu-foot"><svg><use href="#pad-icon"/></svg><span id="padCount"></span></div>
+  <a class="back-site" href="https://buharev.site/" target="_top" aria-label="Назад на buharev.site" title="Назад на buharev.site">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27 16H5m10-10L5 16l10 10"/></svg>
+  </a>
+</section>
+<section id="result" hidden aria-label="Результат матча">
+  <div class="result-inner">
+    <h2 id="resultTitle"></h2>
+    <div id="resultTime"></div>
+    <div class="result-buttons"><button class="primary" id="again">Ещё раз</button><button id="toMenu">В меню</button></div>
+  </div>
+</section>
+<div id="shade"></div>
+<div id="warp"></div>
+<div id="hud">
+  <div class="run-speed" id="running" hidden></div>
+  <div id="objective">
+    <h1 id="task" role="status">Увеличьте куб</h1>
+    <div id="progress" hidden></div>
+    <div id="online" hidden></div>
+  </div>
+  <div id="raceHud" hidden aria-label="Время и размеры кубов">
+    <div class="duel-strip">
+      <div class="team" id="ownTeam" title="Ваш куб"><i class="ball-icon"></i><span class="sr-only">Вы</span><b id="ourSize"></b></div>
+      <span id="raceClock"></span>
+      <div class="team" id="otherTeam" title="Куб соперника"><i class="ball-icon"></i><span class="sr-only">ИИ</span><b id="rivalSize"></b></div>
+    </div>
+  </div>
+  <nav id="buttons" aria-label="Быстрые настройки">
+    <button id="armory" title="Оружие, улучшения и скины" aria-label="Выбор оружия"><svg><use href="#armory-icon"/></svg><span>Оружие</span><kbd>М3</kbd></button>
+    <button id="mode" title="Портал в воздухе (G)" aria-pressed="false" aria-label="Портал в воздухе"><svg><use href="#cube"/></svg><span>В воздухе</span><kbd>G</kbd></button>
+    <button id="help" title="Управление (H)" aria-label="Управление"><svg><use href="#keyboard"/></svg><span>Управление</span></button>
+    <button id="audio" title="Звук (M)" aria-label="Звук"><svg><use href="#volume"/></svg></button>
+    <button id="full" title="Полный экран (F)" aria-label="Полный экран"><svg><use href="#expand"/></svg></button>
+    <button id="menu" title="Пауза (Esc)" aria-label="Пауза"><svg><use href="#pause"/></svg><kbd>Esc</kbd></button>
+  </nav>
+  <div id="depth" hidden><button id="near" aria-label="Ближе">−</button><output id="distance"></output><button id="far" aria-label="Дальше">+</button></div>
+  <div id="aim" aria-hidden="true">
+    <svg viewBox="-24 -24 48 48">
+      <defs><path id="aimArc" d="M-3.5-14A14.43 14.43 0 0 0-3.5 14"/></defs>
+      <g class="ring">
+        <g class="rim"><use href="#aimArc"/><use href="#aimArc" transform="scale(-1 1)"/></g>
+        <use href="#aimArc" class="arc left"/>
+        <use href="#aimArc" class="arc right" transform="scale(-1 1)"/>
+      </g>
+      <circle r="2.25" fill="white" stroke="#101a24" stroke-width="2" paint-order="stroke"/>
+    </svg>
+  </div>
+  <div id="notice" role="status" hidden></div>
+  <div id="jet" hidden>
+    <svg><use href="#jetpack"/></svg>
+    <div><div><span id="jetTime" aria-label="Джетпак"></span></div><div id="jetTrack"><i></i></div></div>
+  </div>
+  <div id="laps" hidden><svg><use href="#enter"/></svg><span></span></div>
+  <div id="edgeHint" hidden>Мышь не захвачена <kbd>F</kbd> Полный экран и повтор</div>
+  <button id="travel" hidden><svg><use href="#enter"/></svg><span>Пройти</span><kbd>T</kbd></button>
+  <div id="mark" hidden><div></div><span></span></div>
+  <div id="lessonTarget" hidden aria-hidden="true"><i></i></div>
+  <div id="receiver" hidden><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M8 8 18 18 28 8 M8 15 18 25 28 15"/></svg></div>
+  <div id="hints">
+    <button id="action" hidden></button>
+
+  </div>
+  <div id="legend">
+    <div class="port orange">
+      <svg viewBox="0 0 26 34"><use href="#mouse"/><path fill="currentColor" stroke="none" d="M4 12v-1A9 9 0 0 1 11 3.7V12Z"/></svg>
+      <div><strong>×6</strong></div>
+    </div>
+    <div class="port blue">
+      <svg viewBox="0 0 26 34"><use href="#mouse"/><path fill="currentColor" stroke="none" d="M22 12v-1A9 9 0 0 0 15 3.7V12Z"/></svg>
+      <div><strong>÷6</strong></div>
+    </div>
+  </div>
+  <div id="fieldLegend" hidden><span><svg><use href="#pull-mark"/></svg><b>ЛКМ</b>Тяга</span><span><svg><use href="#push-mark"/></svg><b>ПКМ</b>Толчок</span></div>
+  <div id="fieldReadout" hidden></div>
+  <div id="mini"></div>
+  <button id="player" title="Масштаб персонажа и переходы (3 / 4)" aria-label="Масштаб персонажа и выбор портала" aria-expanded="false">
+    <svg><use href="#person"/></svg><span>Рост</span><strong id="playerScale">1:1</strong><b id="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b>
+  </button>
+  <div id="routes" hidden>
+    <button id="viaOrange" class="orange"><svg><use href="#enter"/></svg><span>Пройти ×6</span><kbd>3</kbd></button>
+    <button id="viaBlue" class="blue"><svg><use href="#enter"/></svg><span>Пройти ÷6</span><kbd>4</kbd></button>
+  </div>
+  <button id="next" hidden><svg><use href="#check"/></svg><span></span><kbd>Enter</kbd></button>
+  <div id="touch">
+    <div id="stick" aria-label="Движение"><b></b></div>
+    <button id="tgrow" class="orange" aria-label="Белый портал">×6</button>
+    <button id="tshrink" class="blue" aria-label="Тёмно-синий портал">÷6</button>
+    <button id="tgrab"><svg><use href="#palm"/></svg><span>Взять</span></button>
+    <button id="tdrop" hidden>Положить</button>
+    <button id="tjump" aria-label="Прыжок"><svg><use href="#jump"/></svg></button>
+    <button id="tcrouch" aria-label="Присесть" aria-pressed="false"><svg><use href="#crouch"/></svg></button>
+    <button id="tzoom" aria-label="Приблизить" aria-pressed="false"><svg><use href="#glass"/></svg></button>
+  </div>
+</div>
+<div id="duo" hidden><button id="duoMenu" aria-label="Пауза"><svg><use href="#pause"/></svg></button></div>
+<div class="pause-blur" aria-hidden="true"><i></i><i></i><i></i></div>
+<dialog id="panel">
+  <div class="panel-head">
+    <button id="closePanel" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div>
+  <div id="tabs"><button data-tab="pauseView">Испытания</button><button data-tab="howView">Управление</button><button data-tab="settingsView">Настройки</button></div>
+  <section id="pauseView">
+    <h2 id="pauseHeading">Пауза</h2>
+    <div id="pauseGoal"></div>
+    <div id="levels"></div>
+    <div id="experiments">
+      <button id="loopTest"><svg><use href="#enter"/></svg>Петля <kbd>V</kbd></button>
+      <button id="clearPair">Убрать порталы <kbd>X</kbd></button>
+    </div>
+    <button id="reset"><svg><use href="#reset-icon"/></svg>Заново <kbd>R</kbd></button>
+  </section>
+  <section id="howView" hidden>
+    <h2>Как играть</h2>
+    <p id="tip"></p>
+    <div class="controls" id="padHelp" hidden>
+      <div><span>Оружие и снаряжение</span><b>Удерживайте R3 + стик</b></div>
+      <div><span>Улучшения · Скины</span><b>На внешнем кольце ↑ · ↓</b></div>
+      <div><span>Тяга · Толчок</span><b>RT / R2 · LT / L2</b></div>
+      <div><span>Движение · Обзор</span><b>Левый · Правый стик</b></div>
+      <div><span>Бег · Прицеливание</span><b>L3 · RB / R1</b></div>
+      <div><span>Прыжок · Второй прыжок</span><b>A / ×</b></div>
+      <div><span>Джетпак · Разгон вперёд</span><b>Держать A / × · + L3</b></div>
+      <div><span>Присесть или встать</span><b>B / ○</b></div>
+      <div><span>Взять · Притянуть издалека</span><b>X / □ · Y / △</b></div>
+      <div><span>Увеличить · Бросить</span><b><em class="orange">RT / R2</em></b></div>
+      <div><span>Уменьшить · Положить</span><b><em class="blue">LT / L2</em></b></div>
+      <div><span>В воздухе · Дальность</span><b>LB / L1 · ↑ ↓</b></div>
+      <div><span>Пройти · Быстрый переход</span><b>R3 · <em class="orange">←</em> <em class="blue">→</em></b></div>
+      <div><span>Убрать порталы · Далее</span><b>↓ · ↑</b></div>
+      <div><span>Справка · Пауза</span><b>View / Create · Start / Options</b></div>
+      <div><span>Выбор в меню · Подтвердить</span><b>Крестовина · A / ×</b></div>
+    </div>
+    <p class="note" id="padNote" hidden>Нажмите кнопку на каждом геймпаде, чтобы играть вдвоём. У каждого свой прицел и джетпак. Порталы и предмет общие.</p>
+    <div class="controls" id="controls">
+      <div><span>Оружие и снаряжение</span><b>Зажать колёсико или Tab</b></div>
+      <div><span>Улучшения · Скины</span><b>Внешнее кольцо ↑ · ↓</b></div>
+      <div><span>Гравитонометр · Тяга и толчок</span><b>ЛКМ · ПКМ</b></div>
+      <div><span>Движение и обзор</span><b>WASD · Мышь</b></div>
+      <div><span>Бег · Зум</span><b>Shift · Z</b></div>
+      <div><span>Присесть или встать</span><b>B или коротко Ctrl</b></div>
+      <div><span>Бег вдоль стены</span><b>Shift + движение</b></div>
+      <div><span>Разгон до ×3</span><b>Shift + прыжки</b></div>
+      <div><span>Тянуть куб магнитом</span><b>Удерживать ЛКМ</b></div>
+      <div><span>Прыжок · Двойной прыжок</span><b>Пробел ×1 · ×2</b></div>
+      <div><span>Джетпак · 2,4 с тяги</span><b>Зажать пробел на 0,3 с</b></div>
+      <div><span>Разгон в полёте</span><b>Shift при активной тяге</b></div>
+      <div><span>Переместить портал</span><b><em class="orange">ЛКМ ×6</em> · <em class="blue">ПКМ ÷6</em></b></div>
+      <div><span>В воздухе · Дальность</span><b>G · Колесо</b></div>
+      <div><span>Войти или упасть в портал</span><b>Без кнопки</b></div>
+      <div><span>Перейти на расстоянии</span><b>T</b></div>
+      <div><span>Падение по кругу · Убрать пару</span><b>V · X</b></div>
+      <div><span>Быстрый переход</span><b><em class="orange">3 ×6</em> · <em class="blue">4 ÷6</em></b></div>
+      <div><span>Взять · Положить</span><b>E</b></div>
+      <div><span>Бросить · Опустить</span><b>ЛКМ · ПКМ</b></div>
+      <div><span>Притянуть предмет</span><b>Q</b></div>
+      <div><span>Начать заново · Пауза</span><b>R · Esc</b></div>
+      <div><span>Полный экран · Звук · Справка</span><b>F · M · H</b></div>
+    </div>
+    <p class="note" id="note">Отпустите пробел, чтобы сберечь заряд. При посадке ранец зарядится. Для петли откройте порталы на полу и потолке.</p>
+  </section>
+  <section id="settingsView" hidden>
+    <h2>Настройки</h2>
+    <label>Чувствительность <output id="sensOut"></output><input type="range" id="sens" min="15" max="180" value="75"></label>
+    <label>Сглаживание <output id="smoothOut"></output><input type="range" id="smooth" min="0" max="90" value="0"></label>
+    <label>Поле зрения <output id="fovOut"></output><input type="range" id="fov" min="50" max="86" value="62"></label>
+    <label>Громкость <output id="volOut"></output><input type="range" id="vol" min="0" max="100" value="45"></label>
+    <label class="toggle">Подсказки<input id="tips" type="checkbox" checked></label>
+  </section>
+  <div id="saveWarning" hidden>Браузер не разрешил сохранить матч на устройстве.</div>
+  <div class="pause-row"><button id="resume"><span id="resumeLabel">Продолжить</span><svg><use href="#arrow"/></svg></button>
+  <button id="home" hidden>В меню</button></div>
+</dialog>
+<noscript>Чтобы играть, включите JavaScript.</noscript>
+<!--
+three
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+@fontsource-variable/manrope
+Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+–––––––––––––––––––––––––––––-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+–––––––––––––––––––––––––––––-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting – in part or in whole – any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+@fontsource/ibm-plex-mono
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+
+–––––––––––––––––––––––––––––-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+–––––––––––––––––––––––––––––-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting – in part or in whole – any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</body>
+</html>

@@ -33,6 +33,7 @@
   Tyter                 https://buharev.site/tyter/
   GOLOS                 https://buharev.site/GOLOS/
   OiiA                  https://buharev.site/oiia/
+  Параллакс             https://buharev.site/parallax/
   РКН SIM               https://buharev.site/rknsim/
   РКН SIM 2             https://buharev.site/rknsim2/
   KUBO Sky Run          https://buharev.site/kubo/

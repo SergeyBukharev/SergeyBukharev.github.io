@@ -322,6 +322,46 @@
     sync();
   }
 
+  function initProjectGrid() {
+    const grid = byId('project-grid');
+    const button = byId('more-projects');
+    if (!grid || !button) return;
+    const extra = [...grid.children].slice(16);
+    if (!extra.length) return;
+    const [more, less] = button.querySelectorAll('span');
+    const target = () => extra.find(item => '#' + item.id === location.hash);
+    function show(expanded) {
+      for (const item of extra) item.hidden = !expanded;
+      button.setAttribute('aria-expanded', String(expanded));
+      more.hidden = expanded;
+      less.hidden = !expanded;
+    }
+    show(Boolean(history.state?.moreProjects || target()));
+    button.hidden = false;
+    button.addEventListener('click', event => {
+      const expanded = extra[0].hidden;
+      const wasTarget = target();
+      show(expanded);
+      const url = !expanded && wasTarget ? location.pathname + location.search : location.href;
+      history.replaceState({ ...history.state, moreProjects: expanded }, '', url);
+      if (expanded && !event.detail) extra[0].querySelector('a').focus({ preventScroll: true });
+      if (expanded && !reducedMotion.matches && extra[0].animate) {
+        extra.forEach((item, i) => item.animate([
+          { opacity: 0, transform: 'translateY(6px)' },
+          { opacity: 1, transform: 'translateY(0)' }
+        ], { duration: 220, delay: Math.min(i, 6) * 24, easing: 'ease-out', fill: 'backwards' }));
+      }
+      if (expanded) button.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    });
+    addEventListener('hashchange', () => {
+      const item = target();
+      if (item?.hidden) {
+        show(true);
+        item.scrollIntoView({ block: 'center' });
+      }
+    });
+  }
+
   function dismiss(dialog, onClosed) {
     if (!dialog.open || dialog.classList.contains('closing')) return;
     const finish = () => {
@@ -346,7 +386,7 @@
       const transition = event.viewTransition;
       if (!transition || !target) return;
       const path = new URL(target).pathname;
-      if (path !== '/' && path !== '/new/' && !/^\/(?:kubo|rknsim2?)\//.test(path)) return;
+      if (path !== '/' && path !== '/new/' && !/^\/(?:kubo|parallax|rknsim2?)\//.test(path)) return;
       // An intentional skip rejects ready before a snapshot is taken.
       transition.ready.catch(() => {});
       transition.skipTransition();
@@ -829,6 +869,7 @@
     }
     if (byId('work-tab')) {
       initTabs();
+      initProjectGrid();
       initContacts();
     }
     if (byId('book')) initNavigation();

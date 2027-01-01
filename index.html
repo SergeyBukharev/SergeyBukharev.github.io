@@ -335,12 +335,59 @@ article > p, .case section > * + * { margin-top: 8px; }
   box-shadow: 0 0 2px rgb(0 0 0 / 12%);
 }
 .visual .chevron { position: absolute; right: 8px; top: 8px; }
-.other ul, .job { margin-top: 16px; }
-.other a, .next { display: flex; align-items: center; gap: 16px; padding-block: 12px; }
-.other .cover { flex: 0 0 64px; width: 64px; border-radius: 10px; }
-.other a > span:nth-child(2) { text-wrap: balance; }
-.other li + li, .case footer, #contents a + a { border-top: 1px solid var(--line); }
-.other .chevron, .next .chevron { margin-left: auto; }
+.job { margin-top: 16px; }
+.next { display: flex; align-items: center; gap: 16px; padding-block: 12px; }
+.case footer, #contents a + a { border-top: 1px solid var(--line); }
+.next .chevron { margin-left: auto; }
+#project-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: clamp(20px,4vw,32px) 0;
+  margin: 24px 0 0;
+}
+.other a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  border-radius: 12px;
+  text-align: center;
+  font-size: clamp(12px,3.5vw,15px);
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.other .cover {
+  width: min(76%,96px);
+  border-radius: 23%;
+  box-shadow: 0 1px 2px #0001,0 4px 12px #0000000a;
+}
+.other .cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 1;
+  box-shadow: inset 0 0 0 1px rgb(128 128 128 / .17);
+  pointer-events: none;
+}
+#more-projects {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--tap, 48px);
+  margin-top: 24px;
+  border-radius: 12px;
+  background: var(--rail);
+  font-size: 16px;
+  font-weight: 500;
+}
+#more-projects[aria-expanded="true"] svg { transform: rotate(180deg); }
+#more-projects:active { opacity: .78; }
 .job { display: grid; grid-template-columns: 52px 1fr; gap: 12px; }
 .job h4 { display: none; }
 .job + .job { margin-top: 32px; }
@@ -429,7 +476,8 @@ dialog {
 html:has(dialog[open]) { overflow: hidden; }
 dialog::backdrop { background: rgb(0 0 0 / 64%); }
 @media (hover: hover) {
-  .other a:hover .chevron, .next:hover .chevron, figure a:hover .chevron { background: #dedee1; }
+  .next:hover .chevron, figure a:hover .chevron { background: #dedee1; }
+  #more-projects:hover { background: color-mix(in srgb,var(--rail),var(--text) 8%); }
   .contacts a:hover, #contents a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
   a:hover .chevron img { transform: translateX(2px); }
 }
@@ -440,8 +488,6 @@ dialog::backdrop { background: rgb(0 0 0 / 64%); }
         ((max-device-width: 980px) and (min-resolution: 2dppx))) {
   [role="tab"] { line-height: 1.0667; }
 
-  .other a { gap: 12px; }
-  .other .cover { width: 52px; flex-basis: 52px; }
   .job { gap: 8px; }
   .job-title { display: none; }
   .job h3 { font-weight: 400; }
@@ -451,6 +497,12 @@ dialog::backdrop { background: rgb(0 0 0 / 64%); }
 
 }
 @media (prefers-reduced-motion: no-preference) {
+  .other .cover, #more-projects svg { transition: transform .2s cubic-bezier(.2,.7,.3,1); }
+  #more-projects { transition: background-color .18s, opacity .14s; }
+  @media (hover: hover) and (pointer: fine) {
+    .other a:hover .cover { transform: translateY(-3px); }
+  }
+  .other a:active .cover { transform: scale(.95); }
   .settings::before, .settings button, .chevron img { transition: transform .19s ease-out; }
   @media (hover: hover) and (pointer: fine) {
     .featured .cover > img { transition: transform .38s cubic-bezier(.22,.78,.24,1); }
@@ -1479,12 +1531,50 @@ html:has(dialog[open]) { overflow: hidden; }
           },
           {
             "@id": "https://buharev.site/mechanisms/"
+          },
+          {
+            "@type": "CreativeWork",
+            "url": "https://buharev.site/agentik/",
+            "name": "Agentik · ИИ-помощники для работы и творчества"
+          },
+          {
+            "@type": "CreativeWork",
+            "url": "https://buharev.site/other/skill-tests/telegraph/",
+            "name": "Телеграф Морзе"
+          },
+          {
+            "@type": "CreativeWork",
+            "url": "https://buharev.site/ascii-skeleton-loader/",
+            "name": "ASCII Skeleton Loader · Генератор заглушек"
+          },
+          {
+            "@id": "https://buharev.site/parallax/#game"
+          },
+          {
+            "@type": "CreativeWork",
+            "url": "https://buharev.site/perceptions/",
+            "name": "Perception Simulator · Проверка доступности"
+          },
+          {
+            "@type": "CreativeWork",
+            "url": "https://buharev.site/skills_toolkit/",
+            "name": "Skills Toolkit · Инструкции для ИИ-агентов"
+          },
+          {
+            "@type": "CreativeWork",
+            "url": "https://buharev.site/AURA-ToolKIT/",
+            "name": "AURA · Лаборатория продуктовых решений"
+          },
+          {
+            "@type": "CreativeWork",
+            "url": "https://buharev.site/drosophila-summons-viewer/",
+            "name": "Дрозофила · Интерактивная 3D-модель"
           }
         ],
         "mentions": {
           "@type": "ItemList",
           "name": "Проекты",
-          "numberOfItems": 16,
+          "numberOfItems": 24,
           "itemListElement": [
             {
               "@type": "ListItem",
@@ -1581,6 +1671,54 @@ html:has(dialog[open]) { overflow: hidden; }
               "position": 16,
               "name": "Анатомия механизмов · Интерактивная коллекция",
               "url": "https://buharev.site/mechanisms/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 17,
+              "name": "Agentik · ИИ-помощники для работы и творчества",
+              "url": "https://buharev.site/agentik/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 18,
+              "name": "Телеграф Морзе",
+              "url": "https://buharev.site/other/skill-tests/telegraph/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 19,
+              "name": "ASCII Skeleton Loader · Генератор заглушек",
+              "url": "https://buharev.site/ascii-skeleton-loader/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 20,
+              "name": "Параллакс · Лаборатория масштаба",
+              "url": "https://buharev.site/parallax/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 21,
+              "name": "Perception Simulator · Проверка доступности",
+              "url": "https://buharev.site/perceptions/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 22,
+              "name": "Skills Toolkit · Инструкции для ИИ-агентов",
+              "url": "https://buharev.site/skills_toolkit/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 23,
+              "name": "AURA · Лаборатория продуктовых решений",
+              "url": "https://buharev.site/AURA-ToolKIT/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 24,
+              "name": "Дрозофила · Интерактивная 3D-модель",
+              "url": "https://buharev.site/drosophila-summons-viewer/"
             }
           ]
         },
@@ -1594,7 +1732,7 @@ html:has(dialog[open]) { overflow: hidden; }
   <link rel="icon" href="/new/media/favicon-avatar.png" type="image/png" sizes="64x64" data-avatar-favicon>
   <noscript><style>[role="tablist"], .settings { display: none; }</style></noscript>
   <script defer fetchpriority="auto" src="/new/avatars.js?v=96d1a067"></script>
-  <script defer fetchpriority="low" src="/new/site.js?v=a3faef74"></script>
+  <script defer fetchpriority="low" src="/new/site.js?v=061659d1"></script>
 </head>
 <body class="home">
   <div class="winter" data-src="/new/snow.js?v=2ff6cc89" aria-hidden="true"><i></i><i></i></div>
@@ -1674,33 +1812,134 @@ html:has(dialog[open]) { overflow: hidden; }
         </a>
         <p data-en="I moved the UI kit to design tokens and linked components to code. Designing screens took about 35% less time.">Перевёл UI-кит на токены и связал компоненты с кодом. Проектирование экранов ускорилось примерно на 35%.</p>
       </article>
-      <section class="other">
-        <h2 data-en="More projects">Другие проекты</h2>
-        <ul>
-          <li id="vsesmart-checkout"><a href="/vsesmart-checkout/"><span class="cover checkout"><img src="/new/media/cards/checkout.webp" alt="Корзина на телефоне с подсказкой о скидке" data-alt="A mobile shopping cart with a discount prompt" width="192" height="189" loading="lazy" fetchpriority="low" decoding="async"></span><span data-en="Vsesmart · Cart and checkout">Всёсмарт · Корзина и чекаут</span><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a></li>
-          <li id="vsetak"><a href="/vsetak/"><span class="cover vsetak"><img src="/new/media/cards/vsetak.webp" alt="Маршрут корпоративного автобуса на карте" data-alt="A company bus route on a map" width="192" height="192" loading="lazy" fetchpriority="low" decoding="async"></span><span data-en="VseTak · Employee app">ВсёТак · Сервис для сотрудников</span><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a></li>
-          <li id="oiia"><a href="/oiia/"><span class="cover oiia"><img src="/new/media/cards/oiia.webp" alt="Котёнок в комнате с таймером для концентрации" data-alt="A kitten in a room with a focus timer" width="192" height="192" loading="lazy" fetchpriority="low" decoding="async"></span><span data-en="OiiA · Focus timer">OiiA · Таймер фокуса</span><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a></li>
-          <li id="expedition"><a href="/expedition/"><span class="cover expedition"><img src="/new/media/cards/expedition.webp" alt="Стартовый экран стратегии с моделью планеты" data-alt="The strategy game’s opening screen with a globe" width="192" height="189" loading="lazy" fetchpriority="low" decoding="async"></span><span data-en="Expedition · Space strategy">Экспедиция · Космическая стратегия</span><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a></li>
-          <li id="rknsim2"><a href="/rknsim2/"><span class="cover"><img src="/rknsim2/icon.webp" alt="Лососевая кнопка бана" data-alt="A salmon pixel art ban button" width="192" height="192" loading="lazy" decoding="async"></span><span data-en="RKN SIM 2 · Winter courtyard and lunar base">РКН SIM 2 · Зимний двор и лунная база</span><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a></li>
-          <li id="rknsim"><a href="/rknsim/"><span class="cover"><img src="/new/media/rknsim.webp" alt="Красная пиксельная кнопка бана" data-alt="A red pixel art ban button" width="192" height="192" loading="lazy" decoding="async"></span><span data-en="RKN SIM · Clicker game">РКН SIM · Игра-кликер</span><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a></li>
-          <li id="kubo"><a href="/kubo/"><span class="cover"><img src="/new/media/cards/kubo.webp" alt="Кот в красном шарфе с золотым кольцом" data-alt="A cat in a red scarf with a gold ring" width="180" height="180" loading="lazy" fetchpriority="low" decoding="async"></span><span data-en="KUBO Sky Run · 3D parkour">KUBO Sky Run · 3D-паркур</span><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a></li>
-          <li id="math"><a href="/math/"><span class="cover math"><img src="/new/media/cards/math.webp" alt="Комната с компьютером и подсказкой для начала игры" data-alt="A room with a computer and a hint to start the game" width="192" height="123" loading="lazy" fetchpriority="low" decoding="async"></span><span data-en="Math adventure">Математическая игра</span><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a></li>
-          <li id="web"><a href="/web/"><span class="cover web"><img src="/new/media/cards/web.webp" alt="Макеты продуктовых сайтов на ноутбуке" data-alt="Product website designs on a laptop" width="192" height="128" loading="lazy" fetchpriority="low" decoding="async"></span><span data-en="Web design · Korvet and Fplus">Веб-дизайн · Корвет и Fplus</span><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a></li>
-          <li id="golos"><a href="/GOLOS/" target="_blank" rel="noopener"><span class="cover golos"><img src="/new/media/cards/golos.webp" alt="Зелёная звуковая волна между собеседниками на вокзале" data-alt="A green sound wave between two people talking at a station" width="320" height="168" loading="lazy" fetchpriority="low" decoding="async"></span><span data-en="GOLOS · Live speech translation">GOLOS · Синхронный перевод речи</span><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a></li>
-          <li id="research"><a href="/new/research/"><span class="cover"><img src="/new/media/research.webp" alt="Оранжевая тетрадь с лупой" data-alt="Orange notebook with a magnifying glass" width="192" height="192" loading="lazy" decoding="async"></span><span data-en="Business research · A practical guide in Russian">Исследования для бизнеса · Методичка</span><span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span></a></li>
+      <section class="other" aria-labelledby="projects-heading">
+        <h2 id="projects-heading" data-en="Other projects">Другие проекты</h2>
+        <ul id="project-grid">
+          <li id="vsesmart-checkout">
+            <a href="/vsesmart-checkout/" aria-label="Всёсмарт · Корзина и чекаут" data-label="Vsesmart · Cart and checkout">
+              <span class="cover"><img src="/new/media/cards/checkout.webp" width="96" height="96" alt="" loading="lazy" fetchpriority="low" decoding="async"></span>
+              <span data-en="Vsesmart">Всёсмарт</span>
+            </a>
+          </li>
+          <li id="vsetak">
+            <a href="/vsetak/" aria-label="ВсёТак · Сервис для сотрудников" data-label="VseTak · Employee app">
+              <span class="cover"><img src="/new/media/cards/vsetak.webp" width="96" height="96" alt="" loading="lazy" fetchpriority="low" decoding="async"></span>
+              <span data-en="VseTak">ВсёТак</span>
+            </a>
+          </li>
+          <li id="oiia">
+            <a href="/oiia/" aria-label="OiiA · Таймер фокуса" data-label="OiiA · Focus timer">
+              <span class="cover"><img src="/new/media/cards/oiia.webp" width="96" height="96" alt="" loading="lazy" fetchpriority="low" decoding="async"></span>
+              <span data-en="OiiA">OiiA</span>
+            </a>
+          </li>
+          <li id="expedition">
+            <a href="/expedition/" aria-label="Экспедиция · Космическая стратегия" data-label="Expedition · Space strategy">
+              <span class="cover"><img src="/new/media/cards/expedition.webp" width="96" height="96" alt="" loading="lazy" fetchpriority="low" decoding="async"></span>
+              <span data-en="Expedition">Экспедиция</span>
+            </a>
+          </li>
+          <li id="rknsim2">
+            <a href="/rknsim2/" aria-label="РКН SIM 2 · Зимний двор и лунная база" data-label="RKN SIM 2 · Winter courtyard and lunar base">
+              <span class="cover"><img src="/rknsim2/icon.webp" width="96" height="96" alt="" loading="lazy" fetchpriority="low" decoding="async"></span>
+              <span data-en="RKN SIM 2">РКН SIM 2</span>
+            </a>
+          </li>
+          <li id="rknsim">
+            <a href="/rknsim/" aria-label="РКН SIM · Игра-кликер" data-label="RKN SIM · Clicker game">
+              <span class="cover"><img src="/new/media/rknsim.webp" width="96" height="96" alt="" loading="lazy" fetchpriority="low" decoding="async"></span>
+              <span data-en="RKN SIM">РКН SIM</span>
+            </a>
+          </li>
+          <li id="kubo">
+            <a href="/kubo/" aria-label="KUBO Sky Run · 3D-паркур" data-label="KUBO Sky Run · 3D parkour">
+              <span class="cover"><img src="/new/media/cards/kubo.webp" width="96" height="96" alt="" loading="lazy" fetchpriority="low" decoding="async"></span>
+              <span data-en="KUBO">KUBO</span>
+            </a>
+          </li>
+          <li id="math">
+            <a href="/math/" aria-label="Математическая игра" data-label="Math adventure">
+              <span class="cover"><img src="/new/media/cards/math.webp" width="96" height="96" alt="" loading="lazy" fetchpriority="low" decoding="async"></span>
+              <span data-en="Math">Математика</span>
+            </a>
+          </li>
+          <li id="web">
+            <a href="/web/" aria-label="Веб-дизайн · Корвет и Fplus" data-label="Web design · Korvet and Fplus">
+              <span class="cover"><img src="/new/media/cards/web.webp" width="96" height="96" alt="" loading="lazy" fetchpriority="low" decoding="async"></span>
+              <span data-en="Web design">Веб-дизайн</span>
+            </a>
+          </li>
+          <li id="golos">
+            <a href="/GOLOS/" target="_blank" rel="noopener" aria-label="GOLOS · Синхронный перевод речи" data-label="GOLOS · Live speech translation">
+              <span class="cover"><img src="/new/media/cards/golos.webp" width="96" height="96" alt="" loading="lazy" fetchpriority="low" decoding="async"></span>
+              <span data-en="GOLOS">GOLOS</span>
+            </a>
+          </li>
+          <li id="research">
+            <a href="/new/research/" aria-label="Исследования для бизнеса · Методичка" data-label="Business research · A practical guide in Russian">
+              <span class="cover"><img src="/new/media/research.webp" width="96" height="96" alt="" loading="lazy" fetchpriority="low" decoding="async"></span>
+              <span data-en="UX guide">UX-гайд</span>
+            </a>
+          </li>
           <li id="mechanisms">
-            <a href="/mechanisms/">
-              <span class="cover mechanisms">
-                <img src="/new/media/cards/mechanisms.webp" width="192" height="192"
-                     alt="Колёсный плуг с деревянным отвалом"
-                     data-alt="Wheeled plough with a wooden mouldboard"
-                     loading="lazy" fetchpriority="low" decoding="async">
-              </span>
-              <span data-en="Anatomy of machines · Interactive collection">Анатомия механизмов · Интерактивная коллекция</span>
-              <span class="chevron"><img src="/new/media/next.svg" width="12" height="10" alt=""></span>
+            <a href="/mechanisms/" aria-label="Анатомия механизмов · Интерактивная коллекция" data-label="Anatomy of machines · Interactive collection">
+              <span class="cover"><img src="/new/media/cards/mechanisms.webp" width="96" height="96" alt="" loading="lazy" fetchpriority="low" decoding="async"></span>
+              <span data-en="Machines">Механизмы</span>
+            </a>
+          </li>
+          <li id="agentik">
+            <a href="/agentik/" aria-label="Agentik · ИИ-помощники для работы и творчества" data-label="Agentik · AI assistants">
+              <span class="cover"><img src="/new/media/cards/agentik.webp" width="96" height="96" alt="" loading="lazy" fetchpriority="low" decoding="async"></span>
+              <span data-en="Agentik">Agentik</span>
+            </a>
+          </li>
+          <li id="morse">
+            <a href="/other/skill-tests/telegraph/" aria-label="Телеграф Морзе" data-label="Morse telegraph">
+              <span class="cover"><img src="/new/media/cards/morse.webp" width="96" height="96" alt="" loading="lazy" fetchpriority="low" decoding="async"></span>
+              <span data-en="Telegraph">Телеграф</span>
+            </a>
+          </li>
+          <li id="ascii">
+            <a href="/ascii-skeleton-loader/" aria-label="ASCII Skeleton Loader · Генератор заглушек" data-label="ASCII placeholder editor">
+              <span class="cover"><img src="/new/media/cards/ascii.webp" width="96" height="96" alt="" loading="lazy" fetchpriority="low" decoding="async"></span>
+              <span data-en="ASCII Loader">ASCII Loader</span>
+            </a>
+          </li>
+          <li id="parallax">
+            <a href="/parallax/" aria-label="Параллакс · Лаборатория масштаба" data-label="Parallax · A 3D puzzle game">
+              <span class="cover"><img src="/new/media/cards/parallax.webp" width="96" height="96" alt="" loading="lazy" fetchpriority="low" decoding="async"></span>
+              <span data-en="Parallax">Параллакс</span>
+            </a>
+          </li>
+          <li id="perceptions">
+            <a href="/perceptions/" aria-label="Perception Simulator · Проверка доступности" data-label="Perception Simulator · Accessibility">
+              <span class="cover"><img src="/new/media/cards/perceptions.webp" width="96" height="96" alt="" loading="lazy" fetchpriority="low" decoding="async"></span>
+              <span data-en="Perception">Perception</span>
+            </a>
+          </li>
+          <li id="skills">
+            <a href="/skills_toolkit/" aria-label="Skills Toolkit · Инструкции для ИИ-агентов" data-label="Skills Toolkit · AI agent skills">
+              <span class="cover"><img src="/new/media/cards/skills.webp" width="96" height="96" alt="" loading="lazy" fetchpriority="low" decoding="async"></span>
+              <span data-en="Skills Toolkit">Skills Toolkit</span>
+            </a>
+          </li>
+          <li id="aura">
+            <a href="/AURA-ToolKIT/" aria-label="AURA · Лаборатория продуктовых решений" data-label="AURA · Product Lab">
+              <span class="cover"><img src="/new/media/cards/aura.webp" width="96" height="96" alt="" loading="lazy" fetchpriority="low" decoding="async"></span>
+              <span data-en="AURA">AURA</span>
+            </a>
+          </li>
+          <li id="fly">
+            <a href="/drosophila-summons-viewer/" aria-label="Дрозофила · Интерактивная 3D-модель" data-label="Drosophila · Interactive 3D viewer">
+              <span class="cover"><img src="/new/media/cards/fly.webp" width="96" height="96" alt="" loading="lazy" fetchpriority="low" decoding="async"></span>
+              <span data-en="Drosophila">Дрозофила</span>
             </a>
           </li>
         </ul>
+        <button type="button" id="more-projects" aria-controls="project-grid" aria-expanded="false" hidden>
+          <span data-en="More projects">Больше проектов</span><span data-en="Show fewer" hidden>Свернуть</span>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </section>
       <section id="career">
         <h2 data-en="Experience">Карьера</h2>

@@ -14,7 +14,8 @@ from xml.etree import ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://buharev.site"
 # GitHub Pages serves these from other repositories under the same domain.
-EXTERNAL = {"/GOLOS/", "/kubo/", "/other/skill-tests/telegraph/"}
+EXTERNAL = {"/GOLOS/", "/kubo/", "/other/skill-tests/telegraph/",
+            "/ascii-skeleton-loader/", "/perceptions/", "/skills_toolkit/", "/AURA-ToolKIT/", "/drosophila-summons-viewer/"}
 PRIVATE = {"/404/", "/loading/", "/tests/", "/Fplus-dock-crm/"}
 AGENTS = ("*", "Googlebot", "Bingbot", "YandexBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot")
 SM = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
