@@ -75,7 +75,7 @@
     <button type="button" id="boot-retry" hidden>Повторить</button>
   </div>
 </div>
-<script defer src="boot.js?v=27e210be5fcc" data-size="858144" data-style="assets.css?v=84433ddddb47" data-code="game.js?v=75a15ade9a23"></script>
+<script defer src="boot.js?v=27e210be5fcc" data-size="863573" data-style="assets.css?v=3254b416efe9" data-code="game.js?v=766c71bba968"></script>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="brand" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M20 1 38 11.5 20 22 2 11.5ZM2 16.2l18 10.5 18-10.5v5.4L20 32 2 21.6ZM2 26l18 10.4L38 26v3.9L20 40 2 29.9Z"/></symbol>
 <symbol id="keyboard" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2.5"/><path d="M5 9h.5M9.5 9h.5M14 9h.5M18.5 9h.5M5 12h.5M9.5 12h.5M14 12h.5M18.5 12h.5M8 15h8"/></symbol>
@@ -291,6 +291,7 @@
       <div><span>Притянуть предмет</span><b>Q</b></div>
       <div><span>Начать заново · Пауза</span><b>R · Esc</b></div>
       <div><span>Полный экран · Звук · Справка</span><b>F · M · H</b></div>
+      <div><span>Консоль</span><b>~ · Ё</b></div>
     </div>
     <p class="note" id="note">Отпустите пробел, чтобы сберечь заряд. При посадке ранец зарядится. Для петли откройте порталы на полу и потолке.</p>
   </section>
@@ -305,6 +306,23 @@
   <div id="saveWarning" hidden>Браузер не разрешил сохранить матч на устройстве.</div>
   <div class="pause-row"><button id="resume"><span id="resumeLabel">Продолжить</span><svg><use href="#arrow"/></svg></button>
   <button id="home" hidden>В меню</button></div>
+</dialog>
+<dialog id="console" aria-labelledby="consoleTitle">
+  <header>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></svg>
+    <h2 id="consoleTitle">Консоль</h2>
+    <button id="consoleClose" type="button" aria-label="Закрыть консоль" title="Закрыть (Esc)">
+      <svg aria-hidden="true"><use href="#close"/></svg>
+    </button>
+  </header>
+  <div id="consoleLog" role="log" aria-label="История команд" aria-live="polite"><div>Введите <strong>help</strong> для списка команд.</div></div>
+  <form autocomplete="off">
+    <span aria-hidden="true">›</span>
+    <input id="consoleInput" aria-label="Команда" placeholder="Введите команду" maxlength="120" autofocus autocapitalize="off" spellcheck="false" autocorrect="off" enterkeyhint="send">
+    <button type="submit" aria-label="Выполнить команду" title="Выполнить (Enter)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v8a2 2 0 0 1-2 2H4m5-5-5 5 5 5"/></svg>
+    </button>
+  </form>
 </dialog>
 <noscript>Чтобы играть, включите JavaScript.</noscript>
 <!--

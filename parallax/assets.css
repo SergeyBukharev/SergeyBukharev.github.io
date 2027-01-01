@@ -449,6 +449,46 @@ body{overscroll-behavior:none;-webkit-user-select:none;-webkit-touch-callout:non
 
 /* The sky, terrain and platform are rendered by the same WebGL canvas. */
 :root{--paper:#fff3d4;--sun:#ffbd57;--dusk:#111622;--hairline:#f3debf37}
+/* In-game console. Keep the level visible below the command line. */
+#console{
+  width:min(640px,calc(100% - 24px));max-width:none;
+  --console-top:max(16px,5dvh,env(safe-area-inset-top));
+  margin:var(--console-top,24px) auto auto;padding:0;overflow:hidden;
+  max-height:calc(100dvh - var(--console-top) - 16px);
+  background:linear-gradient(130deg,#11253af7,#091521f7);color:#eff7ff;
+  border-radius:16px;border:1px solid #acd8ff35;box-shadow:0 18px 56px #0005;
+}
+#console[open]{display:flex;flex-direction:column}
+#console::backdrop{background:#0310224d;backdrop-filter:none}
+#console header,#console form{display:flex;flex:none;align-items:center;gap:10px;padding:4px 6px 4px 16px}
+#console header{border-bottom:1px solid #c6e2ff20}
+#console header>svg,#console strong,#console .request,#console form>span{color:#8eddff}
+#console h2{margin:0;font:750 16px Manrope,sans-serif;letter-spacing:0}
+#console button{width:44px;height:44px;flex:none;border-radius:10px;color:#c9dced;margin-left:auto}
+#console button svg{width:20px;height:20px}
+#console button:is(:focus-visible,:hover){background:#c4eaff18;color:white}
+#console button:focus-visible{outline-offset:-2px}
+#consoleLog,#consoleInput{
+  font:500 14px/1.6 var(--mono);user-select:text;-webkit-user-select:text;
+  cursor:text;-webkit-touch-callout:default
+}
+#consoleLog{
+  padding:16px 20px;white-space:pre-wrap;overflow-wrap:anywhere;
+  color:#c6d9ea;overflow:auto;max-height:36vh;min-height:0;
+  overscroll-behavior:contain;touch-action:pan-y;scrollbar-color:#4c667e transparent;scrollbar-width:thin
+}
+#consoleLog:empty{display:none}
+#consoleLog .request:not(:first-child){margin-top:12px}
+#consoleLog .warning{color:#ffcd87}
+#console form{background:#030f1c70;border-top:1px solid #c6e2ff20}
+#console form:focus-within{background:#031122;box-shadow:inset 0 1px #8eddff50}
+#console form>span{width:20px;text-align:center;font:500 24px var(--mono)}
+#consoleInput{font-size:16px;flex:1;min-width:0;padding:4px 0;background:none;border:0;outline:none;color:white;caret-color:#8eddff}
+#consoleInput::placeholder{color:#90a6bc}
+@media(prefers-reduced-motion:no-preference){
+  #console[open]{animation:console-in .18s cubic-bezier(.18,.72,.25,1)}
+  @keyframes console-in{from{opacity:0;transform:translateY(-10px)}}
+}
 #opening{
   --paper:#f8fcff;--sun:#91dcff;
   display:flex;align-items:center;justify-content:flex-end;
