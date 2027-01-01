@@ -1,30 +1,93 @@
-<!DOCTYPE html><html lang="en"><head>
-    <meta charset="utf-8">
-    <meta name="robots" content="noindex nofollow">
-    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-
-    <title>Page Not Found</title>
-    <link rel="stylesheet" href="/new/fonts.css?v=f10cd6dd">
-    <style>body{background:#fff;margin:0;padding:0;overflow:hidden}h1{margin:0;font-size:36px;line-height:36px}.main{flex-direction:column;justify-content:center;align-items:center;width:100vw;height:100vh;display:flex;position:relative}.card{color:#0e1e25;flex-direction:column;width:75%;max-width:360px;padding:24px;display:flex;position:relative}p:last-of-type{margin-top:5px;margin-bottom:0;font-size:80%}a#back-link{color:#fff;background-color:#008cba;border-radius:5px;margin-bottom:1rem;padding:.5rem 1rem;text-decoration:none;display:inline-block}a#f2w{color:inherit}code{background-color:#eee;border:1px solid gray;border-radius:4px;padding:2px 4px}</style>
-  </head>
-  <body>
-    <div class="main">
-      <div class="card">
-        <div class="header">
-          <h1>Page Not Found</h1>
-        </div>
-        <div class="body">
-          <p>The link is broken or there is an error in the URL.</p>
-          <a id="back-link" href="/">Back to website</a>
-          <hr>
-          <p>
-            Website made with
-            <a id="f2w" href="https://figma.to.website" target="_blank">figma.to.website</a>.<br>If you are the owner of the website, you can customize this
-            404 page by creating a <code>/404</code> page.
-          </p>
-        </div>
-      </div>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#1a1b1d">
+  <title data-en="404 · Page not found · Sergey Bukharev">404 · Страница не найдена · Сергей Бухарев</title>
+  <script>
+    try {
+      if (localStorage.getItem('portfolio.theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name=color-scheme]').content = 'only light';
+        document.querySelector('meta[name=theme-color]').content = '#f8f8f8';
+      }
+      if (localStorage.getItem('portfolio.language') === 'en') document.documentElement.lang = 'en';
+    } catch {}
+  </script>
+  <link rel="icon" href="/new/media/favicon-avatar.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="/new/portfolio.css">
+  <style>
+    body#top {
+      display: grid;
+      align-items: center;
+      min-height: 100vh;
+      min-height: calc(100svh / var(--page-scale));
+      padding-block: var(--nav-height) calc(var(--bottom) + var(--tap) + 32px);
+      padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+    }
+    main { text-align: center; }
+    .snow-scene {
+      position: relative;
+      width: min(100%, 88vh);
+      width: min(100%, 88svh / var(--page-scale));
+      aspect-ratio: 5/3;
+      margin: 0 auto 16px;
+      user-select: none;
+      pointer-events: none;
+    }
+    .snow-scene img, .snow-scene canvas { display: block; width: 100%; height: 100%; }
+    .snow-scene canvas { position: absolute; inset: 0; }
+    .snow-scene canvas + img { visibility: hidden; }
+    .snow-scene::before {
+      content: "";
+      position: absolute;
+      inset: auto 9% 5%;
+      height: 14%;
+      background: radial-gradient(ellipse, rgb(0 0 0 / .32), transparent 69%);
+    }
+    [data-theme="light"] .snow-scene::before {
+      background: radial-gradient(ellipse, rgb(42 63 93 / .18), transparent 69%);
+    }
+    .snow-scene img { position: relative; }
+    h1 { font: 500 clamp(20px, 4vw, 28px)/1.25 var(--font-heading); text-align: center; margin-top: 0; }
+    h1 span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .home-link { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap);
+      margin-top: 4px; text-decoration: underline; text-underline-offset: 4px; }
+    @media (max-height: 560px) {
+      .snow-scene { width: min(100%, max(160px, (100svh - 248px) * 5 / 3)); margin-bottom: 4px; }
+    }
+    @media (orientation: landscape) and (max-height: 480px) and (min-width: 540px) {
+      body#top { padding-block: 16px; }
+      .snow-scene { width: min(60%, 106svh); }
+    }
+  </style>
+  <noscript><style>.settings { display: none; }</style></noscript>
+  <script defer src="/new/site.js"></script>
+  <script type="module" src="/404/start.js"></script>
+</head>
+<body id="top" tabindex="-1">
+  <nav class="case-controls" aria-label="Навигация" data-label="Navigation">
+    <a class="control back" href="/" aria-label="Назад" data-label="Back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
+  </nav>
+  <main>
+    <div class="snow-scene" aria-hidden="true">
+      <img width="1200" height="720" src="/404/winter.webp" alt="404" draggable="false" fetchpriority="high">
     </div>
-  
-
-</body></html>
+    <h1><span>404 · </span><span data-en="Page not found">Страница не найдена</span></h1>
+    <a class="home-link" href="/" data-en="Back to home">На главную</a>
+  </main>
+  <nav class="settings" aria-label="Настройки страницы" data-label="Page settings">
+    <button type="button" class="control" id="theme" aria-label="Включить светлую тему" data-label="Switch to light mode">
+      <img src="/new/media/theme.svg" width="24" height="24" alt="">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+    <button type="button" class="control" id="up" aria-label="Наверх" data-label="Back to top" disabled>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+    </button>
+    <button type="button" class="control" id="language" aria-label="EN — Switch to English" lang="en">EN</button>
+  </nav>
+</body>
+</html>
