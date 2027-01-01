@@ -1,4 +1,4 @@
-const VERSION="b44601b280af",FILES=["icon-192.png?v=9cce41e79989","icon-512.png?v=4b56ce95dbb3","manifest.webmanifest","assets.css?v=3254b416efe9","game.js?v=766c71bba968","loading.css?v=5cb85c2636c0","boot.js?v=27e210be5fcc","index.html"];
+const VERSION="e9761218950c",FILES=["icon-192.png?v=9cce41e79989","icon-512.png?v=4b56ce95dbb3","manifest.webmanifest","assets.css?v=37031d41b595","game.js?v=766c71bba968","loading.css?v=bb2c35256903","boot.js?v=27e210be5fcc","index.html"];
 // Build prepends VERSION and FILES. A second copy mounted elsewhere on
 // the same domain must have an independent cache and lifecycle.
 const root=self.registration.scope;
