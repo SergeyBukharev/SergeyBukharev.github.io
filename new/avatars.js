@@ -338,18 +338,33 @@
     for (const button of buttons) button.querySelector('canvas')?.remove();
   }
 
-  let stopSnow;
+  // Keep the current layers alive while they fade. Selecting Santa again
+  // reverses the transition without rebuilding the snow or resetting the frost.
+  let stopSnow, thawTimer, santaSelected = false;
+  function finishThaw() {
+    if (santaSelected) return;
+    clearTimeout(thawTimer);
+    document.body.classList.remove('snowing', 'thawing');
+    stopSnow?.();
+    stopSnow = null;
+  }
+
   function winter(active) {
-    if (active === document.body.classList.contains('snowing')) return;
-    document.body.classList.toggle('snowing', active);
+    if (active === santaSelected) return;
+    santaSelected = active;
+    clearTimeout(thawTimer);
     if (!active) {
-      stopSnow?.();
-      stopSnow = null;
+      if (reducedMotion.matches) return finishThaw();
+      document.body.classList.add('thawing');
+      // Allow the 1s fade to finish even if the first paint is delayed.
+      thawTimer = setTimeout(finishThaw, 1150);
       return;
     }
+    document.body.classList.remove('thawing');
+    document.body.classList.add('snowing');
     const src = document.querySelector('.winter')?.dataset.src;
     if (src && !stopSnow) import(src).then(({ mount }) => {
-      if (!stopSnow && document.body.classList.contains('snowing')) stopSnow = mount();
+      if (santaSelected && !stopSnow) stopSnow = mount();
     }).catch(() => { /* The CSS caps still work offline without the module. */ });
   }
 

@@ -39,6 +39,7 @@ async function run(engine, reducedMotion, downlink = 10) {
         preview: !!tile && tile.getContext('2d').getImageData(0, 0, tile.width, tile.height).data.some(Boolean),
         width: tile?.width,
         winter: document.body.classList.contains('snowing') && layer.offsetWidth > 0,
+        visibility: +getComputedStyle(layer).opacity,
         flakes: css.content !== 'none' && css.backgroundImage.startsWith('url("data:'),
         opacity: +css.opacity,
         animating: css.animationName.includes('flurry'),
@@ -59,10 +60,23 @@ async function run(engine, reducedMotion, downlink = 10) {
     await page.keyboard.press('Control+ArrowRight');
     await page.waitForTimeout(240);
     const second = await snapshot();
-    assert(!second.winter && !second.caps && second.preview);
+    assert(second.preview);
+    if (reducedMotion === 'reduce') assert(!second.winter && !second.caps);
+    else {
+      assert(second.winter && second.caps && second.visibility > 0 && second.visibility < 1,
+        'The snow and frost should still be fading while the next portrait loads');
+      await page.evaluate(() => { window.initialDrift = document.querySelector('.snow-drift'); });
+    }
     assert.equal(second.icon, '02.png');
     await page.keyboard.press('Control+ArrowLeft');
-    await page.waitForSelector('.featured .snow-drift');
+    await page.waitForSelector('body.snowing:not(.thawing) .featured .snow-drift');
+    if (reducedMotion !== 'reduce') {
+      await page.waitForTimeout(1300);
+      const again = await snapshot();
+      assert(again.winter && again.visibility === 1 && again.caps === second.caps);
+      assert(await page.evaluate(() => window.initialDrift === document.querySelector('.snow-drift') &&
+        document.querySelectorAll('.snow-flight').length === 1), 'Rapid re-entry must reuse the existing drifts');
+    }
     await page.keyboard.press('Control+ArrowRight');
     await page.waitForTimeout(240);
     if (engine === chromium && reducedMotion === 'no-preference') {

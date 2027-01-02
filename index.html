@@ -1285,10 +1285,9 @@ html:has(dialog[open]) { overflow: hidden; }
   [data-theme="light"] .winter::before { opacity: .87; }
   [data-theme="light"] .winter::after { opacity: .58; }
 
-  .snowing .featured .visual, .snowing .other .cover { overflow: visible; }
-  .snowing .featured .visual { background: transparent; }
-  .snowing .featured .cover, .snowing .other .cover > img { border-radius: inherit; }
-  .snowing :is(.featured .visual, .other .cover, [role="tablist"], .settings)::after {
+  .snowing .featured .visual { overflow: visible; background: transparent; }
+  .snowing .featured .cover { border-radius: inherit; }
+  .snowing :is(.featured .visual, [role="tablist"], .settings)::after {
     content: "";
     position: absolute;
     z-index: 1;
@@ -1297,21 +1296,20 @@ html:has(dialog[open]) { overflow: hidden; }
     height: clamp(12px, 2.6vw, 18px);
     background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20600%2020%22%20preserveAspectRatio%3D%22none%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22snow%22%20x2%3D%220%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23f3faff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b1d1ee%22%2F%3E%0A%20%20%20%20%3C%2FlinearGradient%3E%0A%20%20%3C%2Fdefs%3E%0A%20%20%3Cpath%20fill%3D%22url(%23snow)%22%20stroke%3D%22%23afcde8%22%20stroke-opacity%3D%22.56%22%20d%3D%22M1%2014Q4%207%2017%207C26%207%2028%203%2043%204S60%202%2073%202C95%202%20100%207%20124%206S145%204%20160%205Q202%2010%20240%208T300%207Q330%209%20368%207T409%204C423%204%20434%207%20452%206S487%202%20501%203S531%206%20541%205Q580%201%20595%2010Q605%2019%20591%2016C575%2010%20564%2018%20544%2014S504%2014%20477%2012Q450%2010%20439%2014T400%2014Q388%2011%20376%2012C351%2017%20307%2010%20256%2012S215%2011%20184%2012C154%2014%20147%2011%20133%2013Q121%2018%2096%2014T58%2014Q43%2020%2031%2016C17%2012%200%2022%201%2014Z%22%2F%3E%0A%3C%2Fsvg%3E") center/100% 100% no-repeat;
     transform-origin: bottom;
+    transform: scale(var(--cap-x, 1), var(--cap-y, 1));
     animation: accumulate 9s ease-out both;
   }
-  .snowing article:nth-child(even) .visual::after { transform: scaleX(-1); }
-  .snowing .other .cover::after { height: 9px; bottom: calc(100% - 4px); }
-  .snowing [role="tablist"]::after { transform: scaleX(-1); height: 12px; bottom: calc(100% - 6px); inset-inline: 6px; }
+  .snowing article:nth-child(even) .visual::after { --cap-x: -1; }
+  .snowing [role="tablist"]::after { --cap-x: -1; height: 12px; bottom: calc(100% - 6px); inset-inline: 6px; }
   .snowing .settings::after {
-    transform: scaleX(.676);
+    --cap-x: .676;
     height: 10px;
     bottom: calc(100% - 6px);
     inset-inline: 8px;
-    transition: transform .19s ease-out;
   }
-  .snowing .settings.scrolled::after { transform: none; }
+  .snowing .settings.scrolled::after { --cap-x: 1; }
   /* Keep the case link intact below the snow line, including during a swipe. */
-  .snowing .featured .visual.has-drift::after, .snowing .other .cover.has-drift::after { content: none; }
+  .snowing .featured .visual.has-drift::after { content: none; }
   .snow-drift {
     position: absolute;
     z-index: 2;
@@ -1370,8 +1368,6 @@ html:has(dialog[open]) { overflow: hidden; }
   }
   [data-theme="light"] .snow-flight .snow-powder { background: #b6d8fb; }
   .snow-drift:active, .snow-drift.carrying, .snowball:active { cursor: grabbing; }
-  .other .snow-drift { top: -12px; height: 16px; }
-  .other .snow-drift canvas { top: -52px; }
   .snow-drift canvas {
     position: absolute;
     left: -60px;
@@ -1380,6 +1376,33 @@ html:has(dialog[open]) { overflow: hidden; }
     height: 156px;
     max-width: none;
     pointer-events: none;
+    transform-origin: center 64px; /* Drawing baseline at the top of the cover. */
+  }
+
+  /* Let the flakes continue falling as the entire frosted layer fades.
+     Keep the ledge stationary so its pointer geometry survives an interrupted thaw. */
+  .thawing .snow-drift, .thawing .snow-flight .snowball { pointer-events: none; }
+  .thawing .winter::before, .thawing .winter::after { animation-play-state: running, paused; }
+  .thawing .winter i::before, .thawing .winter i::after { animation-play-state: paused; }
+  .winter, .snow-flight, .snow-drift { transition: opacity .32s ease-out; }
+  .snow-drift canvas, .snowing :is(.featured .visual, [role="tablist"], .settings)::after {
+    transition: transform .24s ease-out, opacity .32s ease-out;
+  }
+  .snow-drift .snowball {
+    transform-origin: center 80%;
+    transition: scale .32s ease-out;
+  }
+  .thawing :is(.winter, .snow-flight, .snow-drift) {
+    opacity: 0;
+    transition: opacity 1s cubic-bezier(.4, 0, .3, 1);
+  }
+  .thawing .snow-drift canvas { transform: scaleY(.04); transition-duration: 1s; }
+  .thawing .snow-drift .snowball { scale: .1; transition-duration: .94s; }
+  .thawing :is(.featured .visual, [role="tablist"], .settings)::after {
+    --cap-y: .04;
+    opacity: 0;
+    animation-play-state: paused;
+    transition: transform 1s ease-out, opacity .86s .1s ease-in-out;
   }
 }
 @keyframes settle { from { opacity: .32; } }
@@ -1390,12 +1413,13 @@ html:has(dialog[open]) { overflow: hidden; }
   100% { transform: translate3d(0, var(--fall), 0); }
 }
 @keyframes crystallize { from { scale: .46; opacity: 0; } to { scale: 1; } }
-@keyframes accumulate { from { scale: 1 .48; opacity: .88; } to { scale: 1 1; opacity: 1; } }
+@keyframes accumulate { from { scale: 1 .48; } to { scale: 1 1; } }
 
 @media (prefers-reduced-motion: reduce) {
   .winter::before, .winter::after { animation: none; }
   .winter i, .winter i::before, .winter i::after,
-  .snowing :is(.featured .visual, .other .cover, [role="tablist"], .settings)::after {
+  .snowing :is(.featured .visual, [role="tablist"], .settings)::after,
+  .snowing :is(.winter, .snow-drift, .snow-flight), .snow-drift canvas, .snow-drift .snowball {
     animation: none;
     transition: none;
   }
@@ -1731,11 +1755,11 @@ html:has(dialog[open]) { overflow: hidden; }
   <meta name="apple-mobile-web-app-title" content="Сергей Бухарев">
   <link rel="icon" href="/new/media/favicon-avatar.png" type="image/png" sizes="64x64" data-avatar-favicon>
   <noscript><style>[role="tablist"], .settings { display: none; }</style></noscript>
-  <script defer fetchpriority="auto" src="/new/avatars.js?v=96d1a067"></script>
+  <script defer fetchpriority="auto" src="/new/avatars.js?v=7680e012"></script>
   <script defer fetchpriority="low" src="/new/site.js?v=061659d1"></script>
 </head>
 <body class="home">
-  <div class="winter" data-src="/new/snow.js?v=2ff6cc89" aria-hidden="true"><i></i><i></i></div>
+  <div class="winter" data-src="/new/snow.js?v=f01bff6e" aria-hidden="true"><i></i><i></i></div>
   <main id="top" tabindex="-1">
     <header class="profile">
       <div class="portrait">

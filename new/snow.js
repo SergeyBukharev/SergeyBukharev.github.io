@@ -121,7 +121,6 @@ function createSky() {
 
 
 function makeDrift(cover, seed, sky, land) {
-  const small = cover.classList.contains('cover');
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -133,7 +132,7 @@ function makeDrift(cover, seed, sky, land) {
 
   // Store the missing depth at each sample as a fraction. The same trail
   // survives a resize, device rotation or a trip to the About tab.
-  const steps = small ? 32 : 160;
+  const steps = 160;
   const removed = new Float32Array(steps + 1);
   const profile = new Float32Array(steps + 1);
   const start = performance.now();
@@ -151,7 +150,7 @@ function makeDrift(cover, seed, sky, land) {
     canvas.width = Math.round((width + 2 * pad) * scale);
     canvas.height = Math.round(height * scale);
     ctx.setTransform(scale, 0, 0, scale, pad * scale, baseline * scale);
-    const h = small ? 6 : clamp(width * .035, 15, 22);
+    const h = clamp(width * .035, 15, 22);
     for (let i = 0; i <= steps; i++) {
       const u = i / steps;
       profile[i] = h * (1 + .15 * Math.sin(u * 8 + seed * 2) +
@@ -172,7 +171,7 @@ function makeDrift(cover, seed, sky, land) {
     ctx.clearRect(-pad, -baseline, width + 2 * pad, height);
     const day = light();
     const growth = motion.matches ? 1 : .42 + .58 * Math.min(1, (now - start) / 6500);
-    const fill = ctx.createLinearGradient(0, small ? -6 : -20, 0, 7);
+    const fill = ctx.createLinearGradient(0, -20, 0, 7);
     fill.addColorStop(0, day ? '#fcfeff' : '#fff');
     fill.addColorStop(.6, day ? '#edf6ff' : '#f3f7fc');
     fill.addColorStop(1, day ? '#c7def6' : '#d9e4f1');
@@ -191,7 +190,7 @@ function makeDrift(cover, seed, sky, land) {
     ctx.quadraticCurveTo(width, 6, width - 6, 6);
     for (let i = steps - 2; i > 1; i--) {
       const lip = 4.5 + Math.sin(i * .16 + seed) + .5 * Math.sin(i * .47);
-      ctx.lineTo(i * width / steps, lip * (1 - removed[i]) * (small ? .45 : 1) + 1);
+      ctx.lineTo(i * width / steps, lip * (1 - removed[i]) + 1);
     }
     ctx.quadraticCurveTo(0, 7, 0, 2);
     ctx.closePath();
@@ -222,7 +221,7 @@ function makeDrift(cover, seed, sky, land) {
   function grow(b, mass) {
     b.mass += mass;
     // Volume is proportional to collected snow. Leave room above the link.
-    const r = Math.min(small ? 17 : 36, Math.cbrt((small ? 450 : 1250) + b.mass * 2.7));
+    const r = Math.min(36, Math.cbrt(1250 + b.mass * 2.7));
     if (b.r !== r) {
       b.r = r;
       b.el.style.width = b.el.style.height = 2 * r + 'px';
@@ -233,7 +232,7 @@ function makeDrift(cover, seed, sky, land) {
     if (!ball || !width) return;
     ball.x = clamp(ball.x, 0, width);
     ball.target = clamp(ball.target, 0, width);
-    position(ball, ball.x, (small ? 12 : 34) - ball.r * (small ? .44 : .66));
+    position(ball, ball.x, 34 - ball.r * .66);
   }
 
   // A gently placed ball merges with whatever is already on this ledge.
@@ -264,11 +263,11 @@ function makeDrift(cover, seed, sky, land) {
     const previous = pointer && now - pointer.time < 250 ? pointer.x : x;
     const dx = x - previous;
     pointer = { x, y: e.clientY, time: now };
-    const mass = sweep(previous, x, small ? 9 : mobile ? 29 : 23);
+    const mass = sweep(previous, x, mobile ? 29 : 23);
     // Emit by distance, so a high-frequency mouse cannot use up the
     // entire particle budget in the first few centimetres of a sweep.
-    if (mass > 0 && (!dx || lastScatter == null || Math.abs(x - lastScatter) >= (small ? 12 : 32))) {
-      sky.scatter(rect, x, small ? 7 : 29, rect.width / width, Math.sign(dx));
+    if (mass > 0 && (!dx || lastScatter == null || Math.abs(x - lastScatter) >= 32)) {
+      sky.scatter(rect, x, 29, rect.width / width, Math.sign(dx));
       lastScatter = x;
     }
     if (!ball && mass > 0) {
@@ -344,7 +343,7 @@ function makeDrift(cover, seed, sky, land) {
     const rect = band.getBoundingClientRect();
     if (e.clientY >= rect.top && e.clientY <= rect.bottom && rect.width) {
       const x = clamp((e.clientX - rect.left) * width / rect.width, 0, width);
-      grow(b, sweep(pointer?.x ?? x, x, small ? 9 : 22));
+      grow(b, sweep(pointer?.x ?? x, x, 22));
       pointer = { x, time: performance.now() };
       wake();
     } else pointer = null;
@@ -374,7 +373,7 @@ function makeDrift(cover, seed, sky, land) {
     if (!visible || grab || !width) return false;
     const rect = band.getBoundingClientRect();
     const k = rect.width / width;
-    const ledge = rect.top + (small ? 12 : 34) * k;
+    const ledge = rect.top + 34 * k;
     if (!k || b.x < rect.left || b.x > rect.right ||
         b.y < ledge - (b.r + 6) * k || b.y > rect.bottom + 4 * k) return false;
     receive(b, (b.x - rect.left) * width / rect.width);
@@ -400,8 +399,8 @@ function makeDrift(cover, seed, sky, land) {
     const beyond = Math.abs(e.clientX - (side < 0 ? rect.left : rect.right));
     const y = distance ? pointer.y + (e.clientY - pointer.y) * distance / (distance + beyond) : pointer.y;
     if (y < rect.top || y > rect.bottom) return false;
-    grow(ball, sweep(pointer.x, edge, small ? 9 : 23));
-    sky.scatter(rect, edge, small ? 7 : 29, rect.width / width, side);
+    grow(ball, sweep(pointer.x, edge, 23));
+    sky.scatter(rect, edge, 29, rect.width / width, side);
     sky.lift(ball);
     rollOff(ball, rect, side);
     ball = null;
@@ -485,7 +484,7 @@ export function mount() {
   const observer = window.IntersectionObserver && new IntersectionObserver(entries => {
     for (const entry of entries) drifts.get(entry.target)?.show(entry.isIntersecting);
   }, { rootMargin: '100px' });
-  for (const cover of document.querySelectorAll('.featured .visual, .other .cover')) {
+  for (const cover of document.querySelectorAll('.featured .visual')) {
     const drift = makeDrift(cover, drifts.size + 1, sky, land);
     if (!drift) continue;
     drifts.set(cover, drift);

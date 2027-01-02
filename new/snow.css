@@ -62,10 +62,9 @@
   [data-theme="light"] .winter::before { opacity: .87; }
   [data-theme="light"] .winter::after { opacity: .58; }
 
-  .snowing .featured .visual, .snowing .other .cover { overflow: visible; }
-  .snowing .featured .visual { background: transparent; }
-  .snowing .featured .cover, .snowing .other .cover > img { border-radius: inherit; }
-  .snowing :is(.featured .visual, .other .cover, [role="tablist"], .settings)::after {
+  .snowing .featured .visual { overflow: visible; background: transparent; }
+  .snowing .featured .cover { border-radius: inherit; }
+  .snowing :is(.featured .visual, [role="tablist"], .settings)::after {
     content: "";
     position: absolute;
     z-index: 1;
@@ -74,21 +73,20 @@
     height: clamp(12px, 2.6vw, 18px);
     background: url(media/snowcap.svg) center/100% 100% no-repeat;
     transform-origin: bottom;
+    transform: scale(var(--cap-x, 1), var(--cap-y, 1));
     animation: accumulate 9s ease-out both;
   }
-  .snowing article:nth-child(even) .visual::after { transform: scaleX(-1); }
-  .snowing .other .cover::after { height: 9px; bottom: calc(100% - 4px); }
-  .snowing [role="tablist"]::after { transform: scaleX(-1); height: 12px; bottom: calc(100% - 6px); inset-inline: 6px; }
+  .snowing article:nth-child(even) .visual::after { --cap-x: -1; }
+  .snowing [role="tablist"]::after { --cap-x: -1; height: 12px; bottom: calc(100% - 6px); inset-inline: 6px; }
   .snowing .settings::after {
-    transform: scaleX(.676);
+    --cap-x: .676;
     height: 10px;
     bottom: calc(100% - 6px);
     inset-inline: 8px;
-    transition: transform .19s ease-out;
   }
-  .snowing .settings.scrolled::after { transform: none; }
+  .snowing .settings.scrolled::after { --cap-x: 1; }
   /* Keep the case link intact below the snow line, including during a swipe. */
-  .snowing .featured .visual.has-drift::after, .snowing .other .cover.has-drift::after { content: none; }
+  .snowing .featured .visual.has-drift::after { content: none; }
   .snow-drift {
     position: absolute;
     z-index: 2;
@@ -147,8 +145,6 @@
   }
   [data-theme="light"] .snow-flight .snow-powder { background: #b6d8fb; }
   .snow-drift:active, .snow-drift.carrying, .snowball:active { cursor: grabbing; }
-  .other .snow-drift { top: -12px; height: 16px; }
-  .other .snow-drift canvas { top: -52px; }
   .snow-drift canvas {
     position: absolute;
     left: -60px;
@@ -157,6 +153,33 @@
     height: 156px;
     max-width: none;
     pointer-events: none;
+    transform-origin: center 64px; /* Drawing baseline at the top of the cover. */
+  }
+
+  /* Let the flakes continue falling as the entire frosted layer fades.
+     Keep the ledge stationary so its pointer geometry survives an interrupted thaw. */
+  .thawing .snow-drift, .thawing .snow-flight .snowball { pointer-events: none; }
+  .thawing .winter::before, .thawing .winter::after { animation-play-state: running, paused; }
+  .thawing .winter i::before, .thawing .winter i::after { animation-play-state: paused; }
+  .winter, .snow-flight, .snow-drift { transition: opacity .32s ease-out; }
+  .snow-drift canvas, .snowing :is(.featured .visual, [role="tablist"], .settings)::after {
+    transition: transform .24s ease-out, opacity .32s ease-out;
+  }
+  .snow-drift .snowball {
+    transform-origin: center 80%;
+    transition: scale .32s ease-out;
+  }
+  .thawing :is(.winter, .snow-flight, .snow-drift) {
+    opacity: 0;
+    transition: opacity 1s cubic-bezier(.4, 0, .3, 1);
+  }
+  .thawing .snow-drift canvas { transform: scaleY(.04); transition-duration: 1s; }
+  .thawing .snow-drift .snowball { scale: .1; transition-duration: .94s; }
+  .thawing :is(.featured .visual, [role="tablist"], .settings)::after {
+    --cap-y: .04;
+    opacity: 0;
+    animation-play-state: paused;
+    transition: transform 1s ease-out, opacity .86s .1s ease-in-out;
   }
 }
 @keyframes settle { from { opacity: .32; } }
@@ -167,12 +190,13 @@
   100% { transform: translate3d(0, var(--fall), 0); }
 }
 @keyframes crystallize { from { scale: .46; opacity: 0; } to { scale: 1; } }
-@keyframes accumulate { from { scale: 1 .48; opacity: .88; } to { scale: 1 1; opacity: 1; } }
+@keyframes accumulate { from { scale: 1 .48; } to { scale: 1 1; } }
 
 @media (prefers-reduced-motion: reduce) {
   .winter::before, .winter::after { animation: none; }
   .winter i, .winter i::before, .winter i::after,
-  .snowing :is(.featured .visual, .other .cover, [role="tablist"], .settings)::after {
+  .snowing :is(.featured .visual, [role="tablist"], .settings)::after,
+  .snowing :is(.winter, .snow-drift, .snow-flight), .snow-drift canvas, .snow-drift .snowball {
     animation: none;
     transition: none;
   }

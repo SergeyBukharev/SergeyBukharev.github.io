@@ -34,7 +34,12 @@ async function check(engine, touch, reduced) {
     await card.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await cap.waitFor();
     assert.equal(await page.locator('.featured .snow-drift').count(), 4);
-    assert.equal(await page.locator('.other .cover .snow-drift').count(), await page.locator('.other .cover').count());
+    const projects = page.locator('.other .cover');
+    assert(await projects.count() > 0);
+    // Lazy icons can have a loading skeleton in ::after, but never a cap image.
+    assert(await projects.evaluateAll(icons => icons.every(icon =>
+      !icon.querySelector('.snow-drift') && !getComputedStyle(icon, '::after').backgroundImage.includes('url(')
+    )), 'Project icons must not collect snow, including CSS fallback caps');
     await page.waitForTimeout(750);
     // Measure the thickness of the centre of the drift above the cover.
     const depth = () => card.evaluate(el => {
@@ -80,8 +85,22 @@ async function check(engine, touch, reduced) {
     await page.waitForTimeout(120);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.keyboard.press('Control+ArrowRight');
+    if (!reduced) {
+      await page.waitForFunction(() => {
+        const drift = document.querySelector('.featured .snow-drift');
+        if (!drift) return false;
+        const layer = getComputedStyle(document.querySelector('.winter'));
+        const canvas = drift.querySelector('canvas');
+        const ratio = canvas.getBoundingClientRect().height / canvas.offsetHeight;
+        const settings = getComputedStyle(document.querySelector('.settings'), '::after');
+        return +layer.opacity > 0 && +layer.opacity < .99 &&
+          +getComputedStyle(drift).opacity < 1 && getComputedStyle(drift).pointerEvents === 'none' &&
+          ratio > 0 && ratio < .95 && +settings.opacity < 1;
+      }, null, {timeout: 2200});
+    }
     await page.waitForSelector('body:not(.snowing)');
-    assert.equal(await page.locator('.snow-drift').count(), 0);
+    assert.equal(await page.locator('.snow-drift, .snow-flight, .thawing').count(), 0);
+    assert.equal(await page.locator('.winter').isVisible(), false);
     await page.keyboard.press('Control+ArrowLeft');
     await cap.waitFor();
     assert.equal(snow.length, 1);
