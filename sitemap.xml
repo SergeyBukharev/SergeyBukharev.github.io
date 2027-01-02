@@ -1166,6 +1166,12 @@
     <loc>https://buharev.site/ascii-skeleton-loader/</loc>
   </url>
   <url>
+    <loc>https://buharev.site/forgive/</loc>
+    <image:image>
+      <image:loc>https://buharev.site/forgive/og.png</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://buharev.site/parallax/</loc>
     <image:image>
       <image:loc>https://buharev.site/parallax/share.png</image:loc>

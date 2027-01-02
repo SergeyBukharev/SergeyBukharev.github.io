@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#255865">
+    <title>FORGIVE — полёт над Сахарой и тундрой</title>
+    <link rel="icon" type="image/svg+xml" href="/forgive/favicon.svg">
+    <meta name="description" content="FORGIVE — медитативная 3D-игра в браузере. Проведите стаю из 1 800 белых птиц через пять маяков от дюн Сахары к светящейся ели в заснеженной тундре.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://buharev.site/forgive/">
+    <meta property="og:url" content="https://buharev.site/forgive/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="FORGIVE">
+    <meta property="og:title" content="FORGIVE — полёт над Сахарой и тундрой">
+    <meta property="og:description" content="FORGIVE — медитативная 3D-игра в браузере. Проведите стаю из 1 800 белых птиц через пять маяков от дюн Сахары к светящейся ели в заснеженной тундре.">
+    <meta property="og:image" content="https://buharev.site/forgive/og.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="FORGIVE. Стая белых птиц летит над дюнами Сахары на закате.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FORGIVE — полёт над Сахарой и тундрой">
+    <meta name="twitter:description" content="FORGIVE — медитативная 3D-игра в браузере. Проведите стаю из 1 800 белых птиц через пять маяков от дюн Сахары к светящейся ели в заснеженной тундре.">
+    <meta name="twitter:image" content="https://buharev.site/forgive/og.png">
+    <meta name="twitter:image:alt" content="FORGIVE. Стая белых птиц летит над дюнами Сахары на закате.">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"FORGIVE","description":"FORGIVE — медитативная 3D-игра в браузере. Проведите стаю из 1 800 белых птиц через пять маяков от дюн Сахары к светящейся ели в заснеженной тундре.","url":"https://buharev.site/forgive/","image":"https://buharev.site/forgive/og.png","inLanguage":"ru","genre":"Медитативная игра","applicationCategory":"GameApplication","gamePlatform":"Веб-браузер","playMode":"https://schema.org/SinglePlayer","isAccessibleForFree":true,"featureList":["Обзор всей стаи и полёт глазами птицы","Свободный обзор мышью, приближение и настройка чувствительности","Пять фигур стаи, плавное перестроение по щелчку или касанию","Удерживайте Shift или кнопку со стрелкой, чтобы вытянуть стаю по курсу","Свободный полёт после встречи с елью","Управление клавишами WASD, мышью или жестами, смена камеры клавишей C"]}</script>
+    <link rel="preload" href="/forgive/sky.webp" as="image" crossorigin>
+    <script type="module" crossorigin src="/forgive/assets/index-BowJR2FP.js"></script>
+    <link rel="modulepreload" crossorigin href="/forgive/assets/three-core-CQuQ8BEm.js">
+    <link rel="modulepreload" crossorigin href="/forgive/assets/three-renderer-8Kdj_vgz.js">
+    <link rel="stylesheet" crossorigin href="/forgive/assets/index-DhrzsSUy.css">
+  </head>
+  <body>
+    <main>
+      <canvas id="view" aria-label="Полёт стаи белых птиц через маяки к заснеженной ели" aria-describedby="guide">
+        Для полёта нужен WebGL 2.
+      </canvas>
+      <p id="guide">Проведите стаю из 1 800 белых птиц через пять маяков от Сахары до заснеженной ели. При касании ветвей сверху появится меню. Полёт продолжится. Нажмите A для поворота влево или D для поворота вправо. При нажатии W птицы сближаются, снижаются и ускоряются. При нажатии S они разлетаются шире, набирают высоту и замедляют полёт. Для управления жестами ведите пальцем по экрану или двигайте мышью с зажатой левой кнопкой. Щелчок или касание меняет фигуру стаи. Удерживайте Shift или кнопку со стрелкой, чтобы вытянуть стаю по направлению полёта. Нажмите C, чтобы переключаться между общим видом и полётом глазами птицы. Удерживайте правую кнопку мыши для обзора. Короткое нажатие включает или выключает свободную камеру, колесо меняет приближение, R возвращает вид по курсу. В свободном обзоре удерживайте левую кнопку мыши, чтобы задать направление полёта. На сенсорном экране вторым пальцем можно осмотреться. Пробел ставит игру на паузу.</p>
+      <div class="vignette"></div>
+      <header>
+        <h1>Forgive</h1>
+        <div id="route" role="progressbar" aria-label="Маршрут" aria-valuemin="0" aria-valuenow="0" aria-valuemax="6"></div>
+        <nav aria-label="Игра">
+          <button id="sound" aria-label="Выключить звук" title="Звук (M)" aria-pressed="true">
+            <svg viewBox="0 0 28 28" stroke-width="1.65">
+              <path d="M2 12v4M7 8v12M12 4v20M17 9v10M22 6v16M27 12v4"/>
+              <path class="slash" d="M3 3l22 22"/>
+            </svg>
+          </button>
+          <button id="pause" aria-label="Пауза" title="Пауза (пробел)">
+            <svg viewBox="0 0 28 28"><path d="M9 5v18M19 5v18" stroke-width="2.6"/></svg>
+          </button>
+        </nav>
+      </header>
+      <span id="gesture">Ведите пальцем</span>
+      <div id="focus" aria-hidden="true"></div>
+      <div id="marker" aria-hidden="true"><span></span></div>
+      <footer>
+        <div id="place" aria-live="polite">
+          <svg viewBox="0 0 56 32" stroke-width="1.45">
+            <g class="sand"><path d="M1 26c8-1 14-14 26-12 6 1 10 10 27 11M11 28c10-1 19-13 31-12 6 0 9 4 12 4M23 14c-4-1-10 0-15 3"/><circle cx="34" cy="7.5" r="4.8"/></g>
+            <g class="ice"><path d="M1 26l19-19 15 18M11 16l9 1 2-4 6 3M29 18l10-10 15 18M32 15l7 1 2-5"/></g>
+          </svg>
+          <span id="region">Сахара</span>
+        </div>
+        <div id="hints">
+          <div id="steer"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Полёт</span></div>
+          <button id="stretch" aria-pressed="false" aria-label="Вытянуть стаю по курсу" title="Удерживайте Shift, чтобы вытянуть стаю по курсу">
+            <kbd>Shift</kbd>
+            <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 19 14 4l9 15-9-5zM9 24l5-3 5 3"/></svg>
+          </button>
+          <button id="look" aria-label="Свободный обзор мышью" aria-pressed="false" title="Удерживайте ПКМ для обзора. Щелчок закрепляет обзор. Колесо меняет масштаб. R возвращает камеру.">
+            <svg viewBox="0 0 20 28" aria-hidden="true"><rect x="2" y="1" width="16" height="26" rx="8"/><path d="M2 11h16M10 1v10"/><path class="rightButton" fill="currentColor" d="M11.5 3a6 6 0 0 1 5 6.5h-5Z"/></svg>
+            <span>Обзор</span>
+          </button>
+          <button id="camera" aria-label="Камера от первого лица" aria-pressed="false" title="Сменить камеру (C)">
+            <kbd>C</kbd><span>Камера</span>
+            <svg viewBox="0 0 28 28"><path d="M2 14Q14-2 26 14Q14 30 2 14Z"/><circle cx="14" cy="14" r="4.2"/></svg>
+          </button>
+        </div>
+        <div id="lookHints" aria-hidden="true">
+          <kbd>ЛКМ</kbd> Вести <kbd>R</kbd> Сброс <kbd>ПКМ</kbd> Выход
+        </div>
+        <button id="fullscreen" aria-label="На весь экран" title="На весь экран (F)">
+          <svg viewBox="0 0 28 28"><path d="M3 10V4h6M19 4h6v6M3 18v6h6M19 24h6v-6"/></svg>
+        </button>
+      </footer>
+      <dialog id="menu" aria-labelledby="heading">
+        <div id="pauseActions">
+          <h2 id="heading">Пауза</h2>
+          <button id="resume">Продолжить</button>
+          <button id="cameraOptions" aria-controls="cameraSettings">Камера</button>
+          <button id="replay">Сначала</button>
+          <div id="trackActions">
+            <button id="upload">Своя музыка</button>
+            <button id="forgetTrack" hidden title="Забыть запись" aria-label="Забыть запись">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg>
+            </button>
+            <input hidden id="track" type="file" accept="audio/*">
+          </div>
+        </div>
+        <div id="cameraSettings" hidden>
+          <h2 id="cameraHeading">Камера</h2>
+          <label for="sensitivity">
+            Чувствительность <span id="sensitivityValue" aria-hidden="true"></span>
+            <input id="sensitivity" type="range" min="0.4" max="2" step="0.05" value="1">
+          </label>
+          <label title="Инверсия по горизонтали">
+            Инверсия
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M8 7l-5 5 5 5m8-10 5 5-5 5"/></svg>
+            <input id="invertX" type="checkbox" role="switch" aria-label="Инверсия по горизонтали">
+          </label>
+          <label title="Инверсия по вертикали">
+            Инверсия
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M7 8l5-5 5 5M7 16l5 5 5-5"/></svg>
+            <input id="invertY" type="checkbox" role="switch" aria-label="Инверсия по вертикали">
+          </label>
+          <label>Автовозврат <input id="autoReturn" type="checkbox" role="switch" checked></label>
+          <button id="cameraBack">Назад</button>
+        </div>
+      </dialog>
+      <div id="error" hidden>Для полёта нужен WebGL 2</div>
+    </main>
+  </body>
+</html>
