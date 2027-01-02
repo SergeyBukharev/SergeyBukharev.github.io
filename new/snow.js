@@ -477,6 +477,11 @@ function makeDrift(cover, seed, sky, land) {
 export function mount() {
   const drifts = new Map();
   const sky = createSky();
+  const winter = document.querySelector('.winter');
+  let disposed = false, stopFrost;
+  if (winter?.dataset.frostSrc) import(winter.dataset.frostSrc).then(({ frost }) => {
+    if (!disposed) stopFrost = frost(winter);
+  }).catch(() => { /* Snow and the edge glow also work without the shader. */ });
   function land(b) {
     for (const drift of drifts.values()) if (drift.tryLand(b)) return true;
     return false;
@@ -496,6 +501,8 @@ export function mount() {
   const resize = () => drifts.forEach(drift => drift.size());
   window.addEventListener('resize', resize);
   return () => {
+    disposed = true;
+    stopFrost?.();
     observer?.disconnect();
     theme.disconnect();
     window.removeEventListener('resize', resize);

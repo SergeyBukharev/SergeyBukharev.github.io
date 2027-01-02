@@ -11,33 +11,27 @@
     overflow: hidden;
     pointer-events: none;
     contain: strict;
-    box-shadow: inset 0 0 var(--rim) rgb(var(--ice) / .16);
+    box-shadow: inset 0 0 var(--rim) rgb(var(--ice) / .09);
   }
   [data-theme="light"] .winter { --ice: 110 171 230; }
-  .winter i {
+  .winter canvas {
     position: absolute;
-    inset: 0 0 50%;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
   }
-  .winter i + i { inset: 50% 0 0; transform: rotate(180deg); }
-  .winter i::before, .winter i::after {
-    content: "";
-    position: absolute;
-    inset: 0 auto auto 0;
-    width: clamp(112px, 21vw, 320px);
-    aspect-ratio: 5/4;
-    background: url(media/frost.svg) center/contain no-repeat;
-    transform-origin: top left;
-    animation: crystallize 18s ease-out both;
-  }
-  .winter i::after {
-    left: auto;
-    right: 0;
-    transform-origin: top right;
-    transform: translateX(-100%) scaleX(-1);
-    width: clamp(96px, 16vw, 240px);
-  }
-  @media (max-width: 760px) {
-    .winter i::before, .winter i::after { opacity: .52; }
+  @media (prefers-reduced-motion: no-preference) {
+    .winter .frost-print {
+      mask-image: linear-gradient(to bottom, #000 52%, transparent),
+        linear-gradient(to top, #000 52%, transparent),
+        linear-gradient(to right, #000 52%, transparent),
+        linear-gradient(to left, #000 52%, transparent);
+      mask-repeat: no-repeat;
+      mask-position: top, bottom, left, right;
+      animation: chill 8.4s cubic-bezier(.28,.55,.34,1) both;
+    }
+    .thawing .winter .frost-print { animation-play-state: paused; }
   }
 
   /* Slide two seamless tiles. No per-flake timers or repainting background-position. */
@@ -160,7 +154,6 @@
      Keep the ledge stationary so its pointer geometry survives an interrupted thaw. */
   .thawing .snow-drift, .thawing .snow-flight .snowball { pointer-events: none; }
   .thawing .winter::before, .thawing .winter::after { animation-play-state: running, paused; }
-  .thawing .winter i::before, .thawing .winter i::after { animation-play-state: paused; }
   .winter, .snow-flight, .snow-drift { transition: opacity .32s ease-out; }
   .snow-drift canvas, .snowing :is(.featured .visual, [role="tablist"], .settings)::after {
     transition: transform .24s ease-out, opacity .32s ease-out;
@@ -189,12 +182,17 @@
   70% { transform: translate3d(-12px, calc(var(--fall) * .7), 0); }
   100% { transform: translate3d(0, var(--fall), 0); }
 }
-@keyframes crystallize { from { scale: .46; opacity: 0; } to { scale: 1; } }
+@keyframes chill {
+  from { mask-size: 100% 0px, 100% 0px, 0px 100%, 0px 100%; opacity: 0; }
+  32% { opacity: 1; }
+  to { mask-size: 100% var(--frost-depth), 100% var(--frost-depth),
+    var(--frost-depth) 100%, var(--frost-depth) 100%; }
+}
 @keyframes accumulate { from { scale: 1 .48; } to { scale: 1 1; } }
 
 @media (prefers-reduced-motion: reduce) {
   .winter::before, .winter::after { animation: none; }
-  .winter i, .winter i::before, .winter i::after,
+  .snowing .winter,
   .snowing :is(.featured .visual, [role="tablist"], .settings)::after,
   .snowing :is(.winter, .snow-drift, .snow-flight), .snow-drift canvas, .snow-drift .snowball {
     animation: none;
