@@ -137,8 +137,8 @@
   <script defer src="/new/site.js?v=061659d1"></script>
   <link rel="stylesheet" href="/new/cashback.css?v=fbd6b024">
   <script defer src="/new/avatars.js?v=96d1a067"></script>
-  <link rel="stylesheet" href="/test/case-1/loyalty.css?v=96fd99ac">
-  <script defer src="/test/case-1/loyalty.js?v=ca28885e"></script>
+  <link rel="stylesheet" href="/test/case-1/loyalty.css?v=1b17a141">
+  <script defer src="/test/case-1/loyalty.js?v=5f07e9da"></script>
 </head>
 <body class="project">
   <main id="top" class="case" tabindex="-1">
@@ -186,12 +186,15 @@
             <div class="product accessory">
               <img src="/test/case-1/plug.webp" width="72" height="72" loading="lazy" alt="">
               <div><strong data-en="Smart plug">Умная розетка</strong><span id="status">Подходит к колонке</span></div>
-              <b>800 ₽</b>
+              <b id="plug-price">800 ₽</b>
             </div>
             <div class="progress">
               <div class="progress-head">
                 <strong id="target">Ещё 800 ₽ до скидки 10%</strong>
-                <b class="ring" aria-hidden="true">5%</b>
+                <span class="indicator" aria-hidden="true">
+                  <span class="reward-wave"></span>
+                  <b class="ring">5%</b>
+                </span>
               </div>
               <div class="steps" aria-hidden="true">
                 <span>5%</span><span>10%</span><span>15%</span>
@@ -202,7 +205,22 @@
               <div class="saving"><dt id="reward">Скидка 5%</dt><dd id="amount">−210 ₽</dd></div>
               <div class="total"><dt data-en="Due now">К оплате</dt><dd id="payable">3 990 ₽</dd></div>
             </dl>
-            <button type="button" id="add-plug" disabled>Добавить розетку за 800 ₽</button>
+            <button type="button" id="add-plug" disabled aria-label="Добавить розетку за 800 ₽ в корзину" data-label="Add a smart plug to the cart for ₽800">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h2.5l2.4 12a2 2 0 0 0 2 1.6H18M5.3 7h16l-1.6 6H6.5"/>
+                <circle cx="9" cy="20" r="1.4" fill="currentColor" stroke="none"/><circle cx="17.5" cy="20" r="1.4" fill="currentColor" stroke="none"/>
+              </svg>
+              <span data-en="Add to cart · ₽800">В корзину · 800 ₽</span>
+            </button>
+            <div class="quantity" role="group" aria-label="Количество розеток" data-label="Smart plug quantity" hidden>
+              <button type="button" id="fewer-plugs" aria-label="Уменьшить количество" data-label="Decrease quantity">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+              </button>
+              <output id="plug-count" aria-label="Розеток в корзине" data-label="Smart plugs in cart">0</output>
+              <button type="button" id="more-plugs" aria-label="Увеличить количество" data-label="Increase quantity">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+              </button>
+            </div>
           </div>
         </div>
         <figcaption data-en="Interactive example with illustrative prices and thresholds.">Интерактивный пример. Цены и пороги условные.</figcaption>

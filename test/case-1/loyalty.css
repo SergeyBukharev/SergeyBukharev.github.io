@@ -6,6 +6,8 @@
 .demo figcaption { margin-top: 8px; font-size: .875rem; }
 
 .stage {
+  isolation: isolate;
+  overflow: hidden;
   border-radius: 20px;
   padding: clamp(12px, 5vw, 40px);
   background:
@@ -80,21 +82,36 @@
   gap: 8px;
   font-size: 1.125rem;
 }
-.progress-head strong { text-wrap: balance; }
-.ring {
+.progress-head strong { text-wrap: balance; overflow-wrap: anywhere; }
+.indicator {
+  position: relative;
   width: 56px;
   height: 56px;
+}
+.reward-wave {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: clamp(800px, 200vw, 1120px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0;
+  background: radial-gradient(closest-side,
+    transparent 64%, #5075ff0a 75%, #4772ff38 86%, #a0cbff70 89%,
+    #fff9 90%, #3860ff55 91%, #7097ff18 94%, transparent 100%);
+}
+.ring {
+  position: relative;
+  height: 100%;
   border-radius: 50%;
   display: grid;
   place-content: center;
   background: radial-gradient(closest-side, white 81%, transparent 84%),
-    conic-gradient(var(--shop-blue) 53.33%, #d5dfff 0);
+    conic-gradient(var(--shop-blue) var(--fill, 53.33%), #d5dfff 0);
   box-shadow: 0 2px 8px #254bbb0d;
   font-size: 1rem;
-}
-.added .ring {
-  background: radial-gradient(closest-side, white 81%, transparent 84%),
-    conic-gradient(var(--shop-blue) 66.67%, #d5dfff 0);
 }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 4px; margin-top: 16px; }
 .steps span { font-size: .8125rem; color: var(--muted); }
@@ -103,36 +120,60 @@
   display: block;
   height: 6px;
   border-radius: 4px;
-  background: var(--track);
+  background: linear-gradient(to right, var(--shop-blue) var(--fill, 0%), var(--track) 0);
   margin-bottom: 4px;
 }
-.steps span:first-child::before, .added .steps span:nth-child(2)::before { background: var(--shop-blue); }
-.steps span:nth-child(2)::before {
-  background: linear-gradient(90deg, var(--shop-blue) 50%, var(--track) 50%);
-  background-size: 200% 100%;
-  background-position: 40% 0;
-}
+.steps span:first-child { --fill: 100%; }
+.steps span:nth-child(2) { --fill: 60%; }
 .receipt, .receipt dd { margin: 0; }
 .receipt { display: grid; gap: 8px; }
 .receipt div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .saving { color: var(--shop-blue); }
 .total { border-top: 1px solid var(--track); padding-top: 12px; font-size: 1.25rem; font-weight: 600; }
-#add-plug {
+#add-plug, .quantity {
   background: var(--shop-blue);
   color: white;
   font-weight: 500;
   min-height: 52px;
   border-radius: 16px;
-  padding: 12px;
 }
-.added #add-plug { background: #eaf0ff; color: #1b42cd; }
-#add-plug:active { transform: scale(.98); }
+#add-plug {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+.quantity {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: stretch;
+}
+.quantity button {
+  display: grid;
+  place-items: center;
+  color: inherit;
+  min-width: 44px;
+  min-height: 52px;
+}
+.quantity button:first-child { border-radius: 16px 0 0 16px; }
+.quantity button:last-child { border-radius: 0 16px 16px 0; }
+.quantity output {
+  border-inline: 1px solid #ffffff59;
+  align-self: center;
+  line-height: 24px;
+  text-align: center;
+  font-weight: 600;
+}
+.quantity button:focus-visible { outline: 2px solid white; outline-offset: -4px; }
 @media (hover: hover) {
-  #add-plug:hover { filter: brightness(.94); }
+  #add-plug:hover, .quantity button:hover { background-color: #2548db; }
 }
+#add-plug:active, .quantity button:active { background-color: #1b3cc0; }
 @media (prefers-reduced-motion: no-preference) {
   .modes::before, .product img { transition: transform .28s cubic-bezier(.2,.8,.2,1); }
-  #add-plug { transition: background-color .18s, color .18s, transform .15s, filter .18s; }
+  #add-plug, .quantity button { transition: background-color .16s; }
+  .quantity button svg { transition: transform .15s; }
+  .quantity button:active svg { transform: scale(.86); }
 }
 #results .outcomes {
   display: grid;
@@ -168,6 +209,7 @@
   .stage { padding: 8px; }
   .cart { padding: 12px; border-radius: 16px; }
   .product { grid-template-columns: 40px 1fr auto; font-size: .9375rem; }
-  .ring { width: 48px; height: 48px; }
+  .indicator { width: 48px; height: 48px; }
   .progress-head { font-size: 1rem; }
+  .receipt .saving { font-size: .875rem; }
 }
